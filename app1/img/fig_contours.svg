@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 285" font-family="Trebuchet MS,Arial" font-size="13">
+<rect width="360" height="285" rx="16" fill="#eaf8ff"/>
+<text x="16" y="24" font-weight="bold" fill="#1f3347">From the side</text>
+<path d="M20 125 Q120 120 200 80 Q240 55 262 42 Q278 50 290 90 Q300 120 340 125 Z" fill="#9be37f" stroke="#1f3347" stroke-width="3"/>
+<g stroke="#a0522d" stroke-dasharray="5 4" stroke-width="2"><line x1="20" y1="110" x2="340" y2="110"/><line x1="20" y1="90" x2="340" y2="90"/><line x1="20" y1="70" x2="340" y2="70"/><line x1="20" y1="52" x2="340" y2="52"/></g>
+<text x="16" y="152" font-weight="bold" fill="#1f3347">From above (the map)</text>
+<g fill="none" stroke="#a0522d" stroke-width="3">
+<ellipse cx="190" cy="210" rx="150" ry="44"/><ellipse cx="215" cy="210" rx="110" ry="32"/><ellipse cx="235" cy="210" rx="72" ry="21"/><ellipse cx="250" cy="210" rx="30" ry="10"/></g>
+<circle cx="258" cy="210" r="3" fill="#e8392b"/><text x="238" y="196" fill="#e8392b" font-weight="bold">top</text>
+<text x="16" y="275" fill="#1f3347">Gentle side: lines far apart</text>
+<text x="220" y="275" fill="#1f3347">Steep: lines close</text>
+</svg>

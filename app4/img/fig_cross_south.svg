@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" font-family="Trebuchet MS, Arial, sans-serif">
+  <rect width="420" height="300" fill="#1d4f7a"/>
+  <rect y="262" width="420" height="38" fill="#2f7a4a"/>
+  <path d="M0 262 Q60 248 120 258 T240 254 T420 258 V262 H0Z" fill="#245f3a"/>
+  <!-- Southern Cross: long axis from top (gamma) to foot (alpha) -->
+  <g fill="#fff">
+    <circle cx="300" cy="40" r="5"/>
+    <circle cx="318" cy="118" r="7"/>
+    <circle cx="272" cy="78" r="5.5"/>
+    <circle cx="340" cy="72" r="4.5"/>
+    <circle cx="322" cy="94" r="2.5"/>
+  </g>
+  <!-- pointers -->
+  <g fill="#ffd633"><circle cx="372" cy="170" r="7"/><circle cx="350" cy="196" r="6"/></g>
+  <!-- long axis extended 4.5x -->
+  <line x1="300" y1="40" x2="318" y2="118" stroke="#fff" stroke-width="2"/>
+  <line x1="318" y1="118" x2="227" y2="214" stroke="#bfeaff" stroke-width="2" stroke-dasharray="6 5" opacity="0"/>
+  <line x1="318" y1="118" x2="203" y2="214" stroke="#bfeaff" stroke-width="2.5" stroke-dasharray="7 6"/>
+  <!-- perpendicular from pointer midpoint -->
+  <line x1="361" y1="183" x2="203" y2="214" stroke="#ffd633" stroke-width="2.5" stroke-dasharray="7 6"/>
+  <circle cx="203" cy="214" r="8" fill="none" stroke="#ff7a29" stroke-width="3"/>
+  <line x1="203" y1="222" x2="203" y2="262" stroke="#ff7a29" stroke-width="3"/>
+  <polygon points="195,252 211,252 203,266" fill="#ff7a29"/>
+  <g fill="#fff" font-size="14" font-weight="bold">
+    <text x="252" y="22">Southern Cross</text>
+    <text x="330" y="226">Pointers</text>
+    <text x="40" y="206">South celestial pole</text>
+    <text x="150" y="290" fill="#fff">SOUTH on the horizon</text>
+  </g>
+</svg>

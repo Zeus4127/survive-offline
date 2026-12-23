@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The book</title><link rel="stylesheet" href="sh.css"><link rel="stylesheet" href="theme.css"><script src="app.js"></script>
+<style>body{background:#fff}.bk{break-before:page}.cover{text-align:center;padding:60px 10px}.cover img{width:170px;border-radius:36px}
+.guide{break-inside:avoid-page}h1{font-size:30px;border-bottom:5px solid var(--main)}.cl{list-style:none;padding-left:4px}
+#toc{break-before:page}#toc a{display:block;color:#1f3347;text-decoration:none;padding:2px 0}#toc .b{font-weight:bold;font-size:18px;margin-top:10px}#toc .s{padding-left:18px}
+.body table{border-collapse:collapse;width:100%}.body td,.body th{border:1px solid #9bb;padding:4px}
+@page{size:A4;margin:16mm 14mm 18mm;@bottom-center{content:'Survival Knowledge  -  ' counter(page);font:10pt 'Trebuchet MS',Arial;color:#4d6274}}</style><link rel="stylesheet" href="sk-old-skin.css"><script src="sk-looks.js"></script><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../icon-192.png"><script src="../site.js"></script>
+</head><body class="no-nav">
+<div class="noprint" style="position:sticky;top:0;background:var(--main);border-bottom:3px solid #1f3347;padding:8px 12px;z-index:9">
+<a class="btn white" href="index.html">Home</a> <button class="btn" id="pr">Print or save as PDF</button></div>
+<div class="wrap body"><div class="cover"><img src="img/icon.png" alt=""><h1 id="cv"></h1><p id="cv2"></p>
+<div class="warn" style="text-align:left">This book helps, it does not replace training, a doctor, a first aid course or emergency services. In Australia call 000. First aid follows ANZCOR guidelines. Laws change: check the official state websites.</div></div>
+<div id="toc"></div><div id="all"></div></div>
+<script src="bookkit.js"></script><script src="books_all.js"></script><script src="kit.js"></script><script src="app_tools.js"></script>
+<script>
+(function () {
+  var A = window.APP;
+  document.title = A.series + ': ' + A.name + ' - the book';
+  document.getElementById('cv').textContent = A.series + ': ' + A.name;
+  document.getElementById('cv2').innerHTML = Kit.esc(A.tagline) + '<br>App ' + A.num + ' · version ' + Kit.esc(A.version) + ' · ' + new Date().toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' });
+  document.getElementById('pr').onclick = function () { if (window.SH) SH.print(A.series + ' ' + A.name); else window.print(); };
+  var T = window.APP_TOOLS || {};
+  function listHtml(id) { var l = (T.lists || []).filter(function (x) { return x.id === id; })[0]; return l ? '<div class="card"><h3>' + Kit.esc(l.t) + '</h3><ul class="cl">' + l.items.map(function (i) { return '<li>☐ ' + Kit.esc(i) + '</li>'; }).join('') + '</ul></div>' : ''; }
+  function calcHtml(id) { var c = (T.calcs || []).filter(function (x) { return x.id === id; })[0]; return c ? '<div class="tip"><b>' + Kit.esc(c.icon + ' ' + c.t) + '</b>: this calculator is in the app (Tools).</div>' : ''; }
+  document.getElementById('all').innerHTML = Book.all().map(function (b, i) {
+    return '<section class="bk"><h1>' + b.icon + ' ' + Kit.esc(b.title) + '</h1><p>' + b.intro + '</p>' + b.chapters.map(function (c) {
+      var body = c.body.replace(/<div data-list="([a-z0-9_]+)"><\/div>/g, function (m, id) { return listHtml(id); })
+        .replace(/<div data-calc="([a-z0-9_]+)"><\/div>/g, function (m, id) { return calcHtml(id); })
+        .replace(/<div data-flow="([a-z0-9_]+)"><\/div>/g, function () { return '<div class="tip">A step-by-step helper for this is in the app (Tools &gt; Helpers).</div>'; });
+      return '<div class="guide"><h2 class="sec">' + Kit.esc(c.t) + '</h2>' + (c.q ? '<div class="quick"><b>Quick answer</b><br>' + c.q + '</div>' : '') + body + '</div>';
+    }).join('') + '</section>';
+  }).join('') + '<section class="bk"><h1>All checklists</h1>' + (T.lists || []).map(function (l) { return listHtml(l.id); }).join('') + '</section>';
+  var n = 0, h = '<h1>Contents</h1>';
+  [].forEach.call(document.querySelectorAll('.bk h1, .bk h2.sec'), function (x) { var id = 't' + (n++); x.id = id; h += '<a class="' + (x.tagName === 'H1' ? 'b' : 's') + '" href="#' + id + '">' + Kit.esc(x.textContent) + '</a>'; });
+  document.getElementById('toc').innerHTML = h;
+})();
+</script>
+</body></html>

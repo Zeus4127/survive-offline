@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" font-family="Trebuchet MS,Arial" font-size="13">
+<rect width="360" height="240" rx="16" fill="#3a86c8"/>
+<g fill="#ffd633" stroke="#fff" stroke-width="1">
+<circle cx="120" cy="40" r="6"/><circle cx="120" cy="120" r="7"/><circle cx="85" cy="78" r="6"/><circle cx="152" cy="82" r="5"/><circle cx="135" cy="98" r="3"/></g>
+<line x1="120" y1="40" x2="120" y2="120" stroke="#fff" stroke-dasharray="3 3"/>
+<line x1="120" y1="120" x2="120" y2="215" stroke="#ffd633" stroke-width="2" stroke-dasharray="6 4"/>
+<g fill="#fff"><circle cx="250" cy="150" r="5"/><circle cx="285" cy="135" r="6"/></g>
+<line x1="250" y1="150" x2="285" y2="135" stroke="#fff" stroke-dasharray="3 3"/>
+<text x="232" y="172" fill="#fff">The Pointers</text>
+<text x="20" y="30" fill="#fff" font-weight="bold">Southern Cross</text>
+<text x="132" y="185" fill="#ffd633">about 4.5 cross-lengths</text>
+<rect x="0" y="215" width="360" height="25" fill="#5bc84f"/>
+<text x="102" y="233" fill="#1f3347" font-weight="bold">SOUTH</text>
+</svg>

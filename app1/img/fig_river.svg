@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" font-family="Trebuchet MS,Arial" font-size="13">
+<rect width="360" height="220" rx="16" fill="#9be37f"/>
+<rect x="0" y="50" width="360" height="120" fill="#4cc4ff"/>
+<g stroke="#fff" stroke-width="3" fill="none"><path d="M20 80 q20 -8 40 0"/><path d="M60 140 q20 -8 40 0"/><path d="M290 90 q20 -8 40 0"/><path d="M250 150 q20 -8 40 0"/></g>
+<text x="14" y="40" fill="#1f3347" font-weight="bold">UPSTREAM</text>
+<text x="250" y="40" fill="#1f3347" font-weight="bold">downstream</text>
+<path d="M30 160 h70" stroke="#1f3347" stroke-width="3" marker-end="url(#b)"/><text x="20" y="66" fill="#1f3347">water flows left to right</text>
+<g stroke="#1f3347" stroke-width="2"><circle cx="160" cy="80" r="13" fill="#ff7a29"/><circle cx="160" cy="110" r="13" fill="#ffd633"/><circle cx="160" cy="140" r="13" fill="#ffd633"/></g>
+<line x1="160" y1="80" x2="160" y2="140" stroke="#1f3347" stroke-width="4"/>
+<text x="180" y="84" fill="#1f3347">strongest person upstream</text>
+<text x="180" y="114" fill="#1f3347">link arms, face upstream</text>
+<text x="180" y="144" fill="#1f3347">shuffle across together</text>
+<text x="14" y="205" fill="#1f3347" font-weight="bold">Never if it is flooded or rising.</text>
+<defs><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1f3347"/></marker></defs>
+</svg>

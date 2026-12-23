@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 170" font-family="Trebuchet MS,Arial" font-size="13">
+<rect width="360" height="170" rx="16" fill="#eaf8ff"/>
+<text x="16" y="24" font-weight="bold" fill="#1f3347">Measuring a fish (total length)</text>
+<path d="M40 85 Q90 40 200 50 Q250 55 285 80 L330 50 L322 85 L330 120 L285 92 Q250 118 200 122 Q90 128 40 85 Z" fill="#ffb066" stroke="#1f3347" stroke-width="3"/>
+<circle cx="72" cy="78" r="5" fill="#1f3347"/>
+<path d="M120 60 q10 25 0 50" fill="none" stroke="#1f3347" stroke-width="2"/>
+<line x1="40" y1="145" x2="330" y2="145" stroke="#e8392b" stroke-width="3"/>
+<line x1="40" y1="135" x2="40" y2="155" stroke="#e8392b" stroke-width="3"/><line x1="330" y1="135" x2="330" y2="155" stroke="#e8392b" stroke-width="3"/>
+<text x="20" y="166" fill="#1f3347">tip of the snout</text><text x="230" y="166" fill="#1f3347">end of the tail</text>
+</svg>

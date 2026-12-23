@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" font-family="Trebuchet MS,Arial" font-size="13">
+<rect width="360" height="240" rx="16" fill="#4cc4ff"/>
+<rect x="0" y="190" width="360" height="50" fill="#ffe066"/>
+<g stroke="#fff" stroke-width="4" fill="none"><path d="M10 150 q30 -10 60 0 t60 0"/><path d="M230 150 q30 -10 60 0 t60 0"/></g>
+<path d="M150 185 C150 120 150 80 180 30 C210 80 210 120 210 185 Z" fill="#2e8fc6" opacity=".8"/>
+<path d="M180 180 V50" stroke="#1f3347" stroke-width="3" marker-end="url(#c)"/>
+<text x="140" y="24" fill="#1f3347" font-weight="bold">Rip: dark, calm-looking gap</text>
+<circle cx="182" cy="120" r="9" fill="#ff7a29" stroke="#1f3347" stroke-width="2"/>
+<path d="M195 120 h80" stroke="#e8392b" stroke-width="3" marker-end="url(#d)"/>
+<text x="230" y="110" fill="#1f3347">swim across</text>
+<text x="16" y="210" fill="#1f3347" font-weight="bold">Stay calm, float, raise an arm.</text><text x="16" y="228" fill="#1f3347" font-weight="bold">Swim parallel to the beach.</text>
+<defs><marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1f3347"/></marker>
+<marker id="d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#e8392b"/></marker></defs>
+</svg>

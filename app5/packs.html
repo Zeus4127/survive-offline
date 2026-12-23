@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Extra packs</title>
+<link rel="stylesheet" href="sh.css"><link rel="stylesheet" href="theme.css"><script src="app.js"></script>
+<style>.pk{display:flex;gap:12px;align-items:center;padding:12px 4px;border-bottom:2px dashed #c4dbe8}.pk .ic{font-size:34px}.pk div{flex:1}.ok{color:#2f9e2a;font-weight:bold}.no{color:#c77700;font-weight:bold}</style>
+<link rel="stylesheet" href="sk-old-skin.css"><script src="sk-looks.js"></script><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../icon-192.png"><script src="../site.js"></script>
+</head>
+<body data-nav="packs">
+<header class="top"><a href="index.html"><img class="logo" src="img/icon.png" alt="Home"></a><div class="tt"><p class="series" data-app="name">Survival Knowledge</p><h1>Extra packs</h1></div></header>
+<main class="wrap">
+  <div class="card" id="list"></div>
+  <div id="msg"></div>
+  <div class="card">
+    <h2>How to add a pack</h2>
+    <ol><li>Get the pack file (a .zip) onto your phone: USB cable, Google Drive, or a memory card.</li>
+      <li>Tap <b>Add a pack from a file</b> and pick it. It works with no internet.</li>
+      <li>When it says Done, the photos or videos show up in the books.</li></ol>
+    <button class="btn green" id="add">Add a pack from a file</button>
+  </div>
+</main>
+<script>window.SK_NAV = [['home','home','Home','index.html'], ['books','book','Library','library.html'], ['tools','tools','Tools','tools.html'], ['print','print','Print','print_book.html'], ['packs','pack','Packs','packs.html']];</script>
+<script src="sk-icons.js"></script>
+<script src="sk-ui.js"></script>
+<script src="sk.js"></script>
+<script>
+(function () {
+  var NAMES = (window.APP && APP.packs) || {};   // {id: [icon, name, what, MB]} from app.json
+  var S = window.SH, msg = document.getElementById('msg');
+  function draw() {
+    var st = {}; try { st = S ? JSON.parse(S.packList()) : {}; } catch (e) { }
+    var ids = Object.keys(NAMES);
+    document.getElementById('list').innerHTML = '<h2>Packs</h2>' + (ids.length ? ids.map(function (id) {
+      var n = NAMES[id], p = st[id] || {};
+      var state = p.inApk ? '<span class="ok">✔ Built in</span>' : p.installed ? '<span class="ok">✔ Added (' + p.mb + ' MB)</span> <button class="btn white" data-rm="' + id + '">Remove</button>' : '<span class="no">Not added</span> <small class="muted">about ' + n[3] + ' MB</small>';
+      return '<div class="pk"><span class="ic">' + n[0] + '</span><div><b>' + n[1] + '</b><br><small>' + n[2] + '</small><br>' + state + '</div></div>';
+    }).join('') : '<p>Everything in this version is already built in: all the books, diagrams, calculators and checklists. Photo and video packs will come in a later version.</p>') +
+      (S ? '' : '<p class="muted">Packs can only be added in the phone app.</p>');
+    [].forEach.call(document.querySelectorAll('[data-rm]'), function (b) {
+      b.onclick = function () { if (confirm('Remove this pack from the phone? You can add it again later.')) S.removePack(b.getAttribute('data-rm')); };
+    });
+  }
+  window.shPack = function (state, m) {
+    var cls = state === 'error' ? 'danger' : state === 'busy' ? 'warn' : 'tip';
+    var text = state === 'done' ? 'Done! ' + ((NAMES[m] || [])[1] || m) + ' added.' : state === 'removed' ? 'Pack removed.' : state === 'cancel' ? '' : m;
+    msg.innerHTML = text ? '<div class="' + cls + '">' + String(text).replace(/</g, '&lt;') + '</div>' : '';
+    draw();
+  };
+  document.getElementById('add').onclick = function () { if (S) S.importPack(); else shPack('error', 'Open this in the phone app to add packs.'); };
+  draw();
+})();
+</script>
+</body>
+</html>

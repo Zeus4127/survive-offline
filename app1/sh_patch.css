@@ -1,0 +1,28 @@
+#shHome{position:fixed;right:14px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:99999;width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:#fff;color:#13212c;border:1px solid #dfe6eb;border-radius:16px;box-shadow:0 2px 4px rgba(16,32,43,.08),0 10px 28px rgba(16,32,43,.10);text-decoration:none}
+#shHome svg{width:22px;height:22px}
+@media print{#shHome{display:none}}
+body{padding-bottom:calc(140px + env(safe-area-inset-bottom))!important}
+/* SKFIX-modern: SK modern look inside the two older pages (16 Nov 2026): the same calm light design as the rest of
+   the app, app 1's orange accent, hairline borders and soft shadows (replaces the thick-outline cartoon look). */
+html:root[data-theme=light]{--bg:#f5f7f9;--bg2:#ffffff;--bg3:#eef2f5;--line:#dfe6eb;--ink:#13212c;--mute:#5b6b78;--acc:#F26B1D;--acc2:#1e8e3e;--acc-ink:#fff;--red:#d93025;--redbg:#fdecea;--amb:#b26a00;--ambbg:#fff4e0;--grn:#1e8e3e;--grnbg:#e8f5ec;--hdr:#ffffff;--solid:#fff;--glow:0 1px 2px rgba(16,32,43,.06),0 4px 14px rgba(16,32,43,.06)}
+html:root.light{--bg:#f5f7f9;--bg2:#e8f5ec;--card:#fff;--line:#dfe6eb;--text:#13212c;--muted:#5b6b78;--accent:#F26B1D;--accent2:#fff4e0;--warn:#d93025;--ok:#1e8e3e;--lic:#b26a00;--no:#d93025;--chk:#1a73e8;--font:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+html:root[data-theme=light] body,html:root.light body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#f5f7f9;-webkit-font-smoothing:antialiased}
+html:root[data-theme=light] .card,html:root.light .card,html:root.light .tile,html:root.light .panel,html:root.light .searchbar{border:1px solid #dfe6eb!important;border-radius:18px!important;box-shadow:0 1px 2px rgba(16,32,43,.06),0 4px 14px rgba(16,32,43,.06)!important}
+html:root[data-theme=light] .btn,html:root.light .btn{border:0!important;border-radius:12px!important;box-shadow:none!important;font-weight:600}
+html:root[data-theme=light] .btn:not(.alt):not(.red),html:root.light .btn:not(.ghost){background:#F26B1D!important;color:#fff!important}
+html:root[data-theme=light] .btn.red{background:#d93025!important;color:#fff!important}
+html:root[data-theme=light] .top,html:root.light .top{background:#fff!important;border-bottom:1px solid #dfe6eb!important;box-shadow:none!important}
+html:root[data-theme=light] .hero{background:linear-gradient(160deg,#F26B1D,#d9560f)!important;color:#fff!important;border:0!important;box-shadow:0 2px 4px rgba(16,32,43,.08),0 10px 28px rgba(16,32,43,.10)!important}
+html:root[data-theme=light] .hero *{color:#fff!important;text-shadow:none!important}
+html:root[data-theme=light] .hero .radar,html:root[data-theme=light] .hero svg.topo{opacity:.18}
+html:root[data-theme=light] .hero span,html:root[data-theme=light] .hero b{background:rgba(255,255,255,.18)!important;border-color:rgba(255,255,255,.45)!important}
+html:root.light .sos{border:0!important;border-radius:18px!important;box-shadow:0 6px 18px rgba(217,48,37,.28)!important;background:#d93025!important;color:#fff!important}
+html:root.light .chip{border:1px solid #dfe6eb!important;background:#fff!important;color:#13212c!important;box-shadow:none!important}
+html:root.light .chip.strong{background:#fdeee4!important;border-color:#f6c9ab!important;color:#a8440c!important}
+html:root.light h1,html:root.light .hello,html:root[data-theme=light] h1{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+#shPackNote{position:fixed;left:10px;right:10px;top:10px;z-index:99998;background:#fff4e0;color:#13212c;border:1px solid #f1d29a;border-radius:14px;padding:10px 12px;font:600 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none;box-shadow:0 2px 4px rgba(16,32,43,.08),0 10px 28px rgba(16,32,43,.10)}
+html:root.light [data-act="theme"]{display:none!important}
+#th button[data-v="dark"],#th button[data-v="auto"]{display:none!important}
+[data-act="mode"][data-v="dark"],[data-act="mode"][data-v="auto"]{display:none!important}
+/* SKFIX-wd: the week row fits small phones and large text */
+.wd span{width:min(34px,9vw)!important;height:min(34px,9vw)!important}

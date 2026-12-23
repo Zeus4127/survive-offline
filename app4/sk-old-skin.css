@@ -1,0 +1,16 @@
+/* sk-old-skin.css: makes the older pages (packs, print, recipes, manuals reader, library, wiki, forms) match the SK Pro look.
+   Added to those pages by make_pro.py together with sk-looks.js, which sets the colour tokens used here. */
+@font-face{font-family:"SK Display";src:url(fonts/sk-display.woff2) format("woff2");font-weight:600 800;font-display:swap}
+:root{--accent:var(--main);--accent-soft:var(--main-soft);--accent-mid:var(--main-mid);--accent-deep:var(--main-deep);--bg-2:var(--surface);--card:var(--surface);
+  --line-soft:var(--line-2);--lib-bg:var(--bg);--lib-card:var(--surface);--lib-ink:var(--ink);--lib-line:var(--line-2)}
+html,body,body.lib{background:var(--bg);color:var(--ink)}
+h1,h2,h3{font-family:"SK Display",system-ui,sans-serif;letter-spacing:-.02em}
+.top{background:var(--head)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-bottom:0!important;color:#fff!important}
+.top h1,.top p,.top a{color:#fff!important}
+.top .series{color:var(--hi)!important}
+.botnav{background:var(--head)!important;border-top:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.botnav a{color:rgba(255,255,255,.74)!important}
+.botnav a.on,.botnav a.active,.botnav a[aria-current]{color:var(--hi)!important}
+.botnav a.on *,.botnav a.active *,.botnav a[aria-current] *{color:var(--hi)!important;background:none!important}
+.card,.tile{background:var(--surface);border-color:var(--line-2)}
+.btn{border-radius:999px}

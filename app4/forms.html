@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Printable record forms</title><link rel="stylesheet" href="sh.css"><link rel="stylesheet" href="theme.css">
+<style>
+body{background:#fff}.wrap{max-width:900px}
+.pg{break-after:page;margin-bottom:28px}.pg:last-child{break-after:auto}
+h1{font-size:24px;margin:0 0 4px}.sub{color:#5b6b78;margin:0 0 12px;font-size:14px}
+table.form{width:100%;border-collapse:collapse;font-size:13px}table.form th,table.form td{border:1px solid #9aa8b3;padding:6px 6px;height:30px;text-align:left;vertical-align:bottom}
+table.form th{background:#eef3f6;height:auto;font-size:12px}
+.f{display:grid;grid-template-columns:170px 1fr;gap:10px 12px;align-items:end;margin:8px 0}.ln{display:block;border-bottom:1px solid #8a98a3;height:24px}
+@page{size:A4;margin:14mm}
+</style><link rel="stylesheet" href="sk-old-skin.css"><script src="sk-looks.js"></script><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../icon-192.png"><script src="../site.js"></script>
+</head>
+<body class="no-nav">
+<div class="noprint" style="position:sticky;top:0;background:#fff;border-bottom:1px solid #dfe6eb;padding:8px 12px;z-index:9">
+<a class="btn outline" href="tools.html">Back to Tools</a> <button class="btn" onclick="if(window.SH&&SH.print)SH.print('Record forms');else window.print()">Print or save as PDF</button></div>
+<main class="wrap">
+<p class="noprint muted">Blank forms for running a household, group or settlement on paper. Print several copies of each and keep them in a folder with the community records. See <a href="books.html#rebuild/records">Registers and records</a>.</p>
+
+<section class="pg"><h1>People register (census)</h1><p class="sub">Settlement / group: ______________________ &nbsp; Sheet no. ____ &nbsp; Updated: ____/____/______</p>
+<table class="form"><tr><th style="width:4%">#</th><th style="width:22%">Full name</th><th style="width:6%">Age</th><th style="width:14%">Household</th><th style="width:22%">Skills and trade</th><th style="width:20%">Health needs / medicines</th><th>Emergency contact</th></tr>
+<tbody id="r1"></tbody></table></section>
+
+<section class="pg"><h1>Common stores ledger</h1><p class="sub">Store: ______________________ &nbsp; Item: ______________________ &nbsp; Unit: ________</p>
+<table class="form"><tr><th style="width:12%">Date</th><th style="width:30%">In from / out to</th><th style="width:10%">In</th><th style="width:10%">Out</th><th style="width:12%">Balance</th><th>Signed</th></tr><tbody id="r2"></tbody></table></section>
+
+<section class="pg"><h1>Work and watch roster</h1><p class="sub">Week starting: ____/____/______</p>
+<table class="form"><tr><th style="width:18%">Job / post</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th></tr><tbody id="r3"></tbody></table></section>
+
+<section class="pg"><h1>Meeting minutes</h1>
+<div class="f"><b>Date and time</b><span class="ln"></span><b>Place</b><span class="ln"></span><b>Chair</b><span class="ln"></span><b>Recorder</b><span class="ln"></span><b>Present</b><span class="ln"></span><b>Apologies</b><span class="ln"></span></div>
+<table class="form"><tr><th style="width:5%">#</th><th style="width:45%">Item and decision</th><th style="width:20%">Who</th><th style="width:15%">By when</th><th>Done</th></tr><tbody id="r4"></tbody></table>
+<div class="f"><b>Next meeting</b><span class="ln"></span><b>Signed (chair)</b><span class="ln"></span></div></section>
+
+<section class="pg"><h1>Births, deaths and marriages</h1><p class="sub">Keep until these can be registered with the state Registry of Births, Deaths and Marriages.</p>
+<table class="form"><tr><th style="width:12%">Date</th><th style="width:12%">Birth / death / marriage</th><th style="width:24%">Name(s)</th><th style="width:16%">Place</th><th style="width:20%">Parents / details</th><th>Witnesses</th></tr><tbody id="r5"></tbody></table></section>
+
+<section class="pg"><h1>Incident and gate log</h1>
+<table class="form"><tr><th style="width:12%">Date</th><th style="width:8%">Time</th><th style="width:50%">What happened (who, what, where, vehicles, direction)</th><th style="width:15%">Action taken</th><th>Recorded by</th></tr><tbody id="r6"></tbody></table></section>
+
+<section class="pg"><h1>Community charter: signatures</h1><p class="sub">By signing, each adult agrees to the charter dated ____/____/______ (attach a copy).</p>
+<table class="form"><tr><th style="width:5%">#</th><th style="width:35%">Full name</th><th style="width:30%">Signature</th><th>Date</th></tr><tbody id="r7"></tbody></table></section>
+</main>
+<script>
+(function () {
+  var n = { r1: [24, 7], r2: [26, 6], r3: [14, 8], r4: [12, 5], r5: [22, 6], r6: [24, 5], r7: [26, 4] };
+  Object.keys(n).forEach(function (id) {
+    var rows = n[id][0], cols = n[id][1], h = '';
+    for (var i = 1; i <= rows; i++) { h += '<tr>'; for (var c = 0; c < cols; c++) h += '<td>' + ((id === 'r1' || id === 'r4' || id === 'r7') && c === 0 ? i : '') + '</td>'; h += '</tr>'; }
+    document.getElementById(id).innerHTML = h;
+  });
+})();
+</script>
+</body></html>

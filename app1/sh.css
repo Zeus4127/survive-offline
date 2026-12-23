@@ -1,0 +1,39 @@
+/* Survive & Hunt shared look: bright cartoon. Sky blue, sunshine yellow, grass green, orange. No purple, no pink, no dark theme. */
+:root{--sky:#4cc4ff;--sky2:#bfeaff;--sun:#ffd633;--grass:#5bc84f;--grass2:#d9f7c8;--orange:#ff7a29;--red:#e8392b;--ink:#1f3347;--soft:#5a6f80;--card:#ffffff;--line:#1f3347;--bg:#eaf8ff}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Trebuchet MS","Segoe UI",Roboto,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+a{color:#0a6fb0}
+.top{background:linear-gradient(#4cc4ff,#8fdcff);padding:14px 16px 26px;border-bottom:4px solid var(--line);position:relative}
+.top h1{margin:0;font-size:28px;letter-spacing:.5px;color:#fff;text-shadow:0 3px 0 var(--line),2px 0 0 var(--line),-2px 0 0 var(--line),0 -2px 0 var(--line)}
+.top .series{margin:0;font-weight:bold;letter-spacing:1px;text-transform:uppercase;font-size:13px;color:#1f3347}
+.top p{margin:2px 0 0;color:var(--ink);font-weight:bold}
+.top .logo{width:54px;height:54px;float:left;margin-right:12px;border-radius:14px;border:3px solid var(--line)}
+.wrap{max-width:760px;margin:0 auto;padding:14px 16px 40px}
+.card{background:var(--card);border:3px solid var(--line);border-radius:18px;box-shadow:0 5px 0 var(--line);padding:14px 16px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+.tile{display:block;text-decoration:none;color:var(--ink);border:3px solid var(--line);border-radius:20px;box-shadow:0 5px 0 var(--line);padding:14px 12px 12px;min-height:128px;position:relative;overflow:hidden}
+.tile:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+.tile .ic{font-size:40px;line-height:1}
+.tile b{display:block;font-size:19px;margin-top:6px}
+.tile small{display:block;color:var(--ink);opacity:.8;font-size:13.5px;line-height:1.3}
+.t-sv{background:#ffe066}.t-hu{background:#ffb066}.t-te{background:#9be37f}.t-ex{background:#8fdcff}.t-ess{background:#fff3b0;grid-column:1/-1;min-height:96px}.t-ess .ic{float:left;margin-right:12px;font-size:44px}
+.t-map{background:#c8f4b0;grid-column:1/-1;min-height:96px}
+.t-map .ic{float:left;margin-right:12px;font-size:48px}
+.btn{display:inline-block;border:3px solid var(--line);border-radius:14px;background:var(--sun);color:var(--ink);font:inherit;font-weight:bold;padding:9px 14px;box-shadow:0 4px 0 var(--line);text-decoration:none;cursor:pointer;margin:4px 6px 4px 0}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.btn.red{background:var(--red);color:#fff}.btn.green{background:var(--grass);color:#fff}.btn.blue{background:var(--sky)}.btn.white{background:#fff}
+.sos{display:block;text-align:center;font-size:20px;background:var(--red);color:#fff;margin-bottom:16px;padding:12px}
+input[type=search]{width:100%;font:inherit;padding:11px 14px;border:3px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);box-shadow:inset 0 2px 0 #d7e6f0}
+h2{font-size:22px;margin:4px 0 8px}
+h3{font-size:18px;margin:16px 0 4px}
+.muted{color:var(--soft);font-size:14px}
+.res a{display:block;padding:9px 4px;border-bottom:2px dashed #c4dbe8;text-decoration:none;color:var(--ink)}
+.res a small{display:block;color:var(--soft)}
+.warn{background:#fff3c4;border:3px solid #e0a800;border-radius:14px;padding:10px 12px;margin:10px 0}
+.danger{background:#ffe1dc;border:3px solid var(--red);border-radius:14px;padding:10px 12px;margin:10px 0}
+.tip{background:var(--grass2);border:3px solid var(--grass);border-radius:14px;padding:10px 12px;margin:10px 0}
+.law{background:var(--sky2);border:3px solid var(--sky);border-radius:14px;padding:10px 12px;margin:10px 0}
+mark{background:var(--sun)}
+.foot{text-align:center;color:var(--soft);font-size:13px;margin-top:24px}
+@media print{.noprint{display:none!important}.card{box-shadow:none;border-width:1px;break-inside:avoid}body{background:#fff;font-size:12pt}.top{background:#fff;border:0}.top h1{color:var(--ink);text-shadow:none}}
+.fig{display:block;width:100%;max-width:420px;margin:12px auto;border:3px solid var(--line);border-radius:16px;box-shadow:0 4px 0 var(--line)}

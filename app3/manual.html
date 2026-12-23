@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Manual</title><link rel="stylesheet" href="sh.css"><link rel="stylesheet" href="theme.css"><script src="app.js"></script>
+<style>
+#pages canvas{display:block;width:100%;height:auto;margin:0 0 10px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.15);border-radius:4px}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px}.bar input{width:80px}
+#msg{margin:12px 0}
+</style><link rel="stylesheet" href="sk-old-skin.css"><script src="sk-looks.js"></script><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../icon-192.png"><script src="../site.js"></script>
+</head>
+<body data-nav="books">
+<header class="top"><a href="books.html#library"><img class="logo" src="img/icon.png" alt="Back"></a><div class="tt"><p class="series">Reference library</p><h1 id="ttl">Manual</h1></div></header>
+<main class="wrap">
+<div class="bar noprint"><a class="chip" href="books.html#library">◀ Library</a>
+<label class="cf">Page <input type="number" id="go" min="1" value="1" inputmode="numeric"></label> <span class="muted" id="of"></span>
+<button class="chip" id="zm" type="button">Zoom</button></div>
+<div id="msg" class="muted">Loading…</div>
+<div id="pages"></div>
+</main>
+<script src="pdfjs/pdf.min.js"></script>
+<script>
+(function () {
+  var p = new URLSearchParams(location.search || location.hash.slice(1)), f = (p.get('f') || '').replace(/[^a-z0-9_.-]/gi, ''), t = p.get('t') || f;
+  document.getElementById('ttl').textContent = t; document.title = t;
+  var msg = document.getElementById('msg'), box = document.getElementById('pages'), scale = 1.4, doc = null, done = {};
+  if (!window.pdfjsLib || !f) { msg.textContent = 'This manual could not be opened.'; return; }
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'pdfjs/pdf.worker.min.js';
+  function slot(n) { var c = document.createElement('canvas'); c.id = 'pg' + n; c.setAttribute('data-n', n); c.width = 600; c.height = 800; box.appendChild(c); return c; }
+  function draw(n) {
+    if (done[n] || !doc) return; done[n] = 1;
+    doc.getPage(n).then(function (pg) {
+      var vp = pg.getViewport({ scale: scale }), c = document.getElementById('pg' + n);
+      c.width = vp.width; c.height = vp.height; pg.render({ canvasContext: c.getContext('2d'), viewport: vp });
+    });
+  }
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { var n = +e.target.getAttribute('data-n'); draw(n); if (n + 1 <= doc.numPages) draw(n + 1); } }); }, { rootMargin: '800px' }) : null;
+  pdfjsLib.getDocument({ url: 'manuals/' + f, disableAutoFetch: true }).promise.then(function (d) {
+    doc = d; msg.textContent = ''; document.getElementById('of').textContent = 'of ' + d.numPages;
+    for (var i = 1; i <= d.numPages; i++) { var c = slot(i); if (io) io.observe(c); }
+    if (!io) for (var j = 1; j <= Math.min(5, d.numPages); j++) draw(j);
+    var start = +(p.get('p') || 1); if (start > 1) setTimeout(function () { document.getElementById('pg' + start).scrollIntoView(); }, 50);
+  }).catch(function () {
+    msg.innerHTML = 'This manual is not on this phone. It comes with the <b>full edition</b> or the <a href="packs.html">Manuals pack</a>.';
+  });
+  document.getElementById('go').onchange = function () { var n = Math.max(1, Math.min(doc ? doc.numPages : 1, +this.value || 1)); var c = document.getElementById('pg' + n); if (c) { draw(n); c.scrollIntoView(); } };
+  document.getElementById('zm').onclick = function () { box.style.width = box.style.width ? '' : '180%'; };
+})();
+</script>
+<script>window.SK_NAV = [['home','home','Home','index.html'], ['books','book','Library','books.html'], ['tools','tools','Tools','tools.html'], ['print','print','Print','print_book.html'], ['packs','pack','Packs','packs.html']];</script>
+<script src="sk-icons.js"></script><script src="sk-icons-app3.js"></script><script src="sk-ui.js"></script>
+</body></html>

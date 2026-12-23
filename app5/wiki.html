@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Encyclopedia</title>
+<link rel="stylesheet" href="sh.css"><link rel="stylesheet" href="theme.css">
+<script src="app.js"></script>
+<style>
+.art{overflow-wrap:anywhere}.art table{display:block;overflow-x:auto;max-width:100%;border-collapse:collapse;font-size:14px}
+.art td,.art th{border:1px solid #dfe6eb;padding:4px 6px;vertical-align:top}.art h2{font-size:20px;margin:18px 0 6px}.art h3{font-size:17px}
+.art code.tex{background:#f1f5f7;padding:0 4px;border-radius:4px;font-size:13px}.art img{display:none}
+.art .infobox,.art .navbox{display:none}.lic{font-size:12.5px;color:#5b6b78;margin-top:16px}
+</style>
+<link rel="stylesheet" href="sk-old-skin.css"><script src="sk-looks.js"></script><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../icon-192.png"><script src="../site.js"></script>
+</head>
+<body data-nav="books">
+<header class="top"><a href="index.html"><img class="logo" src="img/icon.png" alt="Home"></a><div class="tt"><p class="series">Survival Knowledge</p><h1 id="ttl">Encyclopedia</h1><p id="sub">Offline Wikipedia</p></div></header>
+<main class="wrap" id="M"><p class="muted">Loading…</p></main>
+<script>window.SK_NAV = [['home','home','Home','index.html'], ['books','book','Library','library.html'], ['tools','tools','Tools','tools.html'], ['print','print','Print','print_book.html'], ['packs','pack','Packs','packs.html']];</script>
+<script src="sk-icons.js"></script><script src="sk-ui.js"></script><script src="sk.js"></script>
+<script>
+(function () {
+  var M = document.getElementById('M'), T = [], IDX = {}, LAB = {}, SRC = {}, RED = {}, POS = {}, SH = {}, waiting = {};
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function load(src, cb) { var s = document.createElement('script'); s.src = src; s.onload = function () { cb(); }; s.onerror = function () { cb(new Error(src)); }; document.head.appendChild(s); }
+  window.WIKI = {
+    topics: function (t) { T = t; },
+    index: function (k, label, src, idx, red) { IDX[k] = idx; LAB[k] = label; SRC[k] = src; RED[k] = red; POS[k] = {}; idx.forEach(function (a, i) { POS[k][a[0]] = i; }); },
+    shard: function (k, n, obj) { SH[k + n] = obj; (waiting[k + n] || []).forEach(function (f) { f(); }); delete waiting[k + n]; }
+  };
+  function head(t, s) { document.getElementById('ttl').textContent = t; document.getElementById('sub').textContent = s || 'Offline Wikipedia'; document.title = t; }
+  function home() {
+    head('Encyclopedia');
+    M.innerHTML = '<input type="search" id="wq" placeholder="Search article titles in every topic" autocomplete="off"><div id="wr" class="res card flat" style="margin-top:8px"></div>' +
+      '<div class="section-title">Topics</div><div class="card flat toc">' + T.map(function (t) {
+        return '<a href="#' + t[0] + '"><span></span>' + esc(t[1]) + ' <small class="muted">&nbsp;' + t[2].toLocaleString('en-AU') + ' articles</small></a>'; }).join('') + '</div>' +
+      '<p class="lic">Text from Wikipedia, the free encyclopedia, via Kiwix offline editions. Licensed CC BY-SA 4.0; authors are the Wikipedia contributors listed in each article\'s history on wikipedia.org. Pictures are left out to save space. Wikipedia can contain errors: check anything safety-critical.</p>';
+    var q = document.getElementById('wq'), r = document.getElementById('wr');
+    q.oninput = function () { search(q.value, r, null); };
+    try { var s = sessionStorage.getItem('wq'); if (s) { q.value = s; search(s, r, null); } } catch (e) { }
+  }
+  function search(v, out, only) {
+    v = v.trim().toLowerCase(); try { sessionStorage.setItem('wq', v); } catch (e) { }
+    if (v.length < 2) { out.innerHTML = ''; return; }
+    var hits = [];
+    (only ? [only] : Object.keys(IDX)).forEach(function (k) {
+      IDX[k].forEach(function (a) { var t = a[1].toLowerCase(), at = t.indexOf(v); if (at >= 0) hits.push([at === 0 ? 0 : 1, t.length, k, a]); });
+    });
+    hits.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+    out.innerHTML = hits.length ? hits.slice(0, 60).map(function (h) { return '<a href="#' + h[2] + '/' + encodeURIComponent(h[3][0]) + '"><b>' + esc(h[3][1]) + '</b><small>' + esc(LAB[h[2]]) + '</small></a>'; }).join('') +
+      (hits.length > 60 ? '<p class="muted">' + hits.length + ' matches; type more to narrow.</p>' : '') : '<p class="muted">No titles match. Try one word.</p>';
+  }
+  function topic(k) {
+    head(LAB[k], IDX[k].length.toLocaleString('en-AU') + ' articles');
+    M.innerHTML = '<p><a class="chip" href="#">All topics</a></p><input type="search" id="tq" placeholder="Search ' + esc(LAB[k]) + ' titles" autocomplete="off"><div id="tr" class="res card flat" style="margin-top:8px"></div>' +
+      '<div class="section-title">A to Z</div><div class="chips">' + 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(function (c) { return '<a class="chip" href="#" data-l="' + c + '">' + c + '</a>'; }).join('') + '</div><div id="tl" class="res card flat"></div>';
+    var q = document.getElementById('tq'), r = document.getElementById('tr'), l = document.getElementById('tl');
+    q.oninput = function () { search(q.value, r, k); };
+    M.querySelector('.chips').onclick = function (e) { var c = e.target.getAttribute && e.target.getAttribute('data-l'); if (!c) return; e.preventDefault();
+      l.innerHTML = IDX[k].filter(function (a) { return a[1].charAt(0).toUpperCase() === c; }).slice(0, 400).map(function (a) { return '<a href="#' + k + '/' + encodeURIComponent(a[0]) + '">' + esc(a[1]) + '</a>'; }).join(''); };
+  }
+  function article(k, p) {
+    if (POS[k][p] == null && RED[k][p]) p = RED[k][p];
+    var i = POS[k][p]; if (i == null) { M.innerHTML = '<p>Article not found in this offline edition.</p><a class="btn" href="#' + k + '">Back to ' + esc(LAB[k]) + '</a>'; return; }
+    var a = IDX[k][i], n = a[2], key = k + n;
+    head(a[1], LAB[k]);
+    function show() {
+      var h = SH[key][p] || '';
+      M.innerHTML = '<p class="noprint"><a class="chip" href="#' + k + '">' + esc(LAB[k]) + '</a> <a class="chip" href="#">All topics</a></p><div class="card art body"><h2 style="margin-top:0">' + esc(a[1]) + '</h2>' + h +
+        '<p class="lic">From Wikipedia (' + esc(SRC[k]) + '), CC BY-SA 4.0, by Wikipedia contributors.</p></div>';
+      window.scrollTo(0, 0);
+    }
+    if (SH[key]) return show();
+    M.innerHTML = '<p class="muted">Opening…</p>';
+    (waiting[key] = waiting[key] || []).push(show);
+    if (waiting[key].length === 1) load('wiki/' + k + '/s' + ('00' + n).slice(-3) + '.js', function (err) { if (err) M.innerHTML = '<p>Could not open this article.</p>'; });
+  }
+  M.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('.art a[href="#"]'); if (a) e.preventDefault(); });
+  function render() {
+    var h = decodeURIComponent(location.hash.slice(1)), s = h.indexOf('/');
+    if (!h) return home();
+    var k = s < 0 ? h : h.slice(0, s), p = s < 0 ? '' : h.slice(s + 1);
+    if (!IDX[k]) return home();
+    p ? article(k, p) : topic(k);
+  }
+  window.bookBack = function () { var h = location.hash.slice(1); if (!h) return 0; var s = h.indexOf('/'); location.hash = s < 0 ? '' : h.slice(0, s); return 1; };
+  load('wiki/topics.js', function (err) {
+    if (err || !T.length) { head('Encyclopedia'); M.innerHTML = '<div class="card"><p>The offline encyclopedia (Wikipedia: Chemistry, Mathematics, Physics) comes with the <b>full edition</b> of the Rebuild Library, or add the <b>Offline Wikipedia</b> pack.</p><a class="btn" href="packs.html">Packs</a> <a class="btn white" href="index.html">Home</a></div>'; return; }
+    var left = T.length;
+    T.forEach(function (t) { load('wiki/' + t[0] + '/index.js', function () { if (--left === 0) { window.addEventListener('hashchange', render); render(); } }); });
+  });
+})();
+</script>
+</body>
+</html>

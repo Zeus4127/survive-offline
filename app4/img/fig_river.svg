@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" font-family="Trebuchet MS, Arial, sans-serif">
+  <rect width="420" height="300" fill="#dff3c8"/>
+  <path d="M0 40 Q210 20 420 44 L420 110 Q210 92 0 112Z" fill="#7cc8f0" stroke="#1f3347" stroke-width="2"/>
+  <circle cx="60" cy="28" r="12" fill="#2f9a4a" stroke="#1f3347" stroke-width="2"/>
+  <text x="80" y="24" font-size="13" font-weight="bold" fill="#1f3347">Far tree</text>
+  <g stroke="#1f3347" stroke-width="2.5" fill="none">
+    <line x1="60" y1="130" x2="340" y2="130"/>
+    <line x1="340" y1="130" x2="340" y2="232"/>
+  </g>
+  <line x1="60" y1="28" x2="340" y2="232" stroke="#e8392b" stroke-width="2" stroke-dasharray="6 5"/>
+  <g fill="#ffd633" stroke="#1f3347" stroke-width="2">
+    <circle cx="60" cy="130" r="8"/><circle cx="200" cy="130" r="8"/><circle cx="340" cy="130" r="8"/><circle cx="340" cy="232" r="8"/>
+  </g>
+  <g font-size="15" font-weight="bold" fill="#1f3347">
+    <text x="40" y="156">A</text><text x="194" y="156">B (stick)</text><text x="350" y="134">C</text><text x="352" y="238">D</text>
+    <text x="100" y="180" font-size="13">40 paces</text><text x="240" y="180" font-size="13">40 paces</text>
+    <text x="250" y="292" font-size="13">C to D = river width</text>
+  </g>
+</svg>

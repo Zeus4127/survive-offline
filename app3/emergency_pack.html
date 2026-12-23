@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emergency pack</title><link rel="stylesheet" href="sh.css"><link rel="stylesheet" href="theme.css"><script src="app.js"></script>
+<style>
+body{background:#fff}.wrap{max-width:900px}
+h1{font-size:26px;margin:0 0 4px}.sub{color:#5b6b78;margin:0 0 14px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 16px}
+.nums div{border:1px solid #c9d3da;border-radius:10px;padding:8px 10px;font-size:13px}.nums b{display:block;font-size:20px}
+.f{display:grid;grid-template-columns:200px 1fr;gap:8px 12px;align-items:end;margin:6px 0}.ln{display:block;border-bottom:1px solid #8a98a3;height:22px}
+.cols{columns:2;column-gap:18px}.pc{break-inside:avoid;border:1px solid #dfe6eb;border-radius:10px;padding:8px 10px;margin:0 0 10px;font-size:12.5px}
+.pc h3{margin:0 0 4px;font-size:14px;color:#b3261e}.pc ol,.pc ul{margin:0;padding-left:18px}.pc li{margin:2px 0}
+.pc table{font-size:11.5px}.pc img,.pc [data-calc],.pc [data-flow],.pc [data-list]{display:none}
+.pg{break-after:page}
+@page{size:A4;margin:12mm}
+</style><link rel="stylesheet" href="sk-old-skin.css"><script src="sk-looks.js"></script><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../icon-192.png"><script src="../site.js"></script>
+</head><body class="no-nav">
+<div class="noprint" style="position:sticky;top:0;background:#fff;border-bottom:1px solid #dfe6eb;padding:8px 12px;z-index:9">
+<a class="btn outline" href="index.html">Home</a> <button class="btn" id="pr">Print or save as PDF</button></div>
+<main class="wrap">
+<section class="pg">
+<p class="series" style="letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#8a5f00;margin:0">Survival Knowledge: Machines, Power &amp; Build</p>
+<h1>Emergency pack</h1><p class="sub">Print this, fill it in by hand, and keep a copy in each vehicle, boat and the workshop. It works when the phone does not.</p>
+<div class="nums"><div>Police, fire, ambulance<b>000</b></div><div>From any mobile<b>112</b></div><div>SES (storm, flood)<b>132 500</b></div>
+<div>Poisons information<b>13 11 26</b></div><div>Before You Dig<b>1100</b></div><div>UHF emergency<b>Ch 5 / 35</b></div>
+<div>Marine distress<b>VHF 16 · 27 MHz 88</b></div><div>Air emergency<b>121.5 MHz · 7700</b></div><div>Roadside assistance<span class="ln"></span></div></div>
+<h2>Our details</h2>
+<div class="f"><span>Vehicle / rego</span><span class="ln"></span><span>Boat name / rego</span><span class="ln"></span><span>EPIRB / PLB ID (HEX)</span><span class="ln"></span>
+<span>Electricity network faults</span><span class="ln"></span><span>Gas emergency line</span><span class="ln"></span><span>Main power switch is at</span><span class="ln"></span>
+<span>Gas shut-off is at</span><span class="ln"></span><span>Water shut-off is at</span><span class="ln"></span><span>Fuel stored at</span><span class="ln"></span>
+<span>Who knows our trip plans</span><span class="ln"></span><span>Local UHF repeater channel</span><span class="ln"></span></div>
+<h2>Distress call (radio)</h2>
+<p><b>MAYDAY, MAYDAY, MAYDAY.</b> This is [name × 3]. MAYDAY [name]. Position [GPS or distance and direction from a landmark]. [What is wrong]. [Number of people]. [Help needed]. Over.<br>
+Urgent but not life-threatening: <b>PAN PAN</b> (× 3). No answer: set off the beacon.</p>
+</section>
+<section><h2>Fix it now and emergency cards</h2><div class="cols" id="cards"></div></section>
+</main>
+<script src="bookkit.js"></script><script src="books_all.js"></script><script src="kit.js"></script>
+<script>
+(function () {
+  document.getElementById('pr').onclick = function () { if (window.SH) SH.print('Emergency pack'); else window.print(); };
+  var pick = [];
+  var fix = Book.get('fix'); if (fix) fix.chapters.forEach(function (c) { pick.push(c); });
+  [['water', 'emerg'], ['air', 'emerg'], ['power', 'uhf'], ['pro', 'electrical'], ['pro', 'gas']].forEach(function (x) {
+    var b = Book.get(x[0]); if (!b) return; b.chapters.forEach(function (c) { if (c.id === x[1]) pick.push(c); }); });
+  document.getElementById('cards').innerHTML = pick.map(function (c) {
+    return '<div class="pc"><h3>' + Kit.esc(c.t) + '</h3>' + c.body.replace(/<a [^>]*>|<\/a>/g, '') + '</div>'; }).join('');
+})();
+</script>
+</body></html>

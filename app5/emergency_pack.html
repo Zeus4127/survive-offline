@@ -1,0 +1,58 @@
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emergency pack</title><link rel="stylesheet" href="sh.css"><link rel="stylesheet" href="theme.css"><script src="app.js"></script>
+<style>
+body{background:#fff}.wrap{max-width:900px}
+.pg{break-after:page}.pg:last-child{break-after:auto}
+h1{font-size:26px;margin:0 0 4px}.sub{color:#5b6b78;margin:0 0 14px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 16px}
+.nums div{border:1px solid #c9d3da;border-radius:10px;padding:8px 10px}.nums b{display:block;font-size:22px}
+.f{display:grid;grid-template-columns:180px 1fr;gap:8px 12px;align-items:end;margin:8px 0}.ln{display:block;border-bottom:1px solid #8a98a3;height:22px}
+.cols{columns:2;column-gap:18px}.pc{break-inside:avoid;border:1px solid #dfe6eb;border-radius:10px;padding:8px 10px;margin:0 0 10px;font-size:12.5px}
+.pc h3{margin:0 0 4px;font-size:14px;color:#b3261e}.pc ol{margin:0;padding-left:18px;list-style:decimal;counter-reset:none}.pc ol>li{background:none;border:0;padding:0;margin:2px 0;min-height:0}
+.pc ol>li::before{content:none}.no{margin:4px 0 0;color:#5b6b78}
+.sig td,.sig th{border:1px solid #c9d3da;padding:6px 8px;text-align:left}.sig{border-collapse:collapse;width:100%;font-size:14px}
+@page{size:A4;margin:12mm}
+</style><link rel="stylesheet" href="sk-old-skin.css"><script src="sk-looks.js"></script><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../icon-192.png"><script src="../site.js"></script>
+</head><body class="no-nav">
+<div class="noprint" style="position:sticky;top:0;background:#fff;border-bottom:1px solid #dfe6eb;padding:8px 12px;z-index:9">
+<a class="btn outline" href="index.html">Home</a> <button class="btn" onclick="(window.SH?SH.print('Emergency pack'):window.print())">Print or save as PDF</button></div>
+<main class="wrap">
+<section class="pg">
+<p class="series" style="letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#b3261e;margin:0"><span data-app="series">Survival Knowledge</span></p>
+<h1>Emergency pack</h1><p class="sub">Print this, fill it in by hand, and keep it with your first aid kit and in the car. It works when the phone does not.</p>
+<div class="nums"><div>Police, fire, ambulance<b>000</b></div><div>From any mobile<b>112</b></div><div>Poisons information<b>13 11 26</b></div>
+<div>SES (storm, flood)<b>132 500</b></div><div>Lifeline<b>13 11 14</b></div><div>Diver emergency<b>1800 088 200</b></div></div>
+<h2>Our details</h2>
+<div class="f"><span>Home address</span><span class="ln"></span><span>Nearest town / road</span><span class="ln"></span><span>Meeting place</span><span class="ln"></span><span>Out-of-area contact</span><span class="ln"></span>
+<span>Doctor / clinic</span><span class="ln"></span><span>PLB / EPIRB ID</span><span class="ln"></span><span>UHF channel we use</span><span class="ln"></span></div>
+<h2>People</h2>
+<table class="sig"><tr><th>Name</th><th>Date of birth</th><th>Medical conditions</th><th>Medicines and allergies</th></tr>
+<tr><td>&nbsp;</td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr></table>
+<h2>When you call 000</h2><ol class="steps"><li>Say which service: police, fire or ambulance.</li><li>Say where you are: address, or road and nearest landmark, or GPS numbers (latitude first). Write them here: <span class="ln"></span></li><li>Say what happened and how many people are hurt.</li><li>Do what the operator says. Do not hang up until they tell you to.</li></ol>
+</section>
+<section class="pg"><h1>Signals</h1><p class="sub">For when you need to be found.</p>
+<table class="sig"><tr><th>Signal</th><th>Meaning</th></tr>
+<tr><td>Three of anything: 3 fires, 3 whistle blasts, 3 flashes, 3 shots</td><td>Distress, I need help</td></tr>
+<tr><td>SOS: · · · — — — · · · (light, sound or written large on the ground)</td><td>Distress</td></tr>
+<tr><td>Arms raised in a Y</td><td>Yes, we need help (to a helicopter)</td></tr>
+<tr><td>One arm up, one arm down</td><td>No, we do not need help</td></tr>
+<tr><td>V on the ground</td><td>Require assistance</td></tr><tr><td>X on the ground</td><td>Require medical assistance</td></tr>
+<tr><td>Arrow on the ground</td><td>We have gone this way</td></tr></table>
+<h2>Lost?</h2><ol class="steps"><li>Stop. Sit, think, look, plan. Do not walk faster or downhill into gullies.</li><li>Stay with your vehicle, or in one place, if people know your plans.</li><li>Shelter from sun, wind and rain. Ration sweat, not water.</li><li>Make yourself big and bright: signals above, a fire with green leaves for smoke in the day.</li><li>Set off your PLB if you are in danger.</li></ol>
+</section>
+<section class="pg"><h1>Most urgent pages</h1><p class="sub">The pages from this app you most need when the phone is dead. First aid follows the Australian (ANZCOR) guidelines. Call 000 first.</p>
+<div class="cols" id="cards"></div></section>
+<p class="muted"><span data-app="series">Survival Knowledge</span>: <span data-app="name"></span>, version <span data-app="version"></span>, printed from the app. This pack supports, but does not replace, a first aid course.</p>
+</main>
+<script src="sk.js"></script><script src="bookkit.js"></script><script src="books_all.js"></script>
+<script>
+(function () {
+  var refs = (window.APP && APP.emergencyPack) || [];
+  document.getElementById('cards').innerHTML = refs.map(function (r) {
+    var p = r.split('/'), b = Book.get(p[0]); if (!b) return '';
+    var c = b.chapters.filter(function (x) { return x.id === p[1]; })[0]; if (!c) return '';
+    var body = c.body.replace(/<div data-(calc|list|flow)="[^"]*"><\/div>/g, '').replace(/<img[^>]*>/g, '');
+    return '<div class="pc"><h3>' + c.t + '</h3>' + body + '</div>';
+  }).join('');
+})();
+</script></body></html>
