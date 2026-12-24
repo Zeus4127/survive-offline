@@ -121,7 +121,7 @@ Book.add({
 <ol><li><b>Clear it first.</b> Let it settle, then pour through a cloth, or through a bottle with the bottom cut off packed with cloth, sand and crushed charcoal. This removes dirt, not germs.</li>
 <li><b>Boil:</b> bring to a rolling boil. That is enough at any height in Australia. Let it cool covered.</li>
 <li><b>Or filter with a real filter</b> (Sawyer Squeeze or Mini, LifeStraw, Katadyn BeFree, MSR): removes bacteria and parasites but not viruses, so add chlorine if people or stock foul the source.</li>
-<li><b>Or chlorine:</b> tablets (Aquatabs, Micropur) as the packet says; or plain unscented household bleach of about 4 to 6% at 2 drops per litre of clear water, 4 if cloudy, wait 30 minutes. It should smell faintly of chlorine. Chlorine does not reliably kill Cryptosporidium: boiling or a filter does.</li>
+<li><b>Or chlorine:</b> tablets (Aquatabs, Micropur) as the packet says; or plain unscented household bleach of about 4 to 6% at 2 drops per litre of clear water, 4 if cloudy. Wait 30 minutes (1 hour at 15 °C, 2 hours at 5 °C). It should smell faintly of chlorine. Chlorine does not reliably kill Cryptosporidium: boiling or a filter does.</li>
 <li><b>Or sunlight (SODIS):</b> clear water in a clear PET bottle of 2 litres or less, laid in full sun for 6 hours (2 days if cloudy).</li></ol>
 <p class="danger">Boiling and filtering do not remove chemicals, fuel, heavy metals, blue-green algae toxins or salt. Avoid water with a scum of green paint-like algae, dead animals in it, an oily sheen, or below mines and farms where sprays are used. Sea water and urine dehydrate you faster.</p>
 <h3>Carrying and rationing</h3>
@@ -190,7 +190,7 @@ Book.add({
 <h3>3. Shock</h3>
 <p>Pale, cold, clammy skin, fast weak pulse, fast breathing, thirst, anxiety, then confusion. It means not enough blood is reaching the organs, from bleeding (seen or inside), burns, severe dehydration or infection.</p>
 <ul><li>Lay them flat. Stop any bleeding. Insulate under and over them: cold makes shock and bleeding worse.</li>
-<li>Reassure. Nothing by mouth if surgery may be within hours; if help is more than a few hours away and they are awake and not vomiting, give small sips of water.</li>
+<li>Reassure. Give nothing to eat or drink.</li>
 <li>Record pulse and breathing every 15 minutes. A pulse that keeps rising is bleeding that has not stopped.</li></ul>
 <h3>4. Head to toe check</h3>
 <p>Once the first threats are dealt with, check everything in order with your hands and eyes: head, neck, chest (both sides rising equally?), belly (hard or sore?), pelvis, each leg, each arm, then the back. Ask what hurts, what happened, what medicines and allergies they have, and when they last ate and drank. Write it down with the time.</p>
@@ -209,7 +209,7 @@ Book.add({
 <li><b>Sending runners:</b> two people if possible, carrying a written note: exact place (grid reference or coordinates), what happened and when, the casualty's condition, what you have done, how many are there, and what you need.</li>
 <li>Leave the casualty with someone, shelter, water and a light. Mark the site so it can be seen from the air: bright cloth, a big V of logs or rocks, smoke by day and fire by night.</li></ul>
 <h3>7. How long to continue CPR</h3>
-<p>Continue until the person starts breathing normally, a defibrillator or medical help takes over, you are physically unable to go on, or it becomes dangerous. In remote places with no help coming, wilderness medicine guidelines consider it reasonable to stop after about 30 minutes with no sign of life, except in drowning in cold water, hypothermia, lightning strike and children, where longer efforts have saved people.</p>
+<p>Continue until the person starts breathing normally, a defibrillator or medical help takes over, you are physically unable to go on, or it becomes dangerous. There is no set time to stop. Keep going until they recover, a health professional takes over, or you are too exhausted to continue.</p>
 <p>Each injury has its own card in Emergency cards. Longer-term care (wounds, infection, broken bones, nursing, childbirth) is in SK Food, Water &amp; Health.</p>`,
     scale: { 1: '<p>Alone and injured: stop the bleeding first, then call, then make yourself warm and visible. Carry a PLB on your body, not in the pack.</p>', 10: '<p>About 10: two trained first aiders, one kit that everyone can find, and a practised plan for who goes for help.</p>', 70: '<p>Up to 70: a first aid post, a stretcher, four or more trained people, written casualty cards, and a radio schedule with the nearest help.</p>' },
     src: 'ANZCOR Guidelines 2 to 8 (basic life support), 9.1.1 (bleeding and tourniquets), 9.2.3 (shock), 9.4.8 (envenomation); Wilderness Medical Society practice guidelines for wound care and spine; St John Ambulance Australia; our own words' }

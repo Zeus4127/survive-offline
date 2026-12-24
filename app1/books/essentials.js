@@ -10,7 +10,7 @@ Book.add({
       body: '<p class="muted">The short version. The full version is in the Survival Knowledge app <a class="xapp" href="xapp:2/books.html#water">Food, Water &amp; Health</a>.</p><ul>' +
         '<li><b>How much:</b> at least 3 litres a person a day to drink in mild weather, 5 to 7 in heat or hard work. Store 10 litres a person a day for drinking, cooking and washing at home in an emergency.</li>' +
         '<li><b>Finding it:</b> rain, creeks and soaks first. Green trees and birds flying low at dusk often point to water. Dig on the outside of a dry creek bend. Collect dew and rain on plastic sheeting.</li>' +
-        '<li><b>Make it safe:</b> boil for 1 minute (3 minutes in high country) is best. Filter cloudy water through cloth first. Household bleach (4-5%, unscented): 2 drops a litre for clear water, 4 for cloudy, wait 30 minutes (NHMRC drinking water guidelines).</li>' +
+        '<li><b>Make it safe:</b> boil for 1 minute (3 minutes in high country) is best. Filter cloudy water through cloth first. Household bleach (4-5%, unscented): 2 drops a litre for clear water, 4 for cloudy. Wait 30 minutes at 25°C, 1 hour at 15°C or 2 hours at 5°C (NSW Health).</li>' +
         '<li><b>Never drink:</b> sea water, urine, flood water without treatment, or water from mine sites and drains.</li>' +
         '<li><b>Rainwater tanks:</b> first-flush diverters, screened inlets, clean gutters, and a tight lid stop most problems. Test bores before drinking.</li>' +
         '<li><b>Storing:</b> clean food-grade containers, out of the sun, replace every 6 months. Mark the date.</li></ul>' },

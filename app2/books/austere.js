@@ -36,13 +36,13 @@ Book.add({
     { id: 'bones', icon: '🦴', t: 'Broken bones and dislocations when help is days away', k: 'set bone fracture reduce traction dislocation shoulder finger splint heal',
       body: '<div class="warn">Realigning bones and joints is taught on wilderness and remote area first aid courses. Without training, splint the limb as it lies and evacuate if at all possible.</div>' +
         '<h3>Broken long bones (arm, leg)</h3><ul><li>Check the circulation past the break: colour, warmth, feeling, pulse.</li>' +
-        '<li>If the limb is badly bent <b>and</b> the hand or foot is cold, pale or without a pulse, and help is days away, wilderness courses teach gentle <b>in-line traction</b>: one person steadies the limb above the break, the other pulls slowly and steadily along the line of the bone to bring it straight. Stop if the pain sharply increases or there is resistance. Then splint.</li>' +
-        '<li>Splint so the joints above and below can\'t move, padded well. Check circulation every 15 to 30 minutes.</li>' +
+        '<li>Never try to straighten a bent limb or push a bone back. If the hand or foot is cold, pale or without a pulse, it is an emergency: call 000 or use your beacon, and splint the limb as you find it.</li>' +
+        '<li>Splint so the joints above and below can\'t move, padded well. Check circulation every 15 minutes.</li>' +
         '<li>Healing: most adult arm bones 6 to 8 weeks, leg bones 8 to 12 weeks or more. Keep it splinted and don\'t take weight on a broken leg (make crutches).</li>' +
         '<li>Open fractures (bone through skin): flush gently with lots of clean water, cover, splint. Very high infection risk.</li></ul>' +
-        '<h3>Dislocations</h3><ul><li><b>Finger:</b> commonly put back by pulling gently along the line of the finger while pushing the base back into place. Then buddy-strap it to the next finger.</li>' +
-        '<li><b>Shoulder:</b> several gentle methods are taught on courses (for example slowly turning the forearm outwards with the elbow at the side, or hanging the arm with a light weight while lying face down). They rely on muscle relaxation, not force. Never pull hard or use a foot in the armpit.</li>' +
-        '<li><b>Kneecap:</b> often slips back when the knee is slowly straightened.</li>' +
+        '<h3>Dislocations</h3><ul><li><b>Finger:</b> do not try to put it back. Splint it as it is and get medical help.</li>' +
+        '<li><b>Shoulder:</b> do not try to put it back. Support the arm in the most comfortable position and get medical help.</li>' +
+        '<li><b>Kneecap:</b> do not try to put it back. Splint the leg as you find it and get medical help.</li>' +
         '<li>Hips, elbows, ankles, and any dislocation with a possible break need skilled help.</li>' +
         '<li>Afterwards: a sling or splint for 2 to 3 weeks, then gentle movement.</li></ul>' },
     { id: 'dental', icon: '🦷', t: 'Dental care without a dentist', k: 'dentistry dental toothache abscess filling extraction tooth pulled',
@@ -57,7 +57,7 @@ Book.add({
       body: '<p>Children\'s doses depend on <b>weight</b>, not age. Always use the strength printed on your bottle and the measuring device in the box. Source: Royal Children\'s Hospital Melbourne Kids Health Info and the product labels.</p>' +
         '<ul><li><b>Paracetamol:</b> 15 mg per kg, every 4 to 6 hours, no more than 4 doses in 24 hours.</li>' +
         '<li><b>Ibuprofen:</b> 5 to 10 mg per kg, every 6 to 8 hours, no more than 3 doses in 24 hours, with food. Not for babies under 3 months, or children who are dehydrated, have asthma made worse by it, or chickenpox.</li>' +
-        '<li>Babies under 3 months with a fever need a doctor, not just medicine.</li></ul>' +
+        '<li>Babies under 3 months with a fever need a hospital emergency department straight away, not just medicine.</li></ul>' +
         '<div data-calc="kiddose"></div>' +
         '<div class="danger">Too much paracetamol harms the liver. Never give two products that both contain paracetamol. If you think a child had too much: <b>Poisons Information 13 11 26</b>, even if they seem well.</div>' },
     { id: 'nursing', icon: '🛏️', t: 'Nursing someone sick at home', k: 'nursing care bedridden pressure sores bed bath fluids feeding sick room',

@@ -59,7 +59,7 @@ Book.add({
         '<li>Commonly foraged introduced species (saffron milk cap and slippery jack under pine trees) have look-alikes. Learn from an expert in person first.</li>' +
         '<li>Australian native fungi are poorly studied: many have never been tested for safety.</li>' +
         '<li><b>Health departments in every state advise: don\'t eat wild mushrooms</b> unless an expert has identified them.</li>' +
-        '<li>Ate a wild mushroom and feel sick, or not sure? Call <b>Poisons Information 13 11 26</b> straight away, keep the leftovers, don\'t wait for symptoms.</li></ul>' },
+        '<li>Ate a wild mushroom and feel unwell? Call <b>000</b>. Feel fine? Call <b>Poisons Information 13 11 26</b> straight away and don\'t wait for symptoms. Keep the leftovers.</li></ul>' },
     { id: 'deadly', icon: '☠️', t: 'Deadly and harmful plants', k: 'poisonous plants oleander cycad castor gympie stinging tree white cedar lantana rhubarb leaves angels trumpet',
       body: '<table><tr><th>Plant</th><th>Danger</th></tr>' +
         '<tr><td><b>Oleander</b> (common garden hedge)</td><td>Every part, even smoke from burning it and water from vases, can stop the heart. Never use the sticks for cooking.</td></tr>' +

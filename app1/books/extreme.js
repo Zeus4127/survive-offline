@@ -53,7 +53,7 @@ Book.add({
         '<li><b>Water and fuel:</b> at least 7 litres of water per person per day in the outback, plus fuel range with a safety margin. Fuel stops can be 500 km apart.</li>' +
         '<li><b>Tyre pressures:</b> lower them for sand (often to about 16 to 20 psi) and corrugations, and pump back up for bitumen. Drive slower on low pressures.</li>' +
         '<li><b>Recovery safety:</b> only use rated recovery points, never a tow ball. Keep everyone well clear of a snatch strap, and use a dampener over it.</li>' +
-        '<li><b>Water crossings:</b> walk it first if safe; never cross flood water or crocodile country creeks on foot (see Terrain: river crossings).</li>' +
+        '<li><b>Water crossings:</b> never drive, ride or walk through floodwater. At a normal, slow creek, check the depth and bottom first, but never on foot in crocodile country (see Terrain: river crossings).</li>' +
         '<li><b>Keys:</b> carry a spare key on a different person or hidden on your body, not in the car. Locked out of your own vehicle in the bush: call your roadside service or police; satellite messengers can reach them with no signal.</li><li><b>Breakdown:</b> stay with the vehicle. Use the PLB if you are in danger, rig shade, and ration sweat, not water.</li>' +
         '<li><b>Communication:</b> UHF CB radio (channel 40 for highways, 5 and 35 for emergencies in many areas), a satellite messenger or phone, and a PLB.</li></ul>' +
         '<div class="law"><b>Permits:</b> many desert tracks and Aboriginal lands need a permit, and some parks need a pass. Tracks close in the wet season. Check the state road and park sites.</div>' },

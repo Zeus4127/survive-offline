@@ -19,7 +19,7 @@ Book.add({
         '<div class="danger">Paracetamol overdose damages the liver with no early signs. Many cold and flu products also contain paracetamol: don\'t double up. Overdose or a child got into them: <b>Poisons Information 13 11 26</b> even if they seem fine.</div>' +
         '<h3>Ibuprofen (e.g. Nurofen)</h3><p><b>Adults and children 12+:</b> 200 to 400 mg every 6 to 8 hours with food. <b>No more than 1,200 mg in 24 hours</b> without a doctor\'s advice. <i>Source: TGA-approved Australian over-the-counter labels.</i></p>' +
         '<p><b>Don\'t take ibuprofen</b> if: stomach ulcer or bleeding, kidney disease, heart failure, on blood thinners, asthma made worse by anti-inflammatories, dehydrated (it can harm the kidneys), or pregnant (talk to a doctor). Good for sprains, teeth and period pain.</p>' +
-        '<h3>Aspirin</h3><p>Keep some for <b>suspected heart attack: 300 mg chewed once</b> (ANZCOR Guideline 9.2.1). Not for children or teenagers (Reye\'s syndrome), not for people on blood thinners or with aspirin allergy.</p>' },
+        '<h3>Aspirin</h3><p>Keep some for <b>suspected heart attack: 300 mg chewed once</b> (ANZCOR Guideline 9.2.1). Not for children or teenagers (Reye\'s syndrome), not for anyone with an aspirin allergy. If they take blood thinners, ask the 000 operator first.</p>' },
     { id: 'other', icon: '🩺', t: 'Other medicines worth stocking', k: 'antihistamine loratadine ors loperamide hydrocortisone antiseptic',
       body: '<p>Follow the packet for every one of these. A pharmacist can tell you which suit your family.</p><ul>' +
         '<li><b>Non-drowsy antihistamine</b> (loratadine or cetirizine): hay fever, itchy rashes, insect bites. Does <b>not</b> treat anaphylaxis.</li>' +

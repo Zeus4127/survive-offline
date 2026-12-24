@@ -42,7 +42,7 @@ Book.add({
         '<li>Fish caught from deep water can suffer barotrauma (swollen belly or eyes): use a release weight to send them back down if your state recommends it.</li></ul>' +
         '<h3>Keeping fish</h3><ul><li>Kill quickly with a firm blow to the head or by spiking the brain (iki jime).</li><li>Bleed by cutting the gills, then put straight onto ice slurry (ice and seawater).</li>' +
         '<li>How to prepare, cook and store fish safely: see <a class="xapp" href="xapp:2/books.html">Food, Water &amp; Health</a>.</li>' +
-        '<li>Gut and clean within a few hours in warm weather. Keep fillets cold and eat or freeze within a day or two.</li>' +
+        '<li>Put fish on ice as soon as it is caught, then gut and clean it. Keep fillets on ice or in the fridge and eat or freeze within a day or two.</li>' +
         '<li>Some states require fish to be kept whole or with skin on until you are home, so size can be checked. Check before you fillet on the water.</li></ul>' },
     { id: 'danger-fish', icon: '⚠️', t: 'Dangerous and poisonous sea life', k: 'stonefish stingray pufferfish toadfish ciguatera blue-ringed octopus cone shell jellyfish',
       body: '<div class="danger"><b>Call 000</b> for any serious sting, bite or poisoning. Full first aid steps are in the Survive book.</div><ul>' +

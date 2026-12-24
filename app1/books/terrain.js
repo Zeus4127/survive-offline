@@ -47,7 +47,7 @@ Book.add({
         '<li>Watch for floating debris, a brown churning surface and a rising waterline: all mean stay out.</li></ul>' +
         '<h3>If you must walk across</h3><img class="fig" src="img/fig_river.svg" alt="Group river crossing facing upstream"><ul><li>Undo the pack hip belt and chest strap so you can drop it.</li><li>Keep boots on for grip. Face upstream and shuffle sideways, feeling with your feet.</li>' +
         '<li>Use a strong stick as a third leg, or cross in a group: link arms, strongest person upstream.</li><li>Never tie yourself to a rope in moving water: it can hold you under.</li></ul>' +
-        '<h3>Vehicles</h3><ul><li>Walk it first if it is safe, check depth and bottom, and know your vehicle\'s wading depth. Never cross a flooded causeway or bridge.</li></ul>' },
+        '<h3>Vehicles</h3><ul><li>Never drive, ride or walk through floodwater, or over a flooded causeway or bridge. At a normal, slow creek, check the depth and bottom first and know your vehicle\'s wading depth.</li></ul>' },
     { id: 'scrub', icon: '🌿', t: 'Moving through scrub, desert and mountains', k: 'scrub desert mountains heat cold walking pace',
       body: '<h3>Thick scrub and rainforest</h3><ul><li>Slow down: 1 km an hour is normal in thick bush. Plan for it.</li><li>Follow animal pads and ridgelines. Long sleeves and gaiters help with lawyer vine, prickles and snakes.</li>' +
         '<li>Check for ticks and leeches at every stop.</li></ul>' +
