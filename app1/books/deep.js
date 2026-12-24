@@ -24,7 +24,7 @@ Book.add({
 <ol><li><b>Gas lighter</b> (Bic). Carry two in different places. Wet: blow it dry and it works again.</li>
 <li><b>Matches</b> in a waterproof container with a striker.</li>
 <li><b>Ferro rod</b> (Light My Fire, or any 8 to 10 mm rod): works wet, thousands of strikes. Hold the scraper still against the tinder and pull the rod back, so you do not knock the tinder apart. Needs fine fluffy tinder or cotton wool.</li>
-<li><b>Car battery and jump leads</b> or steel wool across a 9 V battery; a magnifying lens or the bottom of a clear water-filled bottle in strong sun onto dark tinder.</li>
+<li><b>Steel wool across a 9 V battery</b> (never spark a car battery: it can explode and spray acid); a magnifying lens or the bottom of a clear water-filled bottle in strong sun onto dark tinder.</li>
 <li><b>Flint and steel onto char cloth.</b></li>
 <li><b>Friction (bow drill or hand drill):</b> a real skill needing dry soft wood and practice. Learn it before you need it, not when you are cold.</li></ol>
 <h3>Lighting it</h3>
@@ -186,7 +186,7 @@ Book.add({
 <ol><li>Press hard directly on the wound with a pad or your gloved hand. Do not lift it to look for 10 minutes. If blood soaks through, add more on top and press harder.</li>
 <li>Lay them down. Keep the pressure on with a firm bandage.</li>
 <li><b>Limb bleeding that pressure does not stop, or a limb torn off:</b> a tourniquet (CAT or SOFTT-W; or a wide band of cloth at least 5 cm, twisted tight with a stick). Place it 5 to 7 cm above the wound, never over a joint, and tighten until the bleeding stops. It hurts: that is right. Write the time on it or on their forehead. Do not loosen it once on; a medical team removes it.</li>
-<li><b>Wounds where a tourniquet cannot go</b> (groin, armpit, neck base): pack the wound firmly with gauze or clean cloth, right into its depth, and press on top with both hands for at least 10 minutes.</li></ol>
+<li><b>Wounds where a tourniquet cannot go</b> (groin, armpit): pack the wound firmly with gauze or clean cloth, right into its depth, and press on top with both hands for at least 10 minutes. For a neck wound, do not pack it: press on the bleeding side only, never both sides, and keep the airway clear.</li></ol>
 <h3>3. Shock</h3>
 <p>Pale, cold, clammy skin, fast weak pulse, fast breathing, thirst, anxiety, then confusion. It means not enough blood is reaching the organs, from bleeding (seen or inside), burns, severe dehydration or infection.</p>
 <ul><li>Lay them flat. Stop any bleeding. Insulate under and over them: cold makes shock and bleeding worse.</li>
@@ -238,7 +238,7 @@ Book.add({
 <tr><td>Set lines (emergency only)</td><td>A line tied to a springy branch over the water, baited hook near the bottom, checked at dawn and dusk; or a long line across a pool with 10 short droppers</td><td>Illegal in most inland waters in normal times</td></tr>
 <tr><td>Fish funnel trap (emergency only)</td><td>A cylinder of chicken wire or woven sticks 1 m long with a cone pointing inward at one end, baited, set facing downstream. Or a V of stakes or rocks across a shallow creek leading to a pen.</td><td>A bottle with its top cut off and pushed back in inverted catches minnows and shrimp for bait</td></tr>
 <tr><td>Tidal trap</td><td>A low horseshoe wall of rocks on a tidal flat, open to shore. Fish swim over at high tide and are stranded as it falls.</td><td>Aboriginal stone fish traps of this kind are still standing after thousands of years</td></tr>
-<tr><td>Shellfish and shore gathering</td><td>Pipis, cockles, oysters, mussels, periwinkles and limpets at low tide</td><td>Cook all. Never after heavy rain or near towns, drains or red or brown stained water (toxic algae).</td></tr>
+<tr><td>Shellfish and shore gathering</td><td>Pipis, cockles, oysters, mussels, periwinkles and limpets at low tide</td><td>Check your state fisheries or food authority for shellfish warnings first. Algal poisons can be there in clear water, and cooking does not remove them. If you cannot check, do not eat them. Never after heavy rain or near towns or drains. Cook all.</td></tr>
 <tr><td>Cage traps for rabbits</td><td>A wire cage with a treadle door, set beside a warren, baited with carrot or apple, covered with a bag</td><td>Check at dawn. Legal for pest animals.</td></tr>
 <tr><td>Carp</td><td>Corn, bread or worms on a small hook in still, muddy water</td><td>A pest everywhere in the Murray-Darling. Oily, bony, and good smoked or minced. Bleed and ice or cook quickly.</td></tr></table>
 <h3>Active hunting</h3>

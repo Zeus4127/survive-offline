@@ -157,7 +157,7 @@ Book.add({
 <ol><li><b>The job:</b> "Today we dig the second toilet pit here, 1 metre across and 2 deep, and line the top half metre with these boards."</li>
 <li><b>Done looks like:</b> "Pit dug, lined, covered with the slab, spoil stacked there for covering. By the midday bell."</li>
 <li><b>Who does what:</b> two digging in turns of 15 minutes, one hauling the bucket, one cutting boards.</li>
-<li><b>What can hurt us:</b> the sides caving in below shoulder depth (so we shore the sides and nobody works alone in it), the sun, the mattock near feet.</li>
+<li><b>What can hurt us:</b> the sides caving in, at any depth (so we shore the sides and nobody works alone in it), the sun, the mattock near feet.</li>
 <li><b>If something goes wrong:</b> who goes for the health lead, where the water and first aid kit are.</li>
 <li><b>Questions.</b> Then start.</li></ol>
 <h3>Matching work to people</h3>
@@ -291,10 +291,10 @@ Book.add({
 <li>A new baby is the group's future: mark it. A naming day, a shared meal, a tree planted.</li>
 <li>The care side (pregnancy, labour, newborns) is in SK Food, Water &amp; Health.</li></ul>
 <h3>Deaths</h3>
-<ol><li><b>Be sure.</b> No breathing or pulse for several minutes, pupils wide and fixed, the body cooling and stiffening over the following hours. If any doubt, wait and watch.</li>
+<ol><li><b>Be sure.</b> <b>If someone has just collapsed and is not breathing normally, start CPR and call 000.</b> Do not decide that a very cold person, or one pulled from water, is dead. Call a doctor, an ambulance or the police to confirm any death. If nobody can be reached, wait for the body to cool and stiffen over the following hours. If any doubt, treat them as alive.</li>
 <li><b>Record:</b> name, age, date, time, place, what happened, who was there. If any police or government exists, report it. A death by violence or an unexplained one is written up in full by two people on the same day.</li>
 <li><b>Care for the body:</b> close the eyes and mouth, straighten the limbs, wash and wrap or dress. Family should be able to sit with the body if they wish. In warm weather burial within a day.</li>
-<li><b>Bury</b> at least 1.5 metres deep, at least 30 metres from water and downhill of any well, in ground the group sets aside as its burial place. Mark the grave with a name and date that will last: carved timber, a stone, a metal plate. Draw it on the site map.</li>
+<li><b>Bury</b> at least 1.5 metres deep, at least 200 metres from wells, springs and creeks, and downhill of any well, in ground the group sets aside as its burial place. Mark the grave with a name and date that will last: carved timber, a stone, a metal plate. Draw it on the site map.</li>
 <li><b>A farewell</b> the same day or the next, with everyone present: someone speaks about the person, people may add a memory, silence, then the grave is filled by the group. It does not need a religion, but follow the family's faith if they have one. People who are not allowed to grieve properly carry it for years.</li>
 <li><b>The week after:</b> the family is excused from the roster for some days, then brought back gently; work is the best help for many. Watch them for months (see Grief and loss).</li></ol>
 <h3>What happens to their belongings and their dependants</h3>

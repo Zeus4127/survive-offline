@@ -11,7 +11,7 @@ body: `<h3>Push-start a manual car with a flat battery</h3>
 <h3>Clear foggy headlights with toothpaste</h3>
 <p>Plain white (abrasive) toothpaste on a damp cloth, polish in circles for a few minutes, rinse. Noticeably brighter for night driving. A proper restoration kit with UV clear coat lasts longer.</p>
 <h3>Float over corrugations</h3>
-<p>Drop tyre pressures about 20% and find the speed where the ride smooths out (often 60 to 80 km/h in a 4WD, slower when loaded). The tyres absorb the ripples. Slow right down for bends: grip is poor.</p>
+<p>Lower tyre pressures a little, within the tyre maker’s limits, and slow down. Soft tyres driven fast overheat and burst, and a 4WD loses grip on corrugations and can roll. Slow right down for bends. Pump the tyres back up before you speed up.</p>
 <h3>Water blind for deep crossings</h3>
 <p>A tarp tied across the front grille and bumper keeps the bow wave out of the engine bay and fan. Remove it after crossing so the engine can cool.</p>
 <h3>Clean battery terminals with baking soda</h3>
@@ -30,7 +30,7 @@ body: `<h3>Tighten a fraction before loosening</h3><p>A tiny nudge clockwise bre
 { id: 'engines', icon: '⚙️', t: 'Small engine tricks', k: 'chainsaw spark arrestor screen flooded mower generator flash field drill no power carby',
 body: `<h3>Chainsaw or trimmer loses power and dies: check the spark arrestor</h3><p>A tiny mesh screen in the muffler clogs with carbon and chokes the engine. Remove it, burn or brush the carbon off, refit. One of the most common causes of a "dead" saw.</p>
 <h3>Flooded engine</h3><p>Choke off, throttle wide open, and pull or crank 5 to 10 times. Open throttle lets air flush out the extra fuel. Or pull the plug, dry it, pull through, refit.</p>
-<h3>Generator runs but no power: "flash" the field</h3><p>Brushed generators left unused can lose their residual magnetism. With the generator running and nothing else plugged in, plug in an electric drill, hold its trigger, and spin the chuck by hand the opposite way for a second or two. The drill acts as a generator and re-magnetises the field. Not for inverter generators. If unsure, take it to a repairer.</p>
+<h3>Generator runs but no power: "flash" the field</h3><p>Brushed generators left unused can lose their residual magnetism. Take it to a repairer to have the field restored. Do not try it yourself: the outlet can come alive while you work on it.</p>
 <h3>Stale fuel test</h3><p>Smell it: fresh petrol smells sharp; stale petrol smells like varnish. Pour a little in a clear jar: dark or layered = drain it.</p>
 <h3>Carby in a bag</h3><p>For cheap mowers and trimmers, a complete replacement carburettor often costs less than a kit and an afternoon. Keep one spare for your most important machine.</p>
 <h3>Pull-start rope snapped</h3><p>Most recoil starters come off with 3 or 4 bolts. Feed new cord through, tie a figure-eight stopper, wind the spring 3 to 4 extra turns before threading out.</p>` },

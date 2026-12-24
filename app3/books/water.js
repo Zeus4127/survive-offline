@@ -42,7 +42,7 @@ body: `<h3>Recreational boats</h3>
 <div class="law">Check your state: Transport for NSW (Maritime), Maritime Safety Victoria, Maritime Safety Queensland, WA Department of Transport, SA Department for Infrastructure and Transport, MAST Tasmania, NT Marine Safety. Commercial: amsa.gov.au.</div>` },
 { id: 'safety', icon: '🦺', t: 'Safety gear and lifejackets', k: 'lifejacket pfd level 150 100 50 epirb flares bilge pump anchor safety equipment',
 body: `<ul>
-<li><b>Lifejackets</b> (Australian Standard AS 4758): Level 150 and 100 for open water and offshore (they float you face-up); Level 50 and 50S are buoyancy aids for enclosed water. One that fits for every person aboard.</li>
+<li><b>Lifejackets</b> (Australian Standard AS 4758): Level 150 or 275 for offshore and rough weather. Level 100 where the shore is in sight, not for rough water. These help turn you face-up. Level 50 and 50S are for enclosed water and do not turn you face-up. One that fits for every person aboard.</li>
 <li><b>Wear it.</b> Many states make it law in small boats under 4.8 m, when crossing a bar, alone, at night or in heavy weather. A lifejacket under the seat is useless when the boat flips in 3 seconds.</li>
 <li>Inflatable lifejackets must be serviced as the maker says (usually yearly). Check the gas cylinder and the green indicator.</li>
 <li><b>406 MHz EPIRB</b>, registered with AMSA (free), when going beyond 2 nautical miles from shore in most states. Keep the registration up to date: it tells rescuers who you are.</li>
@@ -111,7 +111,7 @@ body: `<h3>Marks (Australia uses IALA Region A)</h3>
 <div data-calc="navtime"></div>` },
 { id: 'emerg', icon: '🆘', t: 'Emergencies: overboard, capsize, sinking, fire', k: 'mayday man overboard capsize sinking flooding fire distress radio channel 16 epirb',
 body: `<h3>Distress call (VHF channel 16, or 27 MHz channel 88)</h3>
-<div class="danger"><b>MAYDAY, MAYDAY, MAYDAY.</b> This is [boat name × 3]. MAYDAY [boat name]. Position [lat/long or distance and bearing from a landmark]. [What's wrong]. [Number of people]. [Help needed]. Over.<br>Use <b>PAN PAN</b> (× 3) for urgent but not life-threatening (engine dead, drifting).<br>No answer? Set off the EPIRB. Also try 000 or 112 by phone.</div>
+<div class="danger"><b>MAYDAY, MAYDAY, MAYDAY.</b> This is [boat name × 3]. MAYDAY [boat name]. Position [lat/long or distance and bearing from a landmark]. [What's wrong]. [Number of people]. [Help needed]. Over.<br>Use <b>PAN PAN</b> (× 3) for urgent but not life-threatening (engine dead, drifting).<br><b>Life in danger? Set off the EPIRB straight away.</b> Do not wait for an answer on the radio. Also try 000 or 112 by phone.</div>
 <h3>Person overboard</h3><ol><li>Shout "man overboard", point and keep pointing. Throw something that floats.</li><li>Press the MOB button on the GPS.</li><li>Turn back, approach from downwind, motor in neutral when close (props kill).</li><li>Getting them in is hard: use a ladder, a loop of rope as a step, or roll them in with a net or sail.</li></ol>
 <h3>Capsized or swamped</h3><ul><li><b>Stay with the boat.</b> It floats and is easier to see. Climb on top if you can.</li><li>Count heads. Lifejackets on. Stay together.</li></ul>
 <h3>Taking water</h3><ul><li>Find where: hose split, bung, through-hull, hull damage. Bilge pumps on, everyone bailing.</li><li>Plug holes with soft wooden bungs (tie one near every through-hull), rags, or a cushion held by pressure from outside.</li></ul>

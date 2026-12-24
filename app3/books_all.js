@@ -476,7 +476,7 @@ body: `<h3>Push-start a manual car with a flat battery</h3>
 <h3>Clear foggy headlights with toothpaste</h3>
 <p>Plain white (abrasive) toothpaste on a damp cloth, polish in circles for a few minutes, rinse. Noticeably brighter for night driving. A proper restoration kit with UV clear coat lasts longer.</p>
 <h3>Float over corrugations</h3>
-<p>Drop tyre pressures about 20% and find the speed where the ride smooths out (often 60 to 80 km/h in a 4WD, slower when loaded). The tyres absorb the ripples. Slow right down for bends: grip is poor.</p>
+<p>Lower tyre pressures a little, within the tyre maker’s limits, and slow down. Soft tyres driven fast overheat and burst, and a 4WD loses grip on corrugations and can roll. Slow right down for bends. Pump the tyres back up before you speed up.</p>
 <h3>Water blind for deep crossings</h3>
 <p>A tarp tied across the front grille and bumper keeps the bow wave out of the engine bay and fan. Remove it after crossing so the engine can cool.</p>
 <h3>Clean battery terminals with baking soda</h3>
@@ -495,7 +495,7 @@ body: `<h3>Tighten a fraction before loosening</h3><p>A tiny nudge clockwise bre
 { id: 'engines', icon: '⚙️', t: 'Small engine tricks', k: 'chainsaw spark arrestor screen flooded mower generator flash field drill no power carby',
 body: `<h3>Chainsaw or trimmer loses power and dies: check the spark arrestor</h3><p>A tiny mesh screen in the muffler clogs with carbon and chokes the engine. Remove it, burn or brush the carbon off, refit. One of the most common causes of a "dead" saw.</p>
 <h3>Flooded engine</h3><p>Choke off, throttle wide open, and pull or crank 5 to 10 times. Open throttle lets air flush out the extra fuel. Or pull the plug, dry it, pull through, refit.</p>
-<h3>Generator runs but no power: "flash" the field</h3><p>Brushed generators left unused can lose their residual magnetism. With the generator running and nothing else plugged in, plug in an electric drill, hold its trigger, and spin the chuck by hand the opposite way for a second or two. The drill acts as a generator and re-magnetises the field. Not for inverter generators. If unsure, take it to a repairer.</p>
+<h3>Generator runs but no power: "flash" the field</h3><p>Brushed generators left unused can lose their residual magnetism. Take it to a repairer to have the field restored. Do not try it yourself: the outlet can come alive while you work on it.</p>
 <h3>Stale fuel test</h3><p>Smell it: fresh petrol smells sharp; stale petrol smells like varnish. Pour a little in a clear jar: dark or layered = drain it.</p>
 <h3>Carby in a bag</h3><p>For cheap mowers and trimmers, a complete replacement carburettor often costs less than a kit and an afternoon. Keep one spare for your most important machine.</p>
 <h3>Pull-start rope snapped</h3><p>Most recoil starters come off with 3 or 4 bolts. Feed new cord through, tie a figure-eight stopper, wind the spring 3 to 4 extra turns before threading out.</p>` },
@@ -1527,7 +1527,7 @@ body: `<h3>Recreational boats</h3>
 <div class="law">Check your state: Transport for NSW (Maritime), Maritime Safety Victoria, Maritime Safety Queensland, WA Department of Transport, SA Department for Infrastructure and Transport, MAST Tasmania, NT Marine Safety. Commercial: amsa.gov.au.</div>` },
 { id: 'safety', icon: '🦺', t: 'Safety gear and lifejackets', k: 'lifejacket pfd level 150 100 50 epirb flares bilge pump anchor safety equipment',
 body: `<ul>
-<li><b>Lifejackets</b> (Australian Standard AS 4758): Level 150 and 100 for open water and offshore (they float you face-up); Level 50 and 50S are buoyancy aids for enclosed water. One that fits for every person aboard.</li>
+<li><b>Lifejackets</b> (Australian Standard AS 4758): Level 150 or 275 for offshore and rough weather. Level 100 where the shore is in sight, not for rough water. These help turn you face-up. Level 50 and 50S are for enclosed water and do not turn you face-up. One that fits for every person aboard.</li>
 <li><b>Wear it.</b> Many states make it law in small boats under 4.8 m, when crossing a bar, alone, at night or in heavy weather. A lifejacket under the seat is useless when the boat flips in 3 seconds.</li>
 <li>Inflatable lifejackets must be serviced as the maker says (usually yearly). Check the gas cylinder and the green indicator.</li>
 <li><b>406 MHz EPIRB</b>, registered with AMSA (free), when going beyond 2 nautical miles from shore in most states. Keep the registration up to date: it tells rescuers who you are.</li>
@@ -1596,7 +1596,7 @@ body: `<h3>Marks (Australia uses IALA Region A)</h3>
 <div data-calc="navtime"></div>` },
 { id: 'emerg', icon: '🆘', t: 'Emergencies: overboard, capsize, sinking, fire', k: 'mayday man overboard capsize sinking flooding fire distress radio channel 16 epirb',
 body: `<h3>Distress call (VHF channel 16, or 27 MHz channel 88)</h3>
-<div class="danger"><b>MAYDAY, MAYDAY, MAYDAY.</b> This is [boat name × 3]. MAYDAY [boat name]. Position [lat/long or distance and bearing from a landmark]. [What's wrong]. [Number of people]. [Help needed]. Over.<br>Use <b>PAN PAN</b> (× 3) for urgent but not life-threatening (engine dead, drifting).<br>No answer? Set off the EPIRB. Also try 000 or 112 by phone.</div>
+<div class="danger"><b>MAYDAY, MAYDAY, MAYDAY.</b> This is [boat name × 3]. MAYDAY [boat name]. Position [lat/long or distance and bearing from a landmark]. [What's wrong]. [Number of people]. [Help needed]. Over.<br>Use <b>PAN PAN</b> (× 3) for urgent but not life-threatening (engine dead, drifting).<br><b>Life in danger? Set off the EPIRB straight away.</b> Do not wait for an answer on the radio. Also try 000 or 112 by phone.</div>
 <h3>Person overboard</h3><ol><li>Shout "man overboard", point and keep pointing. Throw something that floats.</li><li>Press the MOB button on the GPS.</li><li>Turn back, approach from downwind, motor in neutral when close (props kill).</li><li>Getting them in is hard: use a ladder, a loop of rope as a step, or roll them in with a net or sail.</li></ol>
 <h3>Capsized or swamped</h3><ul><li><b>Stay with the boat.</b> It floats and is easier to see. Climb on top if you can.</li><li>Count heads. Lifejackets on. Stay together.</li></ul>
 <h3>Taking water</h3><ul><li>Find where: hose split, bung, through-hull, hull damage. Bilge pumps on, everyone bailing.</li><li>Plug holes with soft wooden bungs (tie one near every through-hull), rags, or a cushion held by pressure from outside.</li></ul>
@@ -2769,7 +2769,7 @@ body: `<ul>
 <h3>Useful builds</h3><ul><li><b>Buzzer or alarm:</b> an electromagnet that pulls a spring contact open, breaking its own circuit, then springs back: the basis of door bells and tripwire alarms (with a battery and a switch).</li>
 <li><b>Relay:</b> a small current through an electromagnet switches a bigger circuit: lets a low-power float switch control a pump through a proper relay.</li>
 <li><b>Compass:</b> stroke a needle in one direction with a magnet, float it on a leaf in still water: it points north and south.</li>
-<li><b>Recover magnets:</b> old speakers, hard drives (very strong), microwave oven magnetrons (ceramic magnets; leave the rest of the microwave alone: capacitors hold lethal charge), motors.</li></ul>` },
+<li><b>Recover magnets:</b> old speakers, hard drives (very strong), motors. Never open a microwave oven for its magnets: it can hold a lethal charge even when unplugged.</li></ul>` },
 { id: 'crystal', icon: '📻', t: 'Crystal radio: listen with no power', k: 'crystal radio foxhole radio am broadcast diode earphone antenna earth coil no battery',
 body: `<p>A crystal set receives AM broadcast radio using only the energy of the radio wave itself: no battery, ever. Vital for hearing news and warnings.</p>
 <ol><li><b>Antenna:</b> as long and high as possible: 20 to 30 m of wire strung between trees, insulated from them.</li>
@@ -2927,10 +2927,10 @@ C.push(G.ch({ id: 'stale', icon: 'flame', t: 'Old petrol: test it, blend it, use
     ['Deal with water', 'If there is a layer on the bottom, let the container stand, then pump or pour the fuel off the top, leaving the bottom 5 cm behind. Pass it through a water-separating funnel.', 'The bottom layer is water, ethanol, rust and gum. It must not reach an engine.'],
     ['Filter', 'Pour through a fine filter into a clean can. A coffee filter or clean chamois in a funnel works slowly.', ''],
     ['Test in a simple engine', 'Put a little in a mower or pump with a clean plug. Easy start and steady running: use it. Starts badly, hunts, pings or smokes: blend it.', 'A cheap carburettor engine tells you the truth and is easy to clean if it gums up.'],
-    ['Blend the tired fuel', 'Mix 1 part old with 3 parts good. If that runs well, try 1 to 1 in low-stressed engines. Very dark fuel: 1 to 10, or keep it for cleaning parts.', 'Fresh fuel restores the light ends and the octane.'],
+    ['Blend the tired fuel', 'Mix 1 part old with 3 parts good. If that runs well, try 1 to 1 in low-stressed engines. Very dark fuel: do not use it. Take it to a council chemical drop-off.', 'Fresh fuel restores the light ends and the octane.'],
     ['Choose the right engine for it', 'Burn doubtful fuel in low-compression, carburetted four-strokes under light load: mowers, pumps, older generators, old utes. Keep the best fuel for chainsaws, two-strokes, and anything fuel-injected.', 'Two-strokes and high-compression engines are destroyed by low-octane fuel. Injectors and catalytic converters are ruined by gum.']],
   check: ['The engine starts within a few pulls and holds a steady speed under load.', 'No pinging (a metallic rattle) under load. If it pings, reduce load and blend richer in good fuel.', 'The spark plug is light tan after an hour, not black and sooty.'],
-  mistakes: ['Pouring bad fuel on the ground or down a drain. Keep it in a marked can for cleaning parts, lighting burn piles from a safe distance, or blending later.', 'Adding stabiliser to fuel that is already bad. Stabiliser slows ageing; it does not reverse it.', 'Using old fuel in a two-stroke.', 'Forgetting the machine itself: a carburettor that sat with fuel in it will be gummed up. Clean the bowl and jets before blaming the new fuel.'],
+  mistakes: ['Pouring bad fuel on the ground or down a drain. Keep it in a marked fuel can for blending, or take it to a council chemical drop-off. Never use petrol to light a fire or clean parts: the vapour flashes.', 'Adding stabiliser to fuel that is already bad. Stabiliser slows ageing; it does not reverse it.', 'Using old fuel in a two-stroke.', 'Forgetting the machine itself: a carburettor that sat with fuel in it will be gummed up. Clean the bowl and jets before blaming the new fuel.'],
   faults: [['Engine will not start on old fuel', 'Light ends gone', 'Prime with a teaspoon of fresh fuel down the plug hole or air intake, or blend in more fresh fuel'], ['Starts, then dies', 'Water, or a blocked jet', 'Drain the carburettor bowl, clean the main jet, fit a new inline filter'], ['Pinging under load', 'Octane too low', 'Lighten the load, blend with fresh or with avgas'], ['Surging up and down', 'Partly blocked jet from gum', 'Remove and clean the carburettor'], ['White, wet-looking plug and misfire', 'Water in fuel', 'Drain the tank and bowl, dry the plug, refill with filtered fuel']],
   scale: { 1: '<p>Test before you siphon: a jar sample takes one minute and saves a carburettor rebuild.</p>',
     10: '<p>Keep three marked cans: GOOD (saws and injected engines), BLEND (pumps and mowers), WASH (cleaning parts only). One person does all the testing so the standard is the same.</p>',
@@ -3054,8 +3054,8 @@ C.push(G.ch({ id: 'ethanol', icon: 'flame', t: 'Ethanol fuel for petrol engines'
   why: '<p>Petrol cannot be made by a small group. Ethanol can, from crops: sugar cane, sugar beet, grain, potatoes, fruit. It is the only home-made liquid fuel for spark-ignition engines, which matters for chainsaws, pumps and generators that have no diesel version.</p>',
   how: `<p>Yeast turns sugar into ethanol and carbon dioxide. A fermented wash is 8 to 14% alcohol. Distilling separates the alcohol because it boils at 78 °C and water at 100 °C. A simple pot still gives about 40 to 60% in one run, which will not burn in an engine. A <b>reflux column</b>, a tall packed tube above the boiler, makes the vapour condense and re-boil many times on the way up and delivers 90 to 95% in one run. An engine will run on anything above about 85%, better above 90%.</p>
 <p>Ethanol carries about two thirds of the energy of petrol per litre, and needs about 9 parts of air to 1 of fuel instead of 14.7 to 1. So the carburettor has to pass much more fuel.</p>`,
-  need: { tools: ['Fermenting vessels with lids and airlocks (food-grade drums)', 'A boiler with a reflux column packed with copper mesh or ceramic pieces, a condenser with cooling water, and a thermometer at the top of the column', 'An alcohol hydrometer (alcoholmeter) to read strength', 'A heat source that is not a naked flame near the outlet: electric element, or a fire with the collection point well away and downwind'], parts: ['Sugar source: sugar, molasses, cane juice, fruit, or malted or enzyme-treated grain or potato mash', 'Yeast (bread yeast works; distiller\'s yeast gives more)', 'Larger main jets or a way to drill and re-jet', 'Fuel hose and seals rated for ethanol'] },
-  safety: ['Ethanol vapour is flammable and the flame is hard to see in daylight. Keep the collection vessel well away from the heat source and never leave a running still alone.', 'A still must never be sealed. The vapour path must always be open to the air through the condenser, or pressure will build and it can burst.', 'Throw away the first 50 to 100 mL per 20 L of wash (the "foreshots"), which contain methanol and other volatiles, if there is any chance of anyone drinking it. For fuel only, it can stay in.', 'Fuel alcohol is not safe to drink. To make sure nobody does, add 2 to 5% petrol to every container as soon as it is made (denaturing).'],
+  need: { tools: ['Fermenting vessels with lids and airlocks (food-grade drums)', 'A boiler with a reflux column packed with copper mesh or ceramic pieces, a condenser with cooling water, and a thermometer at the top of the column', 'An alcohol hydrometer (alcoholmeter) to read strength', 'A heat source that is not a naked flame near the outlet: an electric element, outdoors. Never use a fire or gas flame: alcohol vapour travels and explodes'], parts: ['Sugar source: sugar, molasses, cane juice, fruit, or malted or enzyme-treated grain or potato mash', 'Yeast (bread yeast works; distiller\'s yeast gives more)', 'Larger main jets or a way to drill and re-jet', 'Fuel hose and seals rated for ethanol'] },
+  safety: ['Ethanol vapour is flammable and the flame is hard to see in daylight. Keep the collection vessel well away from the heat source and never leave a running still alone.', 'A still must never be sealed. The vapour path must always be open to the air through the condenser, or pressure will build and it can burst.', 'Never drink any of it. Throwing away the first part does not make it safe: home-distilled alcohol can contain methanol, which blinds and kills.', 'Fuel alcohol is not safe to drink. To make sure nobody does, add 2 to 5% petrol to every container as soon as it is made (denaturing).'],
   steps: [
     ['Make the wash', 'Sugar: dissolve about 2 kg in every 10 L of warm water. Grain or potatoes: cook to a porridge, then convert the starch to sugar with malted barley (about 10 to 20% of the grain weight) held at 62 to 65 °C for an hour or more.', 'Yeast can only eat sugar, not starch.'],
     ['Ferment', 'Cool to 25 to 30 °C, add yeast, fit an airlock, and keep it warm for 5 to 10 days until bubbling stops.', ''],
@@ -3201,7 +3201,7 @@ C.push(G.ch({ id: 'wake', icon: 'gear', t: 'Waking an engine that has sat for ye
     ['Clean out the fuel', 'Drain the tank. Petrol: clean the carburettor bowl and jets. Diesel: drain the water trap, fit new filters, and fill them with clean diesel.', ''],
     ['Fit a good battery', 'Clean the terminals and earth strap to bright metal. Check voltage: 12.6 V or more.', ''],
     ['Build oil pressure before it fires', 'Petrol: plugs out or ignition disabled. Diesel: stop lever pulled or fuel solenoid unplugged. Crank in 10 second bursts until the oil light goes out or the gauge moves.', 'So the bearings have oil before there is load on them.'],
-    ['Bleed the diesel', 'Open the bleed screw on the filter and work the hand primer until fuel runs without bubbles. Then crack each injector line nut in turn while cranking until fuel spurts, and tighten.', 'A diesel will not start with air in the lines.'],
+    ['Bleed the diesel', 'Open the bleed screw on the filter and work the hand primer until fuel runs without bubbles. Then crack each injector line nut in turn while cranking until fuel spurts, and tighten. Diesel spray can go through skin: keep hands and face well clear, wear goggles and gloves, and go to emergency at once if it hits you.', 'A diesel will not start with air in the lines.'],
     ['Start and watch', 'Idle only. Oil pressure within 10 seconds or shut down. Watch temperature, leaks, smoke and listen. Let it warm fully, then shut down and recheck every level.', ''],
     ['Before it works', 'Check brakes, steering, tyres, hydraulic oil, belts and guards. Change coolant and other oils within the first few hours of use.', 'The engine is the easy part. Brakes that failed in storage are what hurt people.']],
   check: ['Steady oil pressure hot and cold.', 'Temperature settles in the normal range.', 'Exhaust smoke clears after warm-up.', 'No fuel, oil or coolant dripping after 20 minutes of running.', 'Charging voltage 13.8 to 14.4 V at the battery (12 V systems).'],
@@ -3360,7 +3360,7 @@ C.push(G.ch({ id: 'base', icon: 'home', t: 'Turning a school, hall or depot into
 <li>Find existing tanks and what they feed. Many schools have rainwater tanks plumbed to toilets and gardens with a small pressure pump.</li>
 <li>Clean and chlorinate tanks before drinking from them: see the Food, Water and Health app, <a href="xapp:2/books.html#water/chlorinate">Chlorinating a tank</a>.</li>
 <li>For a pressure pump with no power, fit a hand pump or raise a header tank and fill it once a day.</li>
-<li><b>Hot water systems that have sat warm and still can grow Legionella.</b> Before using showers, heat the storage tank to at least 60 °C for an hour, then run every hot tap and shower for several minutes with the room empty and ventilated. If you cannot heat it, drain the tank and refill it.</li>
+<li><b>Hot water systems that have sat warm and still can grow Legionella.</b> Before using showers, heat the storage tank to at least 60 °C for an hour, then run every hot tap and shower for several minutes with the room empty and ventilated. If you cannot heat it, do not use the showers. Draining and refilling alone does not make it safe. Have it checked by a plumber.</li>
 <li>Flush every cold tap for a few minutes too: stale water in pipes picks up metals and germs.</li></ol></section>
 <section class="g-sec"><h3 class="g-h">Toilets second</h3>
 <ul><li><b>On a septic tank or its own treatment system</b> (common in rural schools): works with bucket flushing as long as the tank is not full and the drain field is not blocked. Find the tank lids and check the level. About 6 to 9 L a flush.</li>
@@ -3862,7 +3862,7 @@ Book.add({
 <h3>Building a rigid heddle</h3><p>Thin slats (or drilled popsicle sticks) set in a frame, alternating slots and holes. Lifting the heddle raises the hole threads; pushing down raises the slot threads. That's all a simple loom needs to weave plain cloth fast.</p>` },
     'craft/soap': { q: 'Fat plus lye (by weight, from a calculator), mixed at about 40 to 50°C to trace, poured, cut after 1 to 2 days, cured 4 to 6 weeks. Add lye to water, never water to lye. Goggles and gloves.',
       d: `<h3>Testing finished soap</h3><ul><li>The old "zap test": touch the tongue to a cured bar: a sharp zap means excess lye. A pH strip should read 9 to 10.</li><li>Soft, oily bars: too much fat or not cured long enough.</li><li>White powder on top (soda ash): harmless, wash it off.</li></ul>
-<h3>Liquid and soft soap from wood-ash lye</h3><ol><li>Boil fat with strong ash lye, stirring for hours, adding lye until the mix becomes thick, clear and honey-like.</li><li>Test a drop on a cold plate: it should set clear, not greasy.</li><li>Store in jars; dilute with water to use.</li></ol>
+<h3>Liquid and soft soap from wood-ash lye</h3><ol><li><b>Wear goggles, long rubber gloves and sleeves.</b> Hot lye spits and burns skin and eyes. Keep children away. Simmer fat gently with strong ash lye, stirring for hours, adding lye until the mix becomes thick, clear and honey-like.</li><li>Test a drop on a cold plate: it should set clear, not greasy.</li><li>Store in jars; dilute with water to use.</li></ol>
 <h3>Rendering tallow</h3><p>Chop suet (the hard fat around kidneys is best) small, melt slowly with a cup of water, strain through cloth, cool, lift off the hard fat, repeat once more for clean white tallow.</p>` },
     'craft/pottery': { q: 'Clean clay with 10 to 20% sand or grog, wedge out air, form by pinch, coil, slab or wheel, dry slowly for weeks, fire slowly. Pit firing gives porous earthenware; kilns give stronger ware. Never use lead glazes on food ware.',
       d: `<h3>Shrinkage and cracking</h3><ul><li>Clay shrinks 5 to 15% from wet to fired. Make pots slightly oversize.</li><li>Cracks while drying: dried too fast or unevenly. Cover with plastic and dry slowly, turning pots over.</li><li>Pots exploding in the fire: air pockets or not dry enough. Wedge well and pre-heat slowly.</li></ul>
@@ -4501,7 +4501,7 @@ SKDeep.add = function (bid, after, ch) {
 <li><b>Skirt it:</b> spread it out and pull off the edges all round: belly, legs, dags, anything matted, stained or full of burrs. That goes on the garden.</li>
 <li>Other fibres spin the same way: alpaca, angora goat (mohair), dog undercoat, and the wool from unpicked old jumpers.</li></ul>
 <h3>2. Wash (scour)</h3>
-<ol><li>Fill a tub with water as hot as your hand can bear briefly (55 to 60 °C) and a good squirt of dish detergent or dissolved soap.</li>
+<ol><li>Fill a tub with hot water (55 to 60 °C, checked with a thermometer: this scalds skin in seconds, so use tongs or thick rubber gloves) and a good squirt of dish detergent or dissolved soap.</li>
 <li>Push the wool under gently. <b>Do not stir, rub or pour water onto it:</b> heat plus movement turns wool into felt.</li>
 <li>Soak 20 minutes, lift out, let drain. Repeat with fresh hot soapy water if it is still greasy, then twice in clear water of the same temperature.</li>
 <li>Squeeze (do not wring), spread on a rack in the shade to dry for a day or two.</li></ol>
@@ -5193,7 +5193,7 @@ SKDeep.add = function (bid, after, ch) {
 <h3>4. Starter motor problems</h3>
 <ul>
 <li>Check the starter relay: swap it with an identical relay in the fuse box (often the horn relay).</li>
-<li>The thin wire on the starter solenoid: bridge it to battery positive with a screwdriver or a fused lead while in neutral and handbrake on. If it cranks, the fault is in the ignition switch, relay or neutral switch.</li>
+<li>The thin wire on the starter solenoid: have it tested by a mechanic, or with a test light while a helper turns the key. Do not bridge it with a screwdriver: it can short, burn you or move the vehicle. No power at that wire: the fault is in the ignition switch, relay or neutral switch.</li>
 <li>A stuck starter often frees with a few sharp taps on its body while a helper turns the key.</li>
 </ul>
 
@@ -5251,7 +5251,7 @@ SKDeep.add = function (bid, after, ch) {
 <h3>2. Temporary fixes</h3>
 <ul>
 <li><b>Small radiator leak:</b> radiator stop-leak (Bar's Leaks, Nulon) poured into the cold radiator. In the bush, a raw egg or a teaspoon of pepper has sealed pinholes. Fix properly later.</li>
-<li><b>Hose split:</b> dry it, wrap tightly with self-amalgamating tape, then duct tape. Loosen the radiator cap to the first notch to lower pressure.</li>
+<li><b>Hose split:</b> dry it, wrap tightly with self-amalgamating tape, then duct tape. Only once the engine is fully cold, leave the radiator cap on the first notch to lower pressure. Never touch the cap on a hot engine: boiling coolant sprays out.</li>
 <li><b>No coolant:</b> clean water works for now. Mix in coolant later: coolant stops corrosion and boils at a higher temperature.</li>
 <li><b>Running out of water:</b> fill with any water you would not drink rather than ruin the engine.</li>
 </ul>
@@ -5691,7 +5691,7 @@ SKDeep.add = function (bid, after, ch) {
 <table><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr>
 <tr><td>Full voltage but goes flat fast</td><td>Sulphated (lost capacity)</td><td>Long slow charge, equalise if flooded; else replace</td></tr>
 <tr><td>Hot battery, rotten-egg smell</td><td>Overcharging or shorted cell</td><td>Disconnect at once, ventilate, check charger voltage</td></tr>
-<tr><td>Lithium suddenly reads 0 V</td><td>BMS cut off (too low, too cold, too hot)</td><td>Warm it, apply a charger with "lithium wake" mode</td></tr>
+<tr><td>Lithium suddenly reads 0 V</td><td>BMS cut off (too low, too cold, too hot)</td><td>Stop using it. If it is hot, swollen, hissing or smells, move away and call 000. If not, have it checked by the maker or a battery shop before charging</td></tr>
 <tr><td>One battery in a bank always lower</td><td>Bad cell or bad link</td><td>Clean links; test and remove it</td></tr></table>
 <h3>Practice drill</h3>
 <p>Measure every battery you own: car, caravan, mower, UPS, torch packs. Write the voltage and date on masking tape on each. Repeat in a month and see which ones lose charge on their own.</p>` + PRO
@@ -6214,7 +6214,7 @@ SKDeep.add = function (bid, after, ch) {
 <li>Engine oil and coolant (water in oil: choose another). Transmission and hydraulic oil (often one shared sump; dipstick at the rear).</li>
 <li>Battery: tractors often have big 12 V batteries, or two 12 V in parallel, or two 6 V in series. Check which.</li>
 <li>Fuel filter: drain water from the bowl. Fit new filters if you have them.</li>
-<li><b>Bleed:</b> loosen the bleed screw on top of the filter, work the hand primer (lever on the lift pump) until bubble-free fuel comes, tighten. Repeat at the injection pump bleed screw. If it still won\'t fire, loosen injector pipe nuts a turn and crank until fuel spits, then tighten. See ${L('repair/diesel', 'diesel repair')}.</li>
+<li><b>Bleed:</b> loosen the bleed screw on top of the filter, work the hand primer (lever on the lift pump) until bubble-free fuel comes, tighten. Repeat at the injection pump bleed screw. If it still won\'t fire, loosen injector pipe nuts a turn and crank until fuel spits, then tighten. Diesel spray can go through skin: keep hands and face well clear, wear goggles and gloves, and go to emergency at once if it hits you. See ${L('repair/diesel', 'diesel repair')}.</li>
 <li>Pull the stop control, crank 10 seconds at a time to get oil pressure, then push it in and start. Use the glow plug or the cold-start button if fitted.</li>
 </ol>
 

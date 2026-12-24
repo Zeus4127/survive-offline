@@ -96,7 +96,7 @@ body: `<ul>
 <h3>Useful builds</h3><ul><li><b>Buzzer or alarm:</b> an electromagnet that pulls a spring contact open, breaking its own circuit, then springs back: the basis of door bells and tripwire alarms (with a battery and a switch).</li>
 <li><b>Relay:</b> a small current through an electromagnet switches a bigger circuit: lets a low-power float switch control a pump through a proper relay.</li>
 <li><b>Compass:</b> stroke a needle in one direction with a magnet, float it on a leaf in still water: it points north and south.</li>
-<li><b>Recover magnets:</b> old speakers, hard drives (very strong), microwave oven magnetrons (ceramic magnets; leave the rest of the microwave alone: capacitors hold lethal charge), motors.</li></ul>` },
+<li><b>Recover magnets:</b> old speakers, hard drives (very strong), motors. Never open a microwave oven for its magnets: it can hold a lethal charge even when unplugged.</li></ul>` },
 { id: 'crystal', icon: '📻', t: 'Crystal radio: listen with no power', k: 'crystal radio foxhole radio am broadcast diode earphone antenna earth coil no battery',
 body: `<p>A crystal set receives AM broadcast radio using only the energy of the radio wave itself: no battery, ever. Vital for hearing news and warnings.</p>
 <ol><li><b>Antenna:</b> as long and high as possible: 20 to 30 m of wire strung between trees, insulated from them.</li>
