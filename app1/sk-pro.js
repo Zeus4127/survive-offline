@@ -352,7 +352,7 @@
     if (body.indexOf('class="quick') >= 0 || body.indexOf('class="keypts') >= 0) return '';
     var tmp = document.createElement('div'); tmp.innerHTML = body;
     var first = tmp.querySelector('ol, ul'); if (!first || first.children.length < 4) return '';
-    var pts = [].slice.call(first.children, 0, 3).map(function (li) { var t = (li.textContent || '').replace(/\s+/g, ' ').trim(); var cut = t.indexOf('. '); return cut > 20 && cut < 140 ? t.slice(0, cut + 1) : (t.length > 160 ? t.slice(0, 157) + '…' : t); });
+    var pts = [].slice.call(first.children, 0, 3).map(function (li) { var t = (li.textContent || '').replace(/\s+/g, ' ').trim(); var cut = t.indexOf('. '); if (c.grp && t.length < 300) return t; return cut > 20 && cut < 140 ? t.slice(0, cut + 1) : (t.length > 160 ? t.slice(0, 157) + '…' : t); });
     return '<div class="qa">' + head + '<ul>' + pts.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>';
   }
 

@@ -100,14 +100,17 @@
         run: function (v) { var day = v.cat * 70 + v.sh * 8 + v.ho * 50 + v.ch * 0.4 + v.dg * 2;
           return 'About <b>' + big(day) + ' L a day</b>, <b>' + big(day * v.d) + ' L</b> for ' + v.d + ' days. Check troughs every day in heat: animals die fast without water.'; } },
       { id: 'kiddose', icon: '⚖️', t: 'Children\'s dose by weight', note: 'Royal Children\'s Hospital Melbourne: paracetamol 15 mg/kg every 4-6 h (max 4 doses a day); ibuprofen 5-10 mg/kg every 6-8 h (max 3 doses a day). Use the strength on YOUR bottle.',
-        fields: [{ id: 'kg', label: 'Child\'s weight', value: 15, unit: 'kg' }, { id: 'med', label: 'Medicine', value: 1, options: [[1, 'Paracetamol'], [2, 'Ibuprofen']] },
+        fields: [{ id: 'age', label: 'Child\'s age', value: 3, options: [[0, 'Under 1 month'], [1, '1 to 3 months'], [3, 'Over 3 months']] }, { id: 'kg', label: 'Child\'s weight', value: 15, unit: 'kg' }, { id: 'med', label: 'Medicine', value: 1, options: [[1, 'Paracetamol'], [2, 'Ibuprofen']] },
           { id: 'mg', label: 'Strength on the bottle: mg', value: 120, unit: 'mg' }, { id: 'ml', label: 'per', value: 5, unit: 'mL' }],
         run: function (v) { if (v.kg <= 0 || v.mg <= 0 || v.ml <= 0) return 'Fill in every box.';
           if (v.kg > 60) return 'For children over about 60 kg (or 12 years and over) use the adult dose on the packet.';
-          var per = v.mg / v.ml;
-          if (v.med == 1) { var mg = Math.min(15 * v.kg, 1000); return 'Paracetamol: <b>' + Math.round(mg) + ' mg = ' + r1(mg / per) + ' mL</b> every 4 to 6 hours. <b>No more than 4 doses in 24 hours.</b>'; }
+          if (v.age < 1) return '<b>Ask a doctor first.</b> Don\'t give a baby under 1 month old paracetamol or ibuprofen unless a doctor says so. A baby this young with a fever needs a doctor now.';
+          if (v.age < 3 && v.med == 2) return '<b>Ask a doctor first.</b> Ibuprofen is not for babies under 3 months.';
+          if (v.kg < (v.age < 3 ? 3 : 5)) return '<b>Ask a doctor first.</b> That weight is very low for this age. Check the weight, then ask a doctor or pharmacist for the dose.';
+          var per = v.mg / v.ml, tail = ' Worked out for ' + v.mg + ' mg in ' + v.ml + ' mL: check that matches YOUR bottle. See a doctor if it is needed for more than 48 hours.' + (v.age < 3 ? ' <b>A baby under 3 months with a fever needs a doctor, not just medicine.</b>' : '');
+          if (v.med == 1) { var mg = Math.min(15 * v.kg, 1000); return 'Paracetamol: <b>' + Math.round(mg) + ' mg = ' + r1(mg / per) + ' mL</b> every 4 to 6 hours. <b>No more than 4 doses in 24 hours.</b>' + tail; }
           var lo = 5 * v.kg, hi = Math.min(10 * v.kg, 400);
-          return 'Ibuprofen: <b>' + Math.round(lo) + ' to ' + Math.round(hi) + ' mg = ' + r1(lo / per) + ' to ' + r1(hi / per) + ' mL</b> every 6 to 8 hours with food. <b>No more than 3 doses in 24 hours.</b> Not under 3 months.'; } },
+          return 'Ibuprofen: <b>' + Math.round(lo) + ' to ' + Math.round(hi) + ' mg = ' + r1(lo / per) + ' to ' + r1(hi / per) + ' mL</b> every 6 to 8 hours with food. <b>No more than 3 doses in 24 hours.</b>' + tail; } },
       { id: 'plant', icon: '📅', t: 'What to plant this month', note: 'General guide by climate zone (see Grow food > When to plant). Check local frost dates and seed packets.',
         fields: [{ id: 'z', label: 'Your zone', value: 1, options: [[0, 'Cool (Tas, Vic highlands, Canberra, tablelands)'], [1, 'Temperate (Sydney, Melbourne, Adelaide, Perth)'], [2, 'Subtropical (Brisbane, NSW north coast)'], [3, 'Tropical (Darwin, Cairns)'], [4, 'Arid inland']] },
           { id: 'm', label: 'Month', value: (new Date().getMonth() + 1), options: [[1, 'January'], [2, 'February'], [3, 'March'], [4, 'April'], [5, 'May'], [6, 'June'], [7, 'July'], [8, 'August'], [9, 'September'], [10, 'October'], [11, 'November'], [12, 'December']] }],
