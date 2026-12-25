@@ -98,8 +98,8 @@
           no: { end: 'red', a: '<b>Don\'t cross.</b> Flood water kills more Australians than any other part of a flood. 30 cm of flowing water can float a 4WD. Wait, or find another way. <i>If it\'s flooded, forget it.</i>' },
           c2: { q: 'Are you in crocodile country (northern Australia)?', opts: [['Yes', 'c3c'], ['No', 'c3']] },
           c3c: { q: 'Can you see the depth and bottom clearly (watch another vehicle, use a long stick from the bank)? Never wade it.', opts: [['Yes, it\'s shallow', 'c4'], ['No', 'wait']] },
-          c3: { q: 'Have you walked it (or watched someone cross) and know the depth and bottom?', opts: [['Yes', 'c4'], ['No', 'wait']] },
-          wait: { end: 'amber', a: '<b>Not yet.</b> Find out the depth and the bottom first, or wait for another vehicle. If in doubt, don\'t.' },
+          c3: { q: 'Is it still or slow, and do you know the depth and bottom without getting in (a depth marker, a long stick from the bank, or you watched a car like yours cross)? Don\'t walk in to check.', opts: [['Yes', 'c4'], ['No', 'wait']] },
+          wait: { end: 'amber', a: '<b>Not yet.</b> Find out the depth and the bottom from the bank, or wait for another vehicle. Don\'t walk in to check. If in doubt, don\'t cross.' },
           c4: { q: 'Is it deeper than the centre of your wheels (and no snorkel)?', opts: [['Yes', 'deep'], ['No', 'go']] },
           deep: { end: 'red', a: '<b>Too deep for your vehicle.</b> Water in the air intake wrecks the engine. Turn back or wait for the level to drop.' },
           go: { end: 'green', a: '<b>OK to cross with care:</b> low range, steady walking pace with a small bow wave, don\'t stop or change gears midstream. Dry the brakes after. See <a href="books.html#land/4wd">4WD driving</a>.' }
@@ -199,4 +199,34 @@
         { id: 'tyres', label: 'Tyre size and pressures' }, { id: 'battery', label: 'Battery size, CCA' }, { id: 'plugs', label: 'Spark or glow plug number and gap' },
         { id: 'other', label: 'Other fluids, torque figures, notes' }] }
   );
+})();
+
+/* Tools used by chapters in this book that came from the Skills book. */
+(function () {
+  var T = window.APP_TOOLS;
+  function r1(n) { return Math.round(n * 10) / 10; }
+  function big(n) { return Math.abs(n) >= 100 ? Math.round(n).toLocaleString('en-AU') : r1(n); }
+  var SAP = { olive: 0.1353, coconut: 0.1830, tallow: 0.1428, lard: 0.1410, canola: 0.1240, sunflower: 0.1358, castor: 0.1286 };
+  T.calcs = (T.calcs || []).concat([
+      { id: 'watts', icon: '🔋', t: '12 V battery: how long will it run?', note: 'Low-voltage battery systems only. Mains wiring is licensed work.',
+        fields: [{ id: 'ah', label: 'Battery size', value: 100, unit: 'Ah' }, { id: 'v', label: 'Voltage', value: 12, unit: 'V' }, { id: 'dod', label: 'Battery type', value: 50, options: [[50, 'Lead-acid / AGM (use 50%)'], [80, 'Lithium (use 80%)']] },
+          { id: 'w', label: 'Things running', value: 60, unit: 'watts' }, { id: 'h', label: 'Hours a day they run', value: 8 }],
+        run: function (v) { var wh = v.ah * v.v * v.dod / 100, day = v.w * v.h; if (!day) return 'Enter watts and hours.';
+          return 'Usable energy about <b>' + big(wh) + ' Wh</b>. You use ' + big(day) + ' Wh a day: about <b>' + r1(wh / day) + ' days</b> without charging. Current draw: ' + r1(v.w / v.v) + ' A.'; } },
+      { id: 'dilute', icon: '🧂', t: 'Dilute a solution', note: 'Always add the strong chemical to the water, not water to it.',
+        fields: [{ id: 'c1', label: 'Strength you have', value: 4, unit: '%' }, { id: 'c2', label: 'Strength you want', value: 0.1, unit: '%' }, { id: 'v2', label: 'Amount you want to make', value: 1000, unit: 'mL' }],
+        run: function (v) { if (v.c2 > v.c1 || !v.c1) return 'You can only dilute down, not up.'; var a = v.v2 * v.c2 / v.c1;
+          return 'Use <b>' + r1(a) + ' mL</b> of the strong one, made up to ' + big(v.v2) + ' mL with water (add ' + r1(v.v2 - a) + ' mL water).'; } },
+      { id: 'lye', icon: '🧼', t: 'Soap lye calculator', note: 'Weigh in grams. Caustic soda (NaOH) for hard bars. Wear goggles and gloves.',
+        fields: [{ id: 'olive', label: 'Olive oil', value: 500, unit: 'g' }, { id: 'coconut', label: 'Coconut oil', value: 300, unit: 'g' }, { id: 'tallow', label: 'Beef tallow', value: 200, unit: 'g' }, { id: 'lard', label: 'Lard', value: 0, unit: 'g' },
+          { id: 'canola', label: 'Canola oil', value: 0, unit: 'g' }, { id: 'sunflower', label: 'Sunflower oil', value: 0, unit: 'g' }, { id: 'castor', label: 'Castor oil', value: 0, unit: 'g' }, { id: 'sf', label: 'Superfat', value: 5, unit: '%' }],
+        run: function (v) { var oil = 0, lye = 0; for (var k in SAP) { oil += v[k]; lye += v[k] * SAP[k]; } if (!oil) return 'Enter some oil.';
+          lye = lye * (1 - v.sf / 100); var water = lye * 2.3, coc = v.coconut / oil * 100;
+          return 'Caustic soda: <b>' + r1(lye) + ' g</b>. Water: <b>' + Math.round(water) + ' g</b>. Total oils ' + big(oil) + ' g, makes about ' + big(oil + lye + water) + ' g of soap before curing.' +
+            (coc > 35 ? ' <br>⚠️ Over 35% coconut can dry the skin: raise the superfat to 15–20% or use less coconut.' : '') + (v.sf < 3 ? ' <br>⚠️ Superfat under 3% risks harsh soap.' : ''); } }
+  ]);
+  T.lists = (T.lists || []).concat([
+      { id: 'chemshed', icon: '🏷️', t: 'Chemical shed check', items: ['Every chemical in its original, labelled container', 'Nothing in drink bottles or food containers', 'Stored up high or locked, away from children and pets', 'Acids kept apart from bleach and other bases', 'Pool chlorine kept dry, alone, away from oils and fuel', 'Fuel in approved containers, away from ignition', 'Safety Data Sheets printed for the main products', 'Gloves, goggles and a mask at the door', 'Poisons Information 13 11 26 written on the wall', 'Old chemicals taken to the council collection day'] },
+      { id: 'soapday', icon: '🧼', t: 'Soap-making day', items: ['Kids and pets out of the room', 'Goggles, rubber gloves, long sleeves, closed shoes', 'Window open or work outside', 'Scales checked with a known weight', 'Recipe run through the lye calculator', 'No aluminium pots or spoons', 'Lye added to water, never water to lye', 'Lye water labelled and not left unattended', 'Vinegar NOT used on skin burns: running water for 20 minutes', 'Mould lined, towel ready', 'Bars dated and set to cure 4 to 6 weeks'] }
+  ]);
 })();

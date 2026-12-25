@@ -52,7 +52,7 @@
 <h3>Plug kit in detail</h3>
 <ol><li>Find the hole (soapy water). Mark it.</li><li>Pull the object with pliers.</li><li>Push the reamer in and out several times to clean the hole.</li><li>Thread a sticky plug halfway through the insertion tool's eye.</li><li>Push it in until about 1 cm shows, pull the tool straight out quickly.</li><li>Trim the plug, inflate, check with soapy water.</li></ol>
 <p>Two or three plugs side by side can seal a bigger hole temporarily. Get it checked properly at a tyre shop.</p>` },
-    '4wd': { q: 'Walk it first, slow and steady, straight up and down hills. Drop tyre pressures for sand. Never cross flood water, and never walk a crossing in croc country. Stay with the vehicle if stuck.',
+    '4wd': { q: 'Look over rough tracks on foot first, then drive slow and steady, straight up and down hills. Drop tyre pressures for sand. Never cross flood water, and never walk into a creek to check it. Stay with the vehicle if stuck.',
       d: `<h3>Reading terrain</h3>
 <ul><li><b>Wheel ruts deeper than your clearance:</b> straddle them with one wheel on the hump, or drive the rut walls.</li>
 <li><b>Washouts:</b> cross diagonally so only one wheel drops at a time.</li>

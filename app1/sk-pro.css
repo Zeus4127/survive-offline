@@ -688,3 +688,8 @@ html[style*="--hi: #ff6b5a"] .now .badge,html[style*="--hi:#ff6b5a"] .now .badge
 @media (max-width:700px){main table.stk,main table.stk tr,main table.stk td{max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}}
 .acts{gap:5px!important}.acts .act,.acts button,.acts a{padding:0 9px!important;font-size:.86rem!important;min-height:38px}
 .brow .tag svg{width:18px;height:18px;color:#fff;stroke:currentColor}.brow .tag{display:inline-grid;place-items:center}
+
+@media (max-width:600px){label.cf{flex-wrap:wrap;white-space:normal!important}label.cf select{min-width:0;max-width:100%}.card{overflow-wrap:anywhere}}
+
+/* 1000 to 1199 wide: the side menu is open, so the home headline and the top bar need less beside them */
+@media (min-width:1000px) and (max-width:1199px){.hero2{grid-template-columns:minmax(0,1fr)!important}.bar .st.plain{display:none!important}.bar .sos{flex:none}}

@@ -43,3 +43,16 @@
   ];
   window.APP_TOOLS = { calcs: CALCS, lists: LISTS, trackers: typeof TRACKERS === 'undefined' ? [] : TRACKERS, flows: [], syn: {} };
 })();
+
+/* Tools used by chapters in this book that came from the Skills book. */
+(function () {
+  var T = window.APP_TOOLS;
+  function r1(n) { return Math.round(n * 10) / 10; }
+  function big(n) { return Math.abs(n) >= 100 ? Math.round(n).toLocaleString('en-AU') : r1(n); }
+  T.calcs = (T.calcs || []).concat([
+      { id: 'pressure', icon: '🧭', t: 'Barometer: what the change means', note: 'Read the pressure now and 3 hours ago (hPa).',
+        fields: [{ id: 'a', label: '3 hours ago', value: 1016, unit: 'hPa' }, { id: 'b', label: 'Now', value: 1012, unit: 'hPa' }],
+        run: function (v) { var d = v.b - v.a, s = d >= 1 ? 'Rising: weather <b>improving or settling</b>.' : d > -1 ? 'Steady: <b>little change</b> expected.' : d > -3 ? 'Falling slowly: <b>change coming</b>, more cloud and wind.' : d > -5 ? 'Falling fast: <b>strong wind and rain likely soon</b>.' : '<b>Falling very fast: storm, strong front or cyclone near.</b> Secure everything and shelter.';
+          return 'Change ' + (d > 0 ? '+' : '') + r1(d) + ' hPa in 3 hours. ' + s + (v.b < 1000 ? ' Pressure under 1000 hPa is low: unsettled weather.' : ''); } }
+  ]);
+})();

@@ -71,7 +71,7 @@ Book.add({
         '<li>Look after the carer too: rest, food, someone to swap with.</li></ul>' },
     { id: 'pain', icon: '💆', t: 'Pain and comfort without strong drugs', k: 'pain relief comfort cold heat splint positioning',
       body: '<ul><li><b>Splinting</b> and support reduce the pain of injuries more than people expect.</li>' +
-        '<li><b>Cold</b> for new injuries (first 48 hours), <b>warmth</b> for muscle pain and stiffness later.</li>' +
+        '<li><b>Cold</b> for new injuries. No heat in the first 72 hours. <b>Warmth</b> for muscle pain and stiffness after that.</li>' +
         '<li><b>Position:</b> pillows to support painful parts; raise injured limbs.</li>' +
         '<li><b>Paracetamol and ibuprofen together</b> (each at its normal dose and timing) often work better than either alone, if the person can take both.</li>' +
         '<li><b>Calm and company</b> lower pain and fear. Explain what you are doing.</li>' +

@@ -90,7 +90,7 @@
           { id: 'min', label: 'Your time', value: 30, unit: 'minutes' }, { id: 'n', label: 'How many you make in that time', value: 1 }],
         run: function (v) { var save = (v.buy - v.mat) * v.n, hr = v.min ? save / (v.min / 60) : 0;
           return 'You save <b>$' + r1(save) + '</b>: that is <b>$' + r1(hr) + ' an hour</b> for your time. ' + (hr > 25 ? 'Well worth making.' : hr > 0 ? 'Worth it if you enjoy it, or for the skill.' : 'Buying is cheaper.') + ' Making it also means you can do it when the shops are shut.'; } },
-      { id: 'canning', icon: '🫙', t: 'Pressure canning: altitude', note: 'USDA Complete Guide to Home Canning. Times stay the same; the pressure changes.',
+      { id: 'canning', icon: '🫙', t: 'Pressure canning: altitude', note: 'American figures (USDA Complete Guide to Home Canning). Official Australian advice differs: read Canning and bottling first. Times stay the same; the pressure changes.',
         fields: [{ id: 'alt', label: 'Your height above sea level', value: 100, unit: 'm' }, { id: 'g', label: 'Gauge', value: 1, options: [[1, 'Weighted gauge'], [2, 'Dial gauge']] }],
         run: function (v) { var ft = v.alt * 3.28; if (v.g == 1) return 'Use <b>' + (ft <= 1000 ? '10' : '15') + ' psi</b> on a weighted gauge.';
           return 'Use <b>' + (ft <= 2000 ? 11 : ft <= 4000 ? 12 : ft <= 6000 ? 13 : 14) + ' psi</b> on a dial gauge. Have the dial gauge tested every year.'; } },
@@ -103,10 +103,12 @@
         fields: [{ id: 'age', label: 'Child\'s age', value: 3, options: [[0, 'Under 1 month'], [1, '1 to 3 months'], [3, 'Over 3 months']] }, { id: 'kg', label: 'Child\'s weight', value: 15, unit: 'kg' }, { id: 'med', label: 'Medicine', value: 1, options: [[1, 'Paracetamol'], [2, 'Ibuprofen']] },
           { id: 'mg', label: 'Strength on the bottle: mg', value: 120, unit: 'mg' }, { id: 'ml', label: 'per', value: 5, unit: 'mL' }],
         run: function (v) { if (v.kg <= 0 || v.mg <= 0 || v.ml <= 0) return 'Fill in every box.';
-          if (v.kg > 60) return 'For children over about 60 kg (or 12 years and over) use the adult dose on the packet.';
           if (v.age < 1) return '<b>Ask a doctor first.</b> Don\'t give a baby under 1 month old paracetamol or ibuprofen unless a doctor says so. A baby this young with a fever needs a doctor now.';
           if (v.age < 3 && v.med == 2) return '<b>Ask a doctor first.</b> Ibuprofen is not for babies under 3 months.';
           if (v.kg < (v.age < 3 ? 3 : 5)) return '<b>Ask a doctor first.</b> That weight is very low for this age. Check the weight, then ask a doctor or pharmacist for the dose.';
+          if (v.age < 3 && v.kg > 8) return '<b>Check the weight and the age.</b> ' + v.kg + ' kg is too heavy for a baby under 3 months, so no dose is shown. A baby under 3 months with a fever needs a hospital emergency department straight away.';
+          if (v.kg > 60) return 'For children over about 60 kg (or 12 years and over) use the adult dose on the packet.';
+          if (v.med == 2 && v.mg == 120 && v.ml == 5) return '<b>Type in the strength on YOUR ibuprofen bottle.</b> 120 mg in 5 mL is a paracetamol strength, so no dose is shown.';
           var per = v.mg / v.ml, tail = ' Worked out for ' + v.mg + ' mg in ' + v.ml + ' mL: check that matches YOUR bottle. See a doctor if it is needed for more than 48 hours.' + (v.age < 3 ? ' <b>A baby under 3 months with a fever needs a hospital emergency department straight away, not just medicine.</b>' : '');
           if (v.med == 1) { var mg = Math.min(15 * v.kg, 1000); return 'Paracetamol: <b>' + Math.round(mg) + ' mg = ' + r1(mg / per) + ' mL</b> every 4 to 6 hours. <b>No more than 4 doses in 24 hours.</b>' + tail; }
           var lo = 5 * v.kg, hi = Math.min(10 * v.kg, 400);
@@ -151,9 +153,9 @@
         nodes: {
           q1: { q: 'Are they not breathing normally, unconscious, or not responding?', opts: [['Yes', 'cpr'], ['No', 'q2']] },
           cpr: { end: 'red', a: '<b>Call 000 now.</b> Start CPR if they are not breathing normally: 30 hard, fast chest pushes then 2 breaths, and keep going (ANZCOR). Send someone for a defibrillator. <a class="xapp" href="xapp:1/survive.html#/g/firstaid">CPR steps in Survive &amp; Hunt</a>' },
-          q2: { q: 'Do they have any of these?', help: 'Chest pain or pressure · trouble breathing · face drooping, weak arm or slurred speech · severe bleeding that won\'t stop · a fit · swelling of lips or tongue after a sting or food · a snake or funnel-web bite, or a sting from a box jellyfish, blue-ringed octopus or cone shell · confusion or very hard to wake · a severe burn · a head knock with a blackout, vomiting or a worsening headache · a baby under 3 months with a fever', opts: [['Yes, one or more', 'red'], ['No', 'q3']] },
+          q2: { q: 'Do they have any of these?', help: 'Chest pain or pressure · trouble breathing · face drooping, weak arm or slurred speech · severe bleeding that won\'t stop · a fit · swelling of lips or tongue after a sting or food · a snake or funnel-web bite, or a sting from a box jellyfish, blue-ringed octopus or cone shell · confusion or very hard to wake · a severe burn · a head knock with a blackout, vomiting or a worsening headache · a fever with a stiff neck, or with a rash that doesn\'t fade when you press a glass on it · a baby under 3 months with a fever', opts: [['Yes, one or more', 'red'], ['No', 'q3']] },
           red: { end: 'red', a: '<b>Call 000 now.</b> Do the first aid for that problem while you wait: see <a href="books.html#medicine/heart">Chest pain, stroke, asthma</a>, <a href="books.html#medicine/allergy">Severe allergy</a>, <a href="books.html#fauna/snakes">Snakes</a>. No signal on your phone: still try 000 or 112, which can use another network if there is one. No coverage at all: use a PLB or satellite device.' },
-          q3: { q: 'Any of these?', help: 'Fever with a stiff neck or a rash that doesn\'t fade when you press a glass on it · vomiting and can\'t keep any fluid down · signs of dehydration in a child or older person · redness spreading fast from a wound, or shivers and feeling very unwell · a broken bone · belly pain that keeps getting worse · heavy bleeding in pregnancy', opts: [['Yes', 'urgentdoc'], ['No', 'q4']] },
+          q3: { q: 'Any of these?', help: 'Vomiting and can\'t keep any fluid down · signs of dehydration in a child or older person · redness spreading fast from a wound, or shivers and feeling very unwell · a broken bone · belly pain that keeps getting worse · heavy bleeding in pregnancy', opts: [['Yes', 'urgentdoc'], ['No', 'q4']] },
           urgentdoc: { end: 'red', a: '<b>Needs a doctor or hospital today, now.</b> Go to the nearest emergency department or call 000 if you can\'t get there safely. Remote: call the Royal Flying Doctor Service or healthdirect for advice. See <a href="books.html#medicine/remote">Remote care</a>.' },
           q4: { q: 'Is it getting worse, lasting more than 2 to 3 days, or are you worried?', opts: [['Yes', 'amber'], ['No', 'green']] },
           amber: { end: 'amber', a: '<b>See a doctor in the next day or so.</b> Call healthdirect on 1800 022 222 for advice now. Go sooner, or call 000, if any of the danger signs start.' },
@@ -181,7 +183,7 @@
           bin: { end: 'red', a: '<b>Throw it out.</b> Don\'t taste it to check: germs that cause food poisoning often don\'t change the smell.' },
           f3: { q: 'Does it still have ice crystals, or feel as cold as a fridge?', opts: [['Yes', 'refreeze'], ['No, fully thawed and warm', 'f2']] },
           refreeze: { end: 'green', a: '<b>Safe to refreeze or cook.</b> It may lose some quality. A full freezer stays frozen about 48 hours with the door shut.' },
-          fine: { end: 'green', a: '<b>Usually fine</b> for a day or two out of the fridge. Throw out anything slimy, mouldy or smelly.' },
+          fine: { end: 'green', a: '<b>Whole fruit and vegetables</b> are usually fine for a day or two out of the fridge. Throw out anything slimy, mouldy or smelly. <b>Cut fruit, salads and cooked vegetables:</b> throw out after 4 hours.' },
           f5: { q: 'Is it bulging, leaking, spurting, rusty along the seams, or does the lid flex?', opts: [['Yes', 'botul'], ['No', 'canok']] },
           botul: { end: 'red', a: '<b>Throw it out without opening or tasting.</b> It could have botulism. Wear gloves, bag it, wash your hands.' },
           canok: { end: 'green', a: '<b>Fine.</b> Sealed cans and properly processed jars don\'t need power. Once opened, treat it like fresh food.' }

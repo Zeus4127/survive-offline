@@ -120,7 +120,7 @@ body: `<ol>
 { id: 'uhf', icon: '📻', t: 'UHF CB radio: channels and use', k: 'uhf cb radio channel 5 35 emergency channel 40 truckies 10 4wd 18 caravans repeater duplex 80 channel handheld',
 body: `<p>UHF CB is free to use in Australia (no licence needed, under ACMA's class licence). Every 4WD, truckie, farmer and caravanner should have one.</p>
 <table><tr><th>Channel</th><th>Use</th></tr>
-<tr><td><b>5 and 35</b></td><td><b>Emergency only</b> (5 is the duplex repeater channel, 35 its input). Many areas are monitored.</td></tr>
+<tr><td><b>5 and 35</b></td><td><b>Emergency only</b> (5 is the duplex repeater channel, 35 its input). Do not count on anyone listening. Call 000 if you have any phone signal.</td></tr>
 <tr><td>11</td><td>Calling channel: make contact, then move to another channel</td></tr>
 <tr><td>10</td><td>4WD clubs, convoys and national parks</td></tr>
 <tr><td>18</td><td>Caravans and campers</td></tr>

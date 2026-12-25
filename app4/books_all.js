@@ -1305,7 +1305,7 @@ Book.add({ id: 'mind', title: 'Staying sane', icon: '🧠', sub: 'People', tile:
     '<li><b>Check on someone daily</b>: a knock, a call, a radio check-in. Make a street list of who lives alone.</li>' +
     '<li>Shared meals, a weekly gathering, or working side by side all count.</li>' +
     '<li>If you are the lonely one: offer help to someone else. It is the quickest way into a group.</li>' +
-    '<li>Friendship Line (for older Australians) <b>1800 424 287</b>; Lifeline <b>13 11 14</b>.</li></ul>' }
+    '<li>Lifeline <b>13 11 14</b>, any time of day or night.</li></ul>' }
   ] });
 
 /* ---- books/teaching.js ---- */
@@ -2026,7 +2026,7 @@ window.SKDeep = function (bid, cid, x) {
 SKDeep.card = function (bid, cid, x) {
   var b = Book.get(bid); if (!b) return;
   var c = b.chapters.filter(function (k) { return k.id === cid; })[0]; if (!c || !c.body || c.body.indexOf('class="actcard"') >= 0) return;
-  var h = '<div class="actcard">' + (x.d ? '<div class="danger noprint">' + x.d + '</div>' : '') + '<p><b>' + (x.h || 'Do this') + '</b></p><ol>' + x.s.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ol>' +
+  var h = '<div class="actcard">' + (x.d ? '<div class="danger">' + x.d + '</div>' : '') + '<p><b>' + (x.h || 'Do this') + '</b></p><ol>' + x.s.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ol>' +
     (x.x && x.x.length ? '<div class="warn"><b>Do not:</b><ul>' + x.x.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul></div>' : '') + '</div><!--/actcard--><h3>The full guide</h3>';
   c.body = h + c.body;
 };
@@ -2034,7 +2034,7 @@ SKDeep.card = function (bid, cid, x) {
    x = {id, after, t, icon, k, q, src, d (danger line), s:[steps], x:[do nots], body (full guide html)} */
 SKDeep.rewrite = function (bid, x) {
   var b = Book.get(bid); if (!b) return;
-  var card = '<div class="actcard">' + (x.d ? '<div class="danger noprint">' + x.d + '</div>' : '') + '<p><b>Do this</b></p><ol>' + (x.s || []).map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ol>' +
+  var card = '<div class="actcard">' + (x.d ? '<div class="danger">' + x.d + '</div>' : '') + '<p><b>Do this</b></p><ol>' + (x.s || []).map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ol>' +
     (x.x && x.x.length ? '<div class="warn"><b>Do not:</b><ul>' + x.x.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul></div>' : '') + '</div><!--/actcard--><h3>The full guide</h3>';
   var body = (x.s && x.s.length ? card : '') + x.body;
   var c = b.chapters.filter(function (k) { return k.id === x.id; })[0];
@@ -3575,7 +3575,7 @@ SKDeep.add = function (bid, after, ch) {
    running short of food, children's work and school by age, and the group handbook that keeps what you learn. */
 (function () {
   var D = window.SKDeep; if (!D) return;
-  function card(s, x, d) { return '<div class="actcard">' + (d ? '<div class="danger noprint">' + d + '</div>' : '') + '<p><b>Do this</b></p><ol>' + s.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ol>' + (x ? '<div class="warn"><b>Do not:</b><ul>' + x.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul></div>' : '') + '</div><!--/actcard--><h3>The full guide</h3>'; }
+  function card(s, x, d) { return '<div class="actcard">' + (d ? '<div class="danger">' + d + '</div>' : '') + '<p><b>Do this</b></p><ol>' + s.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ol>' + (x ? '<div class="warn"><b>Do not:</b><ul>' + x.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul></div>' : '') + '</div><!--/actcard--><h3>The full guide</h3>'; }
 
   D.add('records', 'rationplan', { id: 'runshort', icon: 'warning', t: 'Running short of food: cutting rations fairly and safely',
     k: 'food shortage running short ration cut reduce hunger famine priority fair share starvation',

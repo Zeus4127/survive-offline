@@ -87,5 +87,5 @@ Book.add({ id: 'mind', title: 'Staying sane', icon: '🧠', sub: 'People', tile:
     '<li><b>Check on someone daily</b>: a knock, a call, a radio check-in. Make a street list of who lives alone.</li>' +
     '<li>Shared meals, a weekly gathering, or working side by side all count.</li>' +
     '<li>If you are the lonely one: offer help to someone else. It is the quickest way into a group.</li>' +
-    '<li>Friendship Line (for older Australians) <b>1800 424 287</b>; Lifeline <b>13 11 14</b>.</li></ul>' }
+    '<li>Lifeline <b>13 11 14</b>, any time of day or night.</li></ul>' }
   ] });

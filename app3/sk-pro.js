@@ -395,7 +395,7 @@
       var sv = M.querySelector('[data-save]');
       function mark() { var on = Kit.isSaved(me.h); sv.querySelector('span').textContent = on ? 'Saved' : 'Save'; sv.classList.toggle('on', on); }
       sv.onclick = function () { var on = Kit.toggleSave(me); mark(); toast(on ? 'Saved to My stuff' : 'Removed from My stuff'); }; mark();
-      var db = M.querySelector('[data-done]');
+      var db = M.querySelector('.done-box [data-done]');
       function dmark() { var on = !!done()[key]; db.innerHTML = on ? ic('check', 18) + 'Done. Tap to undo' : ic('check', 18) + 'Mark this chapter as done'; db.classList.toggle('white', on); }
       function setDone(v) { var d = done(); if (v) d[key] = 1; else delete d[key]; set('done', d); dmark(); }
       db.onclick = function () { setDone(!done()[key]); }; dmark();

@@ -28,7 +28,7 @@ Book.add({
 <li><b>Flint and steel onto char cloth.</b></li>
 <li><b>Friction (bow drill or hand drill):</b> a real skill needing dry soft wood and practice. Learn it before you need it, not when you are cold.</li></ol>
 <h3>Lighting it</h3>
-<ol><li>Clear the ground to bare soil for 2 metres round. A platform of dry sticks keeps the tinder off wet ground.</li>
+<ol><li>Clear the ground to bare soil for 3 metres round, with no logs or overhanging branches inside that. A platform of dry sticks keeps the tinder off wet ground.</li>
 <li>A wrist-thick stick laid down as a brace. Tinder against it on the side away from the wind.</li>
 <li>Lean a small handful of the thinnest kindling over the tinder against the brace, with gaps for air.</li>
 <li>Light the tinder low on the windward side so the flame is blown into the pile.</li>
@@ -125,7 +125,7 @@ Book.add({
 <li><b>Or sunlight (SODIS):</b> clear water in a clear PET bottle of 2 litres or less, laid in full sun for 6 hours (2 days if cloudy).</li></ol>
 <p class="danger">Boiling and filtering do not remove chemicals, fuel, heavy metals, blue-green algae toxins or salt. Avoid water with a scum of green paint-like algae, dead animals in it, an oily sheen, or below mines and farms where sprays are used. Sea water and urine dehydrate you faster.</p>
 <h3>Carrying and rationing</h3>
-<ul><li>Carry at least 4 to 5 litres per person per day in hot country, and 10 litres per person as vehicle reserve in the outback.</li>
+<ul><li>Carry at least 4 to 5 litres per person per day in hot country, and keep an emergency reserve of at least 20 litres in the vehicle in the outback. In extreme heat carry 10 litres per person per day, plus 3 to 4 days extra.</li>
 <li>If you must walk out: go at night, leave a note with your route, and do not leave a known water source without full containers and a clear target.</li></ul>
 <p>Household and long-term water (tanks, bores, filters you can build, chlorinating a tank) is in SK Food, Water &amp; Health.</p>`,
     scale: { 1: '<p>Alone: 4 litres a day carried, a filter and tablets in your pocket, and a metal cup to boil in.</p>', 10: '<p>About 10 on the move: 40 to 50 litres a day. A 20 L pot, two filters, and two people whose only job at each stop is water.</p>', 70: '<p>Up to 70: you cannot carry it. Move from known water to known water, send scouts ahead, and set up a treatment point (settle, filter, chlorinate) at each camp.</p>' },
@@ -250,7 +250,7 @@ Book.add({
 <li>Never eat wild mushrooms unless an expert in your area has shown you. Death caps kill and look harmless.</li>
 <li>Full identification notes are in Edible plants A to Z in SK Food, Water &amp; Health.</li></ul>
 <h3>Insects and small things</h3>
-<p>Witchetty grubs (in the roots of wattles), bardi grubs, grasshoppers and crickets (legs and wings off, roasted), and termites are rich in fat and protein. Cook everything. Avoid anything hairy, brightly coloured or strong-smelling.</p>
+<p>Witchetty grubs (in the roots of wattles), bardi grubs, grasshoppers and crickets (legs and wings off, roasted), and termites are rich in fat and protein. Official health advice is not to eat wild insects. If you have no other food, cook everything right through. Avoid anything hairy, brightly coloured or strong-smelling.</p>
 <h3>Common mistakes</h3>
 <ul><li>Spending 3,000 kcal of walking to bring home 800 kcal of rabbit.</li>
 <li>Counting on wild food instead of planting. It is a supplement and a stopgap.</li>

@@ -105,7 +105,7 @@
     var btn = st === false ? '<a class="readbtn pack" href="packs.html">' + ico('pack', 20) + ' Get the ' + esc(pn) + ' pack</a>' : '<a class="readbtn" id="rd" href="' + readUrl(b) + '">' + ico('book', 20) + ' Read</a>';
     var last = (store('skrl.read') || {})[b.id];
     var rel = top(CAT.items.filter(function (x) { return x.id !== b.id && (x.topic && x.topic === b.topic || x.shelf === b.shelf); }), 12);
-    M.innerHTML = '<div class="bhero">' + cover(b) + '<div><h2>' + esc(b.title) + '</h2><p class="by">' + esc(b.by || 'Unknown author') + '</p><div class="facts">' + facts + '</div>' + (stars ? '<p>' + stars + '</p>' : '') + '</div></div>' + btn +
+    M.innerHTML = '<div class="bhero">' + cover(b) + '<div><h2>' + esc(b.title) + '</h2><p class="by">' + esc(b.by || 'Unknown author') + '</p><div class="facts">' + facts + '</div>' + (stars ? '<p>' + stars + '</p>' : '') + '</div></div>' + (/Old book:/.test(b.what || '') ? '<div class="note" role="note" style="border-left:5px solid #C62828"><b>Old book. Do not use it for first aid or medicine.</b> Some of its advice is now known to be dangerous. In an emergency call 000 and use the first aid cards in Survive &amp; Hunt.</div>' : '') + btn +
       (last && last.p > 1 ? '<p class="lstat">You were on page ' + last.p + '. The reader opens there.</p>' : '') +
       (st === false ? '<div class="note">This book is in the <b>' + esc(pn) + '</b> pack, which is not on this phone yet. Add it on the <a href="packs.html">Packs</a> page (Add a pack from a file).</div>' : '') +
       '<div class="bwhat"><h3>What is in it</h3><p>' + esc(b.what || b.topic || 'A full book from the library.') + '</p>' +

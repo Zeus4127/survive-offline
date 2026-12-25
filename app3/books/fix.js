@@ -123,7 +123,7 @@ body: `<ol><li><b>Tread puncture?</b> Plug it with a tubeless plug kit and pump 
 <li><b>Can't fix it:</b> stay with the vehicle, call roadside assistance, or on a remote track ask passers-by on UHF channel 40 or the local channel. Don't walk off.</li></ol>
 <p>Next trip: carry two spares or a plug kit and compressor when going remote.</p>` },
 { id: 'vehiclefire', icon: '🚒', t: 'Vehicle on fire', k: 'car fire engine fire smoke vehicle fire extinguisher',
-body: `<ol><li>Pull over, <b>engine off</b>, everyone out and at least 20 m away, upwind. Leave belongings.</li>
+body: `<ol><li>Pull over, <b>engine off</b>, everyone out and at least 30 m away, upwind. Leave belongings.</li>
 <li>Call <b>000</b>.</li>
 <li>Small engine-bay fire and you have an extinguisher: don't open the bonnet fully. Pop it just enough to aim through the gap, or spray through the grille and wheel arches.</li>
 <li>Fire in the cabin, near the fuel tank, or growing: get away and stay away. Tyres and struts can burst.</li>

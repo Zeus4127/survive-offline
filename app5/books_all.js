@@ -838,7 +838,7 @@ window.SKDeep = function (bid, cid, x) {
 SKDeep.card = function (bid, cid, x) {
   var b = Book.get(bid); if (!b) return;
   var c = b.chapters.filter(function (k) { return k.id === cid; })[0]; if (!c || !c.body || c.body.indexOf('class="actcard"') >= 0) return;
-  var h = '<div class="actcard">' + (x.d ? '<div class="danger noprint">' + x.d + '</div>' : '') + '<p><b>' + (x.h || 'Do this') + '</b></p><ol>' + x.s.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ol>' +
+  var h = '<div class="actcard">' + (x.d ? '<div class="danger">' + x.d + '</div>' : '') + '<p><b>' + (x.h || 'Do this') + '</b></p><ol>' + x.s.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ol>' +
     (x.x && x.x.length ? '<div class="warn"><b>Do not:</b><ul>' + x.x.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul></div>' : '') + '</div><!--/actcard--><h3>The full guide</h3>';
   c.body = h + c.body;
 };
@@ -846,7 +846,7 @@ SKDeep.card = function (bid, cid, x) {
    x = {id, after, t, icon, k, q, src, d (danger line), s:[steps], x:[do nots], body (full guide html)} */
 SKDeep.rewrite = function (bid, x) {
   var b = Book.get(bid); if (!b) return;
-  var card = '<div class="actcard">' + (x.d ? '<div class="danger noprint">' + x.d + '</div>' : '') + '<p><b>Do this</b></p><ol>' + (x.s || []).map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ol>' +
+  var card = '<div class="actcard">' + (x.d ? '<div class="danger">' + x.d + '</div>' : '') + '<p><b>Do this</b></p><ol>' + (x.s || []).map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ol>' +
     (x.x && x.x.length ? '<div class="warn"><b>Do not:</b><ul>' + x.x.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul></div>' : '') + '</div><!--/actcard--><h3>The full guide</h3>';
   var body = (x.s && x.s.length ? card : '') + x.body;
   var c = b.chapters.filter(function (k) { return k.id === x.id; })[0];
