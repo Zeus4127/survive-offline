@@ -42,7 +42,7 @@ Book.add({
         '<li><b>Dead ground</b> is ground you cannot see from where you stand, such as the far side of a rise. Hunters and searchers use it to move unseen, and lost people often end up in it.</li>' +
         '<li><b>Hazards to spot early:</b> cliff edges hidden by scrub, mine shafts in old goldfields, soft ground on salt lakes, widow-maker branches above camp, and creek beds as camp sites (flash floods).</li></ul>' },
     { id: 'rivers', icon: '🌊', t: 'River and creek crossings', k: 'river crossing flood ford water creek',
-      body: '<div class="danger"><b>If it\'s flooded, forget it.</b> Most flood deaths in Australia happen when people drive or walk into flood water. 15 cm of fast water can knock you over; 30 cm can float a car.</div>' +
+      body: '<div class="danger"><b>If it\'s flooded, forget it.</b> Most flood deaths in Australia happen when people drive or walk into flood water. 15 cm of fast water can knock you over and float a small car; 30 cm can float a four-wheel drive.</div>' +
         '<h3>Decide</h3><ul><li>Can you wait? Rain-fed creeks often drop within hours or a day.</li><li>Look for the widest, shallowest, slowest spot with a safe run-out (no logs, rapids or falls downstream).</li>' +
         '<li>Watch for floating debris, a brown churning surface and a rising waterline: all mean stay out.</li></ul>' +
         '<h3>If you must walk across</h3><img class="fig" src="img/fig_river.svg" alt="Group river crossing facing upstream"><ul><li>Undo the pack hip belt and chest strap so you can drop it.</li><li>Keep boots on for grip. Face upstream and shuffle sideways, feeling with your feet.</li>' +
