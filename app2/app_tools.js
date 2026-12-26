@@ -56,7 +56,7 @@
       { id: 'waterstore', icon: '💧', t: 'Emergency water to store', note: '10 L a person a day is the least for drinking, cooking and basic washing. WA Health says about 20 L.',
         fields: [{ id: 'p', label: 'People', value: 4 }, { id: 'd', label: 'Days', value: 14 }, { id: 'pl', label: 'Litres a person a day', value: 10 }, { id: 'pet', label: 'Pets (dog-sized)', value: 1 }],
         run: function (v) { var l = v.p * v.d * v.pl + v.pet * v.d * 2; return 'Store <b>' + big(l) + ' litres</b>. That is about ' + Math.ceil(l / 20) + ' × 20 L containers, or ' + Math.ceil(l / 1000) + ' × 1,000 L IBC. Swap stored tap water every 6 months.'; } },
-      { id: 'bleach', icon: '🧪', t: 'Bleach for drinking water', note: 'Plain unscented household bleach only. Clear water. Wait 30 minutes. (NHMRC: up to 5 mg/L.)',
+      { id: 'bleach', icon: '🧪', t: 'Bleach for drinking water', note: 'Plain unscented household bleach only. Clear water. Wait 30 minutes at 25 °C, 1 hour at 15 °C, or 2 hours at 5 °C. (NHMRC: up to 5 mg/L.)',
         fields: [{ id: 'l', label: 'Water', value: 10, unit: 'L' }, { id: 's', label: 'Bleach strength', value: 4, options: [[4, '4% (most supermarket bleach)'], [5, '5%'], [6, '6%'], [12.5, '12.5% liquid pool chlorine']] },
           { id: 'c', label: 'Water', value: 1, options: [[1, 'Clear'], [2, 'Still a bit cloudy, or very cold']] }],
         run: function (v) { var ml = (v.s <= 6 ? v.l * 0.1 : v.l * 0.6 / v.s) * v.c; var drops = Math.round(ml * 20); return 'Add <b>' + (ml >= 2 ? r1(ml) + ' mL' : drops + ' drops') + '</b>' + (ml >= 2 ? ' (about ' + drops + ' drops)' : '') + ', mix, wait 30 minutes at 25 °C, 1 hour at 15 °C or 2 hours at 5 °C. It should smell faintly of chlorine.'; } },
@@ -171,7 +171,7 @@
           tankok: { end: 'green', a: '<b>Usually fine</b> from a well-kept tank (clean gutters, first-flush diverter, screened inlets). Boil it if in doubt. See <a href="books.html#water/rain">Rainwater tanks</a>.' },
           tankbad: { end: 'red', a: '<b>Don\'t drink it.</b> Use stored or bottled water. Clean and chlorinate the tank: <a href="books.html#water/chlorinate">how</a>.' },
           w4: { q: 'Can you smell fuel or chemicals, see an oily sheen, or see blue-green scum?', opts: [['Yes', 'no'], ['No', 'boil']] },
-          boil: { end: 'amber', a: '<b>Treat it first.</b> Clear it, then boil for 1 minute, or add plain bleach (2 drops a litre, wait 30 minutes), or use a 0.2 micron filter plus bleach. <a href="books.html#water/treat">Full steps</a>' },
+          boil: { end: 'amber', a: '<b>Treat it first.</b> Clear it, then boil for 1 minute, or add plain bleach (2 drops a litre, wait 30 minutes at 25 °C, 1 hour at 15 °C, or 2 hours at 5 °C), or use a 0.2 micron filter plus bleach. <a href="books.html#water/treat">Full steps</a>' },
           no: { end: 'red', a: '<b>Don\'t drink it, even boiled.</b> Boiling and bleach don\'t remove fuel, chemicals or algae toxins. Use stored or bottled water.' }
         } },
       { id: 'food', icon: '🔌', t: 'Power is out: is the food still OK?', note: 'Food Safety Information Council and FSANZ advice. If in doubt, throw it out.', start: 'f1',

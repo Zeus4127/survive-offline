@@ -48,7 +48,7 @@
       }).join('') + '<div class="tip out"></div>';
     function run() {
       var v = {}, ok = true;
-      [].forEach.call(el.querySelectorAll('[data-f]'), function (i) { var n = i.tagName === 'SELECT' ? i.value : parseFloat(i.value); if (i.tagName !== 'SELECT' && (!isFinite(n) || (n < 0 && !/°C/.test(i.parentNode.textContent)))) ok = false; v[i.getAttribute('data-f')] = n; });
+      [].forEach.call(el.querySelectorAll('[data-f]'), function (i) { var n = i.tagName === 'SELECT' ? i.value : parseFloat(i.value); if (i.tagName !== 'SELECT' && (!isFinite(n) || (n < 0 && !/°C/.test(i.parentNode.textContent) && !/west is -/.test(def.note || '')))) ok = false; v[i.getAttribute('data-f')] = n; });
       set('calc.' + def.id, v);
       el.querySelector('.out').innerHTML = ok ? def.run(v) : 'Fill in every box with a number, 0 or more.';
     }
