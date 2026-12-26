@@ -4420,7 +4420,7 @@ SKDeep.add = function (bid, after, ch) {
 <p><b>Pain is a signal.</b> New severe pain in the chest, head or belly, pain that is far worse than the injury seems to warrant, and pain that suddenly changes all need thought about the cause before anything else: see the relevant chapters.</p>
 <h3>Remove the cause</h3>
 <ul><li><b>A broken or badly sprained limb:</b> splinting it so it cannot move is the single most effective pain relief there is. Pad well and support the joints above and below.</li>
-<li><b>A dislocated or misshapen limb,</b> a tight bandage or plaster, a ring on a swelling finger: fix or loosen it.</li>
+<li><b>A tight bandage or plaster, or a ring on a swelling finger:</b> loosen it or take it off.</li> <li><b>A dislocated or misshapen limb:</b> do not try to put it back or straighten it. Support it as it lies and get medical help. If the hand or foot is cold, blue or numb, call 000.</li>
 <li><b>A full bladder, constipation, a cramped position, a wrinkled sheet, cold, thirst, a wet bed</b> are common hidden causes of distress in the sick and in people who cannot tell you.</li>
 <li><b>An abscess</b> stops hurting when it drains. <b>A burn</b> stops hurting when cooled and then covered from the air.</li>
 <li><b>Fear</b> makes all pain worse. Tell the person plainly what is wrong, what you are going to do and that you will stay.</li></ul>
