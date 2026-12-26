@@ -1,30 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" font-family="Trebuchet MS, Arial, sans-serif">
-  <rect width="420" height="300" fill="#1d4f7a"/>
-  <rect y="262" width="420" height="38" fill="#2f7a4a"/>
-  <path d="M0 262 Q60 248 120 258 T240 254 T420 258 V262 H0Z" fill="#245f3a"/>
-  <!-- Southern Cross: long axis from top (gamma) to foot (alpha) -->
-  <g fill="#fff">
-    <circle cx="300" cy="40" r="5"/>
-    <circle cx="318" cy="118" r="7"/>
-    <circle cx="272" cy="78" r="5.5"/>
-    <circle cx="340" cy="72" r="4.5"/>
-    <circle cx="322" cy="94" r="2.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" role="img" aria-label="Finding south with the Southern Cross and Pointers" font-family="Trebuchet MS, Arial, sans-serif">
+  <rect width="420" height="300" fill="#10202e"/>
+  <rect y="264" width="420" height="36" fill="#245f3a"/>
+  <path d="M0 264 Q70 254 140 262 T280 258 T420 262 V264 H0Z" fill="#1b4d2e"/>
+  <!-- Southern Cross upright facing south: top (gamma) at (220,26) to foot (alpha) at (220,62), length = 36 px; small 5th star (epsilon) on the RIGHT -->
+  <line x1="220" y1="26" x2="220" y2="62" stroke="#ffffff" stroke-width="1.8" opacity="0.75"/>
+  <line x1="204" y1="42" x2="235" y2="44" stroke="#ffffff" stroke-width="1.5" opacity="0.6"/>
+  <g fill="#fff6cf">
+    <circle cx="220" cy="26" r="4.5"/>
+    <circle cx="220" cy="62" r="5.5"/>
+    <circle cx="204" cy="42" r="4.5"/>
+    <circle cx="235" cy="44" r="4"/>
+    <circle cx="229" cy="52" r="2.2"/>
   </g>
-  <!-- pointers -->
-  <g fill="#ffd633"><circle cx="372" cy="170" r="7"/><circle cx="350" cy="196" r="6"/></g>
-  <!-- long axis extended 4.5x -->
-  <line x1="300" y1="40" x2="318" y2="118" stroke="#fff" stroke-width="2"/>
-  <line x1="318" y1="118" x2="227" y2="214" stroke="#bfeaff" stroke-width="2" stroke-dasharray="6 5" opacity="0"/>
-  <line x1="318" y1="118" x2="203" y2="214" stroke="#bfeaff" stroke-width="2.5" stroke-dasharray="7 6"/>
-  <!-- perpendicular from pointer midpoint -->
-  <line x1="361" y1="183" x2="203" y2="214" stroke="#ffd633" stroke-width="2.5" stroke-dasharray="7 6"/>
-  <circle cx="203" cy="214" r="8" fill="none" stroke="#ff7a29" stroke-width="3"/>
-  <line x1="203" y1="222" x2="203" y2="262" stroke="#ff7a29" stroke-width="3"/>
-  <polygon points="195,252 211,252 203,266" fill="#ff7a29"/>
-  <g fill="#fff" font-size="14" font-weight="bold">
-    <text x="252" y="22">Southern Cross</text>
-    <text x="330" y="226">Pointers</text>
-    <text x="40" y="206">South celestial pole</text>
-    <text x="150" y="290" fill="#fff">SOUTH on the horizon</text>
+  <!-- Straight line along long axis extended 4.5x (4.5 * 36 = 162 px): (220,62) -> (220,224) -->
+  <line x1="220" y1="62" x2="220" y2="224" stroke="#bfeaff" stroke-width="2.4" stroke-dasharray="6 5"/>
+  <!-- The two Pointers on the LEFT (opposite side from small 5th star): midpoint (100,128), exact 90 deg to South Celestial Pole (220,224) -->
+  <line x1="91.2" y1="139" x2="108.8" y2="117" stroke="#ffd633" stroke-width="1.6" stroke-dasharray="3 3" opacity="0.8"/>
+  <g fill="#ffd633">
+    <circle cx="108.8" cy="117" r="5.5"/>
+    <circle cx="91.2" cy="139" r="6"/>
+  </g>
+  <!-- Perpendicular bisector from Pointer midpoint (100,128) to South Celestial Pole (220,224) -->
+  <line x1="100" y1="128" x2="220" y2="224" stroke="#ffd633" stroke-width="2.4" stroke-dasharray="6 5"/>
+  <!-- Right-angle tick at Pointer midpoint -->
+  <path d="M105.6 121 L112.6 126.6 L107 133.6" fill="none" stroke="#ffd633" stroke-width="1.4" opacity="0.85"/>
+  <!-- South Celestial Pole and drop straight down to horizon -->
+  <circle cx="220" cy="224" r="7.5" fill="none" stroke="#ff7a29" stroke-width="2.8"/>
+  <line x1="220" y1="232" x2="220" y2="262" stroke="#ff7a29" stroke-width="2.8"/>
+  <polygon points="212,253 228,253 220,266" fill="#ff7a29"/>
+  <g fill="#e7f2f6" font-size="13" font-weight="bold">
+    <text x="248" y="34">Southern Cross</text>
+    <text x="248" y="50" font-size="11" font-weight="normal" fill="#bfeaff">small star on right</text>
+    <text x="20" y="114" fill="#ffd633">Pointers</text>
+    <text x="20" y="130" font-size="11" font-weight="normal" fill="#ffd633">(on the left)</text>
+    <text x="232" y="144" font-size="12" font-weight="normal" fill="#bfeaff">4&#189; cross-lengths</text>
+    <text x="232" y="160" font-size="12" font-weight="normal" fill="#bfeaff">straight through foot</text>
+    <text x="236" y="228">South celestial pole</text>
+    <text x="148" y="288" fill="#ffffff">SOUTH on the horizon</text>
   </g>
 </svg>
