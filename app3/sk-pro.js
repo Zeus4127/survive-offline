@@ -14,7 +14,7 @@
   var NAMES = window.SKAPPS || { 1: 'Survive & Hunt', 2: 'Food, Water & Health', 3: 'Machines, Power & Build', 4: 'People & Groups', 5: 'Rebuild Library' };
   var APPC = { 1: '#E2681C', 2: '#1E9E4A', 3: '#C98A00', 4: '#0E8F8A', 5: '#1C86E0' };
   var GROUP = [[1, 'Just me', '1 person'], [10, 'Small group', 'about 10'], [70, 'Large group', 'up to 70']];
-  var cleanup = null;
+  var cleanup = null, C = window.SKC, NZ = !!(C && C.code === 'nz');   /* country.js */
 
   /* ---------- helpers ---------- */
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -67,7 +67,7 @@
       '<span class="lab">Display</span>' +
       '<div class="prow"><span>Text size</span><div class="seg"><button type="button" data-fs="-1" aria-label="Smaller text">A−</button><button type="button" data-fs="1" aria-label="Bigger text">A+</button></div></div>' +
       '<div class="prow"><span>Spacing</span><div class="seg"><button type="button" data-dens="roomy"' + (dn === 'roomy' ? ' class="on"' : '') + '>Roomy</button><button type="button" data-dens="compact"' + (dn === 'compact' ? ' class="on"' : '') + '>Compact</button></div></div>' +
-      '<div class="prow"><span>Planning for</span>' + groupSeg() + '</div>' +
+      '<div class="prow"><span>Planning for</span>' + groupSeg() + '</div>' + (C ? '<div class="prow"><span>Country</span>' + C.seg() + '</div>' : '') +
       '<button class="btn white block" type="button" data-closepop="1" style="margin-top:14px">Done</button>';
     document.body.appendChild(s); document.body.appendChild(d); window.sheetOpen = closePop;
     var b = document.querySelector('[data-looks]'); if (b) b.classList.add('on');
@@ -130,9 +130,13 @@
     var d = document.createElement('div'); d.className = 'sheet'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Emergency');
     var canTorch = false; try { canTorch = !!(window.SH && SH.hasTorch && SH.hasTorch()); } catch (e) { }
     d.innerHTML = '<h2>' + ic('phone') + ' Emergency</h2>' +
+      (NZ ? '<a class="call" href="tel:111"><span class="num">111</span><span><b>Police, fire, ambulance</b><small>New Zealand</small></span></a>' +
+        '<a class="call" href="tel:0800764766"><span class="num">0800 764 766</span><span><b>National Poisons Centre</b><small>24 hours, all of New Zealand</small></span></a>' +
+        '<a class="call" href="tel:0800611116"><span class="num">0800 611 116</span><span><b>Healthline</b><small>Health advice, 24 hours</small></span></a>' :
       '<a class="call" href="tel:000"><span class="num">000</span><span><b>Police, fire, ambulance</b><small>Australia. From a mobile you can also dial 112.</small></span></a>' +
       '<a class="call" href="tel:131126"><span class="num">13 11 26</span><span><b>Poisons Information Centre</b><small>24 hours, Australia-wide</small></span></a>' +
-      '<a class="call" href="tel:132500"><span class="num">132 500</span><span><b>SES</b><small>Flood and storm help</small></span></a>' +
+      '<a class="call" href="tel:132500"><span class="num">132 500</span><span><b>SES</b><small>Flood and storm help</small></span></a>') +
+      (C ? '<div class="prow"><span>I am in</span>' + C.seg() + '</div>' : '') +
       '<div class="panel" id="loc" style="box-shadow:none;border:1px solid var(--line)"><b>' + ic('pin', 18) + ' My location</b><p class="muted small" style="margin:4px 0 8px">Read these numbers to the operator, or write them down. GPS works with no phone signal.</p><div class="out"></div>' +
       '<div class="two"><button class="btn white" type="button" data-loc="1">' + ic('pin', 18) + 'Find me</button>' + (canTorch ? '<button class="btn white" type="button" data-torch="1">' + ic('sun', 18) + 'Torch</button>' : '<span></span>') + '</div></div>' +
       (A.num !== 1 ? '<a class="btn block" href="xapp:1/survive.html#/home" style="margin-top:12px;background:var(--red)">' + ic('cross', 18) + 'First aid (SK Survive &amp; Hunt)</a>' : '<a class="btn block" href="survive.html#/home" style="margin-top:12px;background:var(--red)">' + ic('cross', 18) + 'Emergency cards and first aid</a>') +
@@ -377,11 +381,11 @@
       '<button class="act" type="button" data-fs="-1" aria-label="Smaller text">A−</button><button class="act" type="button" data-fs="1" aria-label="Bigger text">A+</button>' +
       '<button class="act" type="button" data-jump="notes">' + ic('list', 16) + 'Notes</button>' +
       (window.SH && SH.share ? '<button class="act" type="button" data-share="1">' + ic('arrow', 16) + 'Share</button>' : '') + '</div></div>' +
-      '<div class="reader"><div class="rmain">' + quick(c, body) + (body.indexOf('<!--/actcard-->') > 0 ? '<div class="art body actwrap">' + body.slice(0, body.indexOf('<!--/actcard-->')) + '</div>' : '') + '<article class="art body">' + (body.indexOf('<!--/actcard-->') > 0 ? body.slice(body.indexOf('<!--/actcard-->') + 15) : body) + '</article>' + (c.scale ? scaleBox(c.scale) : '') +
+      '<div class="reader"><div class="rmain">' + (C && C.isAu(b, c) ? '<div class="warn"><b>Australian page.</b> Phone numbers are set for New Zealand. Laws, wildlife and weather services here are Australia\'s. <a href="' + (A.num === 1 ? '#/r/nz/using' : 'xapp:1/index.html#/r/nz/using') + '">What is different</a></div>' : '') + quick(c, body) + (body.indexOf('<!--/actcard-->') > 0 ? '<div class="art body actwrap">' + body.slice(0, body.indexOf('<!--/actcard-->')) + '</div>' : '') + '<article class="art body">' + (body.indexOf('<!--/actcard-->') > 0 ? body.slice(body.indexOf('<!--/actcard-->') + 15) : body) + '</article>' + (c.scale ? scaleBox(c.scale) : '') +
       '<div class="done-box noprint"><button class="btn block" type="button" data-done="1"></button>' +
       '<div class="notes" id="notes"><label for="note">' + ic('list', 18) + 'My notes on this chapter</label><textarea id="note" placeholder="What worked, what you changed, where you keep the gear…">' + esc(note) + '</textarea><p class="muted small" style="margin:6px 0 0">Saved on this phone as you type.</p></div></div>' +
       '<p class="src">' + (c.src ? '<b>Sources:</b> ' + String(c.src).replace(/[.\s]+$/, '') + '. ' : '') + (Book.get('credits') ? 'Every source used in this app is listed in <a href="#/b/credits">Sources and credits</a>.' : '') + '</p>' +
-      '<p class="src sk-gen" style="color:inherit"><b>In an emergency call 000.</b> General information only, not medical, legal or trade advice.</p>' +
+      '<p class="src sk-gen" style="color:inherit"><b>In an emergency call ' + (NZ ? '111' : '000') + '.</b> General information only, not medical, legal or trade advice.</p>' +
       '<div class="pn noprint">' + (p ? '<a href="' + chapterHref(b, p) + '"><small>Previous</small><b>' + esc(p.t) + '</b></a>' : '') +
       (n ? '<a class="nx" href="' + chapterHref(b, n) + '"><small>Next</small><b>' + esc(n.t) + '</b></a>' : '<a class="nx" href="#/b/' + b.id + '"><small>End of guide</small><b>Back to contents</b></a>') + '</div></div>' +
       '<aside class="rail"><div class="toc hide" id="toc"><h2>On this page</h2></div><div class="facts"><h2>Chapter facts</h2><div><span>Guide</span><b>' + esc(b.title) + '</b></div><div><span>Chapter</span><b>' + (i + 1) + ' of ' + b.chapters.length + '</b></div><div><span>Reading time</span><b>' + mins(w) + ' min</b></div><div><span>Words</span><b>' + w.toLocaleString() + '</b></div><div><span>Quick answer</span><b>' + (c.q ? 'Yes' : 'In text') + '</b></div><div><span>Planning for</span><b>' + group() + (group() > 1 ? ' people' : ' person') + '</b></div></div></aside></div>';

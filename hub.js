@@ -1,5 +1,17 @@
 (function () {
   function $(i) { return document.getElementById(i); }
+  /* country picker (country.js): New Zealand gets its own number, its own start page and its own emergencies */
+  if (window.SKC) {
+    $('country').innerHTML = SKC.seg();
+    if (SKC.code === 'nz') {
+      $('footNum').textContent = 'Set for New Zealand. In an emergency call 111. The guides were written in Australia; the New Zealand guide says what is different. This guide helps; it does not replace training.';
+      var tile = function (sel, href, txt, icon) { var a = document.querySelector('#nowTiles a[href$="' + sel + '"]'); if (!a) return; a.setAttribute('href', href); a.lastChild.nodeValue = txt; a.querySelector('.ski').setAttribute('data-i', icon); };
+      tile('cards/snake', 'app1/index.html#/r/nz/quake', 'Earthquake', 'alert');
+      tile('cards/bushfire', 'app1/index.html#/r/nz/tsunami', 'Tsunami', 'wave');
+      tile('cards/flood', 'app1/index.html#/r/nz/flood', 'Flood or slip', 'drop');
+      $('startA').insertAdjacentHTML('afterend', '<a class="start nzs" href="app1/index.html#/b/nz"><i class="ski" data-i="pin"></i><span><b>New Zealand guide</b><small>Who to call, earthquake, tsunami, rivers</small></span><i class="ski go" data-i="arrow"></i></a>');
+    }
+  }
   var net = $('net'), netTxt = $('netTxt'), saved = null, best = 0, prot = null;
   function status(cls, txt, pct) { var s = $('status'); s.className = 'status ' + (cls || ''); $('statusTxt').textContent = txt; $('spct').textContent = pct || ''; }
   function showNet() {
