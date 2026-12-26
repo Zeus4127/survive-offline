@@ -693,3 +693,7 @@ html[style*="--hi: #ff6b5a"] .now .badge,html[style*="--hi:#ff6b5a"] .now .badge
 
 /* 1000 to 1199 wide: the side menu is open, so the home headline and the top bar need less beside them */
 @media (min-width:1000px) and (max-width:1199px){.hero2{grid-template-columns:minmax(0,1fr)!important}.bar .st.plain{display:none!important}.bar .sos{flex:none}}
+/* thumb-sized touch area (44 px) round the small round buttons in the top bar; they look the same */
+.bar .tb.icon,.bar .sos{position:relative}
+.bar .tb.icon::after,.bar .sos::after{content:"";position:absolute;inset:-5px}
+.act{min-height:44px}
