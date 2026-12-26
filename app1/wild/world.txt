@@ -1,0 +1,120 @@
+# Dangerous wildlife beyond the photo area. One per line:
+# region | group | common name | scientific name | level (1 dangerous, 2 take care) | emergency card id | note
+# regions: au Australia coast and tropics, am Americas, eu Europe and northern Asia, af Africa, as South and Southeast Asia, sea Oceans and coasts
+au|reptiles|Inland Taipan|Oxyuranus microlepidotus|1|snake|The most venomous land snake, found in remote inland Australia. Shy, but a bite is a life-threatening emergency.
+au|reptiles|Coastal Taipan|Oxyuranus scutellatus|1|snake|Large, fast and highly venomous snake of northern and eastern coastal Australia. Pressure bandage and call for help at once.
+au|reptiles|Eastern Tiger Snake|Notechis scutatus|1|snake|Highly venomous snake of southern and eastern Australia, often near water.
+au|reptiles|Mulga (King Brown) Snake|Pseudechis australis|1|snake|Large venomous snake found across most of mainland Australia.
+au|reptiles|Saltwater Crocodile|Crocodylus porosus|1|croc|Kills people in northern Australia every year. Stay well back from the water's edge and never swim where crocodiles may live.
+au|spiders-invertebrates|Sydney Funnel-web Spider|Atrax robustus|1|funnelweb|One of the world's most dangerous spiders. Common around Sydney, especially after rain. Pressure bandage and call for help at once.
+au|spiders-invertebrates|Northern Tree Funnel-web|Hadronyche formidabilis|1|funnelweb|Funnel-web found in trees and logs in northern NSW and south-east Queensland. Treat every bite as life-threatening.
+au|spiders-invertebrates|Paralysis Tick|Ixodes holocyclus|2|tick|East-coast tick that can cause allergy and paralysis, especially in children and pets. Remove it by freezing, not by pulling.
+au|birds|Southern Cassowary|Casuarius casuarius|2|cassowary|Large bird of tropical Queensland rainforests. Can kick with dagger-like claws. Back away slowly and put something between you.
+au|mammals|Red Kangaroo|Osphranter rufus|2|kangaroo|Big males can kick and slash. Never approach or feed them.
+au|bees-wasps-ants|Jack Jumper Ant|Myrmecia pilosula|2|sting|Ant of southern Australia and Tasmania. Its sting is a leading cause of severe allergy.
+au|trees-shrubs|Gympie-Gympie Stinging Tree|Dendrocnide moroides|2|nettle|Rainforest plant whose hairs cause extreme pain that can last for months. Don't touch any heart-shaped, furry rainforest leaf.
+sea|sea|Box Jellyfish|Chironex fleckeri|1|boxjelly|Can kill within minutes. Found in tropical Australian and Indo-Pacific waters, mostly in the warmer months. Pour vinegar on the sting and start CPR if needed.
+sea|sea|Irukandji Jellyfish|Carukia barnesi|1|boxjelly|Tiny jellyfish. The sting feels mild, then severe pain, sweating and a racing heart follow. Call for help.
+sea|sea|Bluebottle (Portuguese Man o' War)|Physalia|2|bluebottle|Blue float with long stinging tentacles. Painful but rarely dangerous. Rinse with sea water and use hot water for the pain.
+sea|sea|Blue-ringed Octopus|Hapalochlaena|1|blueringed|Small octopus of rock pools in Australia and the Indo-Pacific. Its painless bite can stop breathing. Never pick one up.
+sea|sea|Cone Snail|Conus|1|blueringed|Beautiful shell with a venomous harpoon. Some kinds can kill. Never pick up a live cone shell.
+sea|sea|Stonefish|Synanceia|1|marine|Looks like a rock in shallow tropical water. Its spines cause terrible pain. Wear shoes when wading. Soak the wound in hot water.
+sea|sea|Stingray|Dasyatidae|2|marine|Shuffle your feet when wading. A barb can cause a deep wound and serious bleeding.
+sea|sea|Lionfish|Pterois|2|marine|Venomous spines cause severe pain. Soak the wound in hot water (as hot as you can bear without scalding).
+sea|sea|Sea Snake|Hydrophiinae|1|snake|Most are highly venomous. Usually calm, but never handle one, even if it looks dead on the beach.
+sea|sea|Great White Shark|Carcharodon carcharias|1|shark|Rare attacks cause major bleeding. Swim at patrolled beaches, not at dawn or dusk, or near river mouths or fish schools.
+sea|sea|Bull Shark|Carcharhinus leucas|1|shark|Lives in warm coastal waters, estuaries and even rivers. Avoid murky water and river mouths.
+sea|sea|Tiger Shark|Galeocerdo cuvier|1|shark|Large tropical shark. Avoid swimming at dusk, at night and in murky water.
+am|reptiles|Rattlesnake|Crotalus|1|snake|Venomous snake across the Americas. Listen for the rattle and back away. For pit viper bites, keep the limb still and get to hospital. Do not use a tight pressure bandage.
+am|reptiles|Copperhead and Cottonmouth|Agkistrodon|1|snake|Venomous pit vipers of the eastern USA, often near water and leaf litter.
+am|reptiles|Fer-de-lance|Bothrops asper|1|snake|Very dangerous pit viper of Central and South American forests and farms.
+am|reptiles|Coral Snake|Micrurus|1|snake|Brightly banded venomous snake. A bite may hurt little at first but can stop breathing later. Get to hospital.
+am|reptiles|American Alligator|Alligator mississippiensis|2|croc|Swamps and lakes of the south-eastern USA. Keep back from the water and never feed them.
+am|spiders-invertebrates|Black Widow|Latrodectus mactans|2|redback|The bite causes severe pain, cramps and sweating. Get medical help, urgently for a child.
+am|spiders-invertebrates|Brown Recluse|Loxosceles reclusa|2|spider|Bite can cause a spreading skin wound over days. Get medical help if it gets worse.
+am|spiders-invertebrates|Bark Scorpion|Centruroides|2|scorpion|Scorpion of the south-western USA and Mexico. Stings are dangerous for small children. Get help if there is twitching or trouble breathing.
+am|spiders-invertebrates|Deer Tick (Black-legged Tick)|Ixodes scapularis|2|tick|Carries Lyme disease. Check yourself after walks. See a doctor if a red rash or fever follows.
+am|bees-wasps-ants|Red Imported Fire Ant|Solenopsis invicta|2|fireants|Swarms and stings many times. Watch for an allergic reaction.
+am|bees-wasps-ants|Africanised Honey Bee|Apis mellifera scutellata|1|swarm|Defends its nest in huge numbers. Run in a straight line to shelter, covering your face. Don't jump into water.
+am|mammals|Grizzly (Brown) Bear|Ursus arctos|1|bear|Make noise on the trail and carry bear spray. If it charges, stand your ground. If it attacks, lie flat on your front and protect your neck.
+am|mammals|American Black Bear|Ursus americanus|2|bear|Usually timid. Keep food locked away. If one attacks, fight back hard.
+am|mammals|Moose|Alces alces|2|moose|More people are hurt by moose than by bears. If its ears go back and hair rises, get behind a tree and leave.
+am|mammals|Bison|Bison bison|2|moose|Fast and unpredictable. Stay at least 25 metres away.
+am|mammals|Mountain Lion (Cougar)|Puma concolor|1|cougar|Never run. Make yourself big, keep children close, and fight back if attacked.
+am|mammals|Coyote|Canis latrans|2|wolf|Usually avoids people. Haze it away by shouting and waving. Keep small children and pets close.
+am|mammals|Vampire Bat|Desmodus rotundus|2|batbite|Can carry rabies in Central and South America. Get medical help after any bat bite.
+am|wildflowers|Poison Ivy and Poison Oak|Toxicodendron|2|nettle|"Leaves of three, let it be." The oil causes an itchy, blistering rash. Wash skin and clothes in soapy water soon after contact.
+am|frogs|Poison Dart Frog|Dendrobatidae|2|poison|Brightly coloured rainforest frogs with toxic skin. Don't touch, and wash your hands if you do.
+eu|reptiles|Common European Adder|Vipera berus|2|snake|Europe's most common venomous snake. Bites are rarely fatal but need hospital care. Keep the limb still.
+eu|reptiles|Nose-horned Viper|Vipera ammodytes|1|snake|The most venomous viper in Europe, found in the Balkans and Italy.
+eu|mammals|Wild Boar|Sus scrofa|2|wildpig|Sows with young and wounded boars can charge. Back away slowly and climb if you have to.
+eu|mammals|Brown Bear|Ursus arctos arctos|1|bear|Found in Scandinavia, the Carpathians, the Balkans and Russia. Make noise, and never get between a mother and cubs.
+eu|mammals|Grey Wolf|Canis lupus|2|wolf|Attacks are very rare. Stand tall, shout and back away. Never run.
+eu|spiders-invertebrates|Castor Bean Tick|Ixodes ricinus|2|tick|Carries Lyme disease and tick-borne encephalitis across Europe. Check yourself after walks.
+eu|spiders-invertebrates|Mediterranean Black Widow|Latrodectus tredecimguttatus|2|redback|Southern Europe. The bite causes severe pain and cramps. Get medical help.
+eu|butterflies-moths|Oak Processionary Moth|Thaumetopoea processionea|2|nettle|Caterpillar hairs cause rashes, eye problems and breathing trouble. Stay away from the nests on oak trees.
+eu|wildflowers|Giant Hogweed|Heracleum mantegazzianum|2|nettle|The sap plus sunlight causes severe burns and blisters. Cover the skin, wash it, and keep it out of the sun.
+eu|fungi|Death Cap|Amanita phalloides|1|mushroompoison|Causes most deaths from mushroom poisoning worldwide, now also in Australia and the Americas. Symptoms can be delayed 6 to 12 hours. Get to hospital even if you feel better.
+eu|fungi|Destroying Angel|Amanita virosa|1|mushroompoison|Pure white and deadly. Easily mistaken for an edible mushroom.
+af|reptiles|Black Mamba|Dendroaspis polylepis|1|snake|Fast, highly venomous snake of eastern and southern Africa. Back away and give it room to escape.
+af|reptiles|Puff Adder|Bitis arietans|1|snake|Causes the most snakebite deaths in Africa. It lies still on paths, so watch where you step, especially at night.
+af|reptiles|Spitting Cobra|Naja nigricollis|1|snake|Spits venom into the eyes. Rinse the eyes with lots of water at once, then get medical help.
+af|reptiles|Nile Crocodile|Crocodylus niloticus|1|croc|Kills many people each year. Stay back from riverbanks and never wade in rivers or lakes.
+af|mammals|Hippopotamus|Hippopotamus amphibius|1|elephant|One of Africa's most dangerous animals. Never get between a hippo and the water.
+af|mammals|African Elephant|Loxodonta africana|1|elephant|Give a wide berth. Flapping ears and a raised trunk are warnings. Back away quietly.
+af|mammals|Cape Buffalo|Syncerus caffer|1|moose|Lone males are very dangerous. Climb a tree or get behind something solid.
+af|mammals|Lion|Panthera leo|1|cougar|Never run. Stand tall, face it and back away slowly.
+af|mammals|Baboon|Papio|2|monkey|Keep food out of sight. Don't stare or show your teeth. Bites need medical care.
+af|spiders-invertebrates|Fat-tailed Scorpion|Androctonus|1|scorpion|Among the world's most dangerous scorpions (North Africa and the Middle East). Get to hospital quickly.
+as|reptiles|Indian Cobra|Naja naja|1|snake|One of the 'big four' snakes that cause most snakebite deaths in India.
+as|reptiles|Common Krait|Bungarus caeruleus|1|snake|Bites people sleeping on the floor at night, often painlessly. Sleep off the ground under a tucked-in net.
+as|reptiles|Russell's Viper|Daboia russelii|1|snake|Causes many deaths in South Asia. Keep the limb still and get to hospital fast.
+as|reptiles|Saw-scaled Viper|Echis carinatus|1|snake|Small but deadly viper of dry areas from Africa to India.
+as|reptiles|King Cobra|Ophiophagus hannah|1|snake|The longest venomous snake. Back away slowly. It rarely attacks unless cornered.
+as|mammals|Tiger|Panthera tigris|1|cougar|Never run. Face it, look big and back away.
+as|mammals|Asian Elephant|Elephas maximus|1|elephant|Wild elephants kill hundreds of people each year in South Asia. Keep well away, especially at night.
+as|mammals|Macaque Monkey|Macaca|2|monkey|Can bite and scratch, and carry rabies and herpes B. Don't feed them or carry food openly. Wash any bite for 15 minutes and get medical help.
+as|mammals|Stray Dog|Canis familiaris|2|animalbite|Rabies kills tens of thousands of people a year in Asia and Africa. Wash any bite for 15 minutes and get rabies shots quickly.
+as|bees-wasps-ants|Asian Giant Hornet|Vespa mandarinia|1|swarm|Large hornet whose many stings can kill. Move away from the nest quickly and calmly.
+au|spiders-invertebrates|Katipo (New Zealand)|Latrodectus katipo|2|redback|New Zealand's native widow spider, found in coastal sand dunes. The bite causes pain and sweating. Get medical help.
+au|reptiles|Western Brown Snake (Gwardar)|Pseudonaja mengdeni|1|snake|Fast, highly venomous snake of dry inland and western Australia.
+au|reptiles|Rough-scaled Snake|Tropidechis carinatus|1|snake|Venomous snake of rainforest edges in eastern Australia. Looks like a harmless keelback.
+au|reptiles|Freshwater Crocodile|Crocodylus johnstoni|2|croc|Shy, but will bite if disturbed. And where there are freshwater crocodiles, saltwater crocodiles may be nearby too.
+au|mammals|Feral Water Buffalo|Bubalus bubalis|2|moose|Large and unpredictable in the Top End. Keep well away, especially from lone bulls.
+sea|sea|Crown-of-thorns Starfish|Acanthaster planci|2|marine|Venomous spines cause pain, swelling and vomiting. Soak in hot water. Don't touch coral-reef starfish.
+sea|sea|Sea Urchin|Echinoidea|2|splinter|Spines break off in the skin and can get infected. Soak in hot water and remove what you can. See a doctor if spines are in a joint.
+sea|sea|Pufferfish (Toadfish)|Tetraodontidae|1|poison|Deadly to eat: its poison stops breathing. Never eat pufferfish or toadfish, and keep dogs away from dead ones on the beach.
+sea|sea|Fire Coral|Millepora|2|bluebottle|Looks like coral but stings on contact. Rinse with sea water and use hot water for the pain.
+sea|sea|Saltwater Crocodile at Sea|Crocodylus porosus|1|croc|Also swims along tropical coasts and between islands. Follow local warning signs on beaches.
+sea|sea|Weever Fish|Trachinus|2|marine|Buries in sand on European beaches and stings feet. Very painful. Soak the foot in hot water. Wear beach shoes.
+sea|sea|Scorpionfish|Scorpaena|2|marine|Camouflaged fish with venomous spines. Soak the wound in hot water.
+am|reptiles|Gila Monster|Heloderma suspectum|2|animalbite|Venomous lizard of the south-western USA and Mexico. It grips hard when it bites. Leave it alone.
+am|reptiles|Bushmaster|Lachesis muta|1|snake|Huge, highly venomous pit viper of South American rainforests.
+am|spiders-invertebrates|Brazilian Wandering Spider|Phoneutria|1|funnelweb|Aggressive, highly venomous spider of South America. It often hides in bananas and shoes. Get to hospital.
+am|bees-wasps-ants|Bullet Ant|Paraponera clavata|2|sting|Rainforest ant with one of the most painful stings in the world.
+am|mammals|Polar Bear|Ursus maritimus|1|bear|Sees people as prey. In the Arctic, travel with a guide and a deterrent.
+eu|reptiles|Asp Viper|Vipera aspis|2|snake|Venomous viper of southern and western Europe. Keep the limb still and get to hospital.
+eu|bees-wasps-ants|European Hornet|Vespa crabro|2|sting|Large hornet. It defends its nest strongly. Its sting can cause a serious allergy.
+eu|spiders-invertebrates|Yellow Sac Spider|Cheiracanthium punctorium|2|spider|Painful bite in Europe's summer grasslands. It usually settles in a day or two.
+af|reptiles|Gaboon Viper|Bitis gabonica|1|snake|Has the longest fangs of any snake. Perfectly camouflaged in forest leaf litter.
+af|reptiles|Boomslang|Dispholidus typus|1|snake|A tree snake whose venom stops blood clotting. Symptoms can take hours to appear. Always get to hospital.
+af|mammals|Leopard|Panthera pardus|1|cougar|Usually avoids people. Never run. Face it, look big and back away.
+af|mammals|Spotted Hyena|Crocuta crocuta|1|wolf|Can attack people sleeping in the open. Sleep in a closed tent or vehicle in hyena country.
+as|reptiles|Malayan Pit Viper|Calloselasma rhodostoma|1|snake|Causes many bites in Southeast Asian plantations. Watch where you step and wear boots.
+as|reptiles|Banded Krait|Bungarus fasciatus|1|snake|Yellow and black bands. It's quiet by day but its venom is deadly.
+as|reptiles|Komodo Dragon|Varanus komodoensis|1|animalbite|The world's largest lizard (Indonesia). Its bite causes heavy bleeding. Only visit with a ranger.
+as|mammals|Sloth Bear|Melursus ursinus|1|bear|Responsible for many attacks in India and Sri Lanka. Make noise in forests and never approach.
+as|spiders-invertebrates|Giant Asian Centipede|Scolopendra subspinipes|2|scorpion|Very painful bite with swelling. Shake out shoes and bedding.
+au|frogs|Cane Toad|Rhinella marina|2|poison|Cane toad. Its poison can kill dogs and make children sick. Wash your hands after touching one.
+au|bees-wasps-ants|European Wasp|Vespula germanica|2|sting|European wasp. Nests in the ground and in walls, and stings many times. Check drinks outdoors, because it crawls into cans.
+au|mammals|Feral Camel|Camelus dromedarius|2|moose|Feral camel. Bulls can be aggressive in the winter breeding season. Keep well away.
+au|trees-shrubs|Oleander|Nerium oleander|1|mushroompoison|Oleander. A common garden shrub in many countries. All parts poison the heart. Don't burn it or use the sticks for cooking.
+au|trees-shrubs|Castor Oil Plant|Ricinus communis|1|mushroompoison|Castor oil plant. The seeds contain ricin and can kill if chewed. A common weed of creeks and roadsides.
+sea|sea|Moray Eel|Muraenidae|2|animalbite|Moray eel. Hides in reef holes and bites hard if you put your hand in. Bites bleed a lot and often get infected.
+am|trees-shrubs|Manchineel Tree|Hippomane mancinella|1|nettle|Manchineel. A beach tree of the Caribbean and Florida. The fruit is deadly and the sap burns skin and eyes. Don't shelter under it in rain.
+am|wildflowers|Water Hemlock|Cicuta|1|mushroompoison|Water hemlock. One of the most poisonous plants in North America. A small bite can cause seizures and death.
+eu|wildflowers|Deadly Nightshade|Atropa belladonna|1|mushroompoison|Deadly nightshade. The shiny black berries look tasty, but a few can kill a child.
+eu|wildflowers|Foxglove|Digitalis purpurea|1|mushroompoison|Foxglove. All parts poison the heart. It now grows wild in many countries, including Australia and New Zealand.
+eu|trees-shrubs|Yew|Taxus baccata|1|mushroompoison|Yew. The leaves and seeds are deadly. Only the red flesh around the seed is not poisonous.
+af|mammals|Rhinoceros|Rhinocerotidae|1|elephant|Rhinoceros. Charges if surprised. Climb a tree or get behind something solid.
+as|reptiles|Reticulated Python|Malayopython reticulatus|2|snake|Reticulated python. One of the longest snakes. Not venomous, but very large ones can kill people. Keep away.
