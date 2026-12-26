@@ -177,7 +177,7 @@
     for (var i = 0; i < WK.list.length && a.length < 8; i++) { var t = WK.list[i][0]; if (t === ql || t.indexOf(ql) === 0) a.push(WK.list[i]); else if (b.length < 8 && t.indexOf(' ' + ql) >= 0) b.push(WK.list[i]); }
     return a.concat(b).slice(0, 8);
   }
-  function searchBox(v) { return '<div class="lsearch"><span class="ic">' + ico('search', 22) + '</span><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Search books, manuals, Wikipedia" value="' + esc(v) + '"></div>'; }
+  function searchBox(v) { return '<div class="lsearch"><span class="ic">' + ico('search', 22) + '</span><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Search books, manuals &amp; wiki" value="' + esc(v) + '"></div>'; }
   var tmr = null;
   function wireSearch() {
     var q = document.getElementById('q'); if (!q) return;
