@@ -50,7 +50,7 @@ Book.add({
         '<div class="tip">First aid steps follow ANZCOR guidelines. See the Survive book\'s emergency cards for the full steps.</div>' },
     { id: '4wd', icon: '🚙', t: '4WD and remote touring', k: '4wd four wheel drive outback remote touring recovery tyre sand',
       body: '<ul><li><b>Prepare:</b> service the vehicle, carry two spare tyres for remote tracks, a tyre repair kit, compressor, recovery gear (snatch strap, rated shackles, shovel, traction boards) and a first aid kit.</li>' +
-        '<li><b>Water and fuel:</b> at least 7 litres of water per person per day in the outback, plus fuel range with a safety margin. Fuel stops can be 500 km apart.</li>' +
+        '<li><b>Water and fuel:</b> at least 7 litres of water per person per day in the outback (10 in extreme heat), plus 20 litres for emergencies, and fuel range with a safety margin. Fuel stops can be 500 km apart.</li>' +
         '<li><b>Tyre pressures:</b> lower them for sand (often to about 16 to 20 psi) and corrugations, and pump back up for bitumen. Drive slower on low pressures.</li>' +
         '<li><b>Recovery safety:</b> only use rated recovery points, never a tow ball. Keep everyone well clear of a snatch strap, and use a dampener over it.</li>' +
         '<li><b>Water crossings:</b> never drive, ride or walk through floodwater. At a normal, slow creek, check the depth and bottom first, but never on foot in crocodile country (see Terrain: river crossings).</li>' +

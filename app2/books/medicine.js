@@ -109,6 +109,6 @@ Book.add({
       body: '<ul><li>Many people die in long emergencies from running out of their usual medicines (insulin, heart and blood pressure tablets, epilepsy, asthma preventers, mental health medicines).</li>' +
         '<li>Ask your GP and pharmacist to help you keep a <b>spare supply</b> (often 1 to 3 months) and a written list of every medicine, dose and condition. Keep a copy on paper and on your phone.</li>' +
         '<li><b>Insulin</b> keeps at room temperature (below 25 °C) for up to 28 days: check your product. In heat, use a cool wallet or clay pot cooler. Never freeze it.</li>' +
-        '<li>Rotate the spare supply so it doesn\'t expire. Most tablets kept cool and dry keep their strength past the date, but some (insulin, adrenaline, eye drops, liquid antibiotics) don\'t. Don\'t rely on expired adrenaline.</li></ul>' }
+        '<li>Rotate the spare supply so it doesn\'t expire. Official advice is not to use any medicine past its expiry date. Insulin, adrenaline, eye drops and liquid antibiotics go off fastest.</li></ul>' }
   ]
 });

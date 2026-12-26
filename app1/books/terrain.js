@@ -91,7 +91,7 @@ Book.add({
       body: '<ul><li><b>Look up:</b> no dead trees or big dead branches above you. River red gums and other eucalypts drop limbs without warning, even on calm days.</li>' +
         '<li><b>Look down:</b> not in a creek bed, gully or on a river flat that floods. Camp on higher ground, away from ant nests.</li>' +
         '<li><b>Wind and weather:</b> use a low rise, scrub or rocks as a windbreak. Pitch the tent door away from the wind.</li>' +
-        '<li><b>Water:</b> near enough to collect, but at least 20 m (50 m is better) from creeks, to protect the water and keep you out of flood paths.</li>' +
+        '<li><b>Water:</b> near enough to collect, but at least 50 m from creeks, to protect the water and keep you out of flood paths.</li>' +
         '<li><b>Fire:</b> only where fires are allowed and not on total fire ban days. Clear 3 m around the fire, keep water handy, and drown it cold before you leave or sleep.</li>' +
         '<li><b>Crocodile country:</b> camp at least 50 m from the water and well above the bank. Never camp on a path animals use to reach the water.</li>' +
         '<li>Leave no trace: take rubbish out, bury toilet waste 15 cm deep and 100 m from water and camps.</li></ul>' },

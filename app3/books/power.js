@@ -79,7 +79,7 @@ body: `<ul>
 </ul>
 <div class="warn">Only use a meter on 230 V if you're trained and the meter is rated (CAT III or better). This book's fault finding is for 12 V and 24 V.</div>` },
 { id: 'genset', icon: '🔌', t: 'Generators: choosing and using safely', k: 'generator inverter generator carbon monoxide backfeed changeover switch earthing sizing fuel',
-body: `<div class="danger"><b>Carbon monoxide kills.</b> Never run a generator inside, in a garage (even with the door open), under a house, or near windows, tents or caravans. Put it at least 3 to 5 m away from doors and windows, exhaust pointing away.</div>
+body: `<div class="danger"><b>Carbon monoxide kills.</b> Never run a generator inside, in a garage (even with the door open), under a house, or near windows, tents or caravans. Put it at least 6 m away from doors, windows and vents, exhaust pointing away.</div>
 <div class="danger"><b>Never "backfeed" a house</b> with a double-ended plug lead into a power point. It can electrocute you, your family or line workers fixing the grid, and burn the house. A licensed electrician must fit a generator inlet and changeover switch.</div>
 <ul>
 <li><b>Inverter generators</b> are quieter, use less fuel at low load, and give clean power for electronics.</li>
@@ -131,7 +131,7 @@ body: `<p>UHF CB is free to use in Australia (no licence needed, under ACMA's cl
 <ul>
 <img class="fig" src="img/fig_repeater.svg" alt="How a UHF repeater works">
 <li><b>Range:</b> handhelds a few km; car radio with a good antenna 5 to 20 km on flat ground; much more from hills or through a repeater (often 50 km or more).</li>
-<li>Older 40-channel radios are no longer legal to use. You need an 80-channel radio.</li>
+<li>Buy an 80-channel radio. An older 40-channel one still talks on the main 40 channels, and the radio authority (ACMA) still lists those channels in its rules.</li>
 <li>Antenna: high and clear. Low-gain (3 dB) for hills, high-gain (6 to 9 dB) for flat open country.</li>
 <li>Talk: press, wait a second, speak, let go. Keep it short. Use your vehicle or call name.</li>
 <li><b>Emergency call:</b> channel 5 duplex (or 35, or simplex 5 out of repeater range). "Emergency, emergency, emergency, this is ..." Give location, problem and people. If no answer, try channel 40 and anyone else listening.</li>

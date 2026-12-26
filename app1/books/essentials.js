@@ -26,7 +26,7 @@ Book.add({
       body: '<p class="muted">The short version. The full version is in the Survival Knowledge app <a class="xapp" href="xapp:2/books.html#medicine">Food, Water &amp; Health</a>. This is not medical advice; see a doctor or call 000 in an emergency. The first aid steps are in the Survive book (ANZCOR guidelines).</p><ul>' +
         '<li><b>Kit for remote trips:</b> 2 or more snake bandages, a tourniquet, wound dressings and tape, saline, gloves, an emergency blanket, a thermometer, tweezers, and any medicines each person takes (with spares and their scripts).</li>' +
         '<li><b>Ask your doctor or pharmacist</b> before a long remote trip which medicines to carry and how much. Follow the dose on the packet or your doctor\'s advice; this app does not give medicine doses beyond the first aid cards.</li>' +
-        '<li><b>Wounds:</b> clean with lots of clean water, cover, and watch for infection: spreading redness, heat, swelling, pus, red streaks or fever mean see a doctor soon.</li>' +
+        '<li><b>Wounds:</b> clean with lots of clean water, cover, and watch for infection: spreading redness, heat, swelling or pus mean see a doctor today. Fever, red streaks or fast spreading mean a hospital emergency department now.</li>' +
         '<li><b>Dehydration and diarrhoea:</b> oral rehydration solution from a pharmacy is best; sip often.</li>' +
         '<li><b>Teeth:</b> a lost filling can be covered with a temporary filling kit from a pharmacy. A swollen face or jaw with fever is urgent.</li>' +
         '<li><b>Get help now</b> for chest pain, trouble breathing, a stroke (face, arms, speech), heavy bleeding, a serious burn, a snake or spider bite, or a child who is floppy or hard to wake.</li></ul>' },

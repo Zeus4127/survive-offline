@@ -183,7 +183,7 @@ Book.add({
 <li><b>CPR</b> if not breathing normally: 30 compressions in the centre of the chest, one third of its depth, at 100 to 120 a minute, then 2 breaths. Keep going.</li>
 <li><b>Defibrillator:</b> if there is one, switch it on and follow its voice.</li></ol>
 <h3>2. Bleeding you can see</h3>
-<ol><li>Press hard directly on the wound with a pad or your gloved hand. Do not lift it to look for 10 minutes. If blood soaks through, add more on top and press harder.</li>
+<ol><li>Press hard directly on the wound with a pad or your gloved hand. Do not lift it to look for 10 minutes. If blood soaks through, add more on top and press harder. If it soaks through again, take them off, find the exact spot that is bleeding and press there.</li>
 <li>Lay them down. Keep the pressure on with a firm bandage.</li>
 <li><b>Limb bleeding that pressure does not stop, or a limb torn off:</b> a tourniquet (CAT or SOFTT-W; or a wide band of cloth at least 5 cm, twisted tight with a stick). Place it 5 to 7 cm above the wound, never over a joint, and tighten until the bleeding stops. It hurts: that is right. Write the time on it or on their forehead. Do not loosen it once on; a medical team removes it.</li>
 <li><b>Wounds where a tourniquet cannot go</b> (groin, armpit): pack the wound firmly with gauze or clean cloth, right into its depth, and press on top with both hands for at least 10 minutes. For a neck wound, do not pack it: press on the bleeding side only, never both sides, and keep the airway clear.</li></ol>

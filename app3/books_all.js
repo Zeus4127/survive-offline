@@ -54,7 +54,7 @@ Book.add({
    "t": "6. Power, light and phones",
    "k": "start here first 72 hours emergency power power, light and phones",
    "q": "Torches not candles. Save phone battery. Generator outside only. UHF channel 5 for emergencies.",
-   "body": "<ol><li>Use torches and headlamps first; candles cause house fires.</li><li>Save your phone: low power mode, screen dim, apps closed; text rather than call. Turn it on at set times.</li><li>Charge phones and lights from a car (engine running, outdoors), a power bank or a small solar panel.</li><li>A generator goes <b>outside</b>, away from doors and windows. Plug things into the generator with heavy leads; never back-feed the house wiring.</li><li>Turn off the main switch and big appliances so nothing surges when power comes back.</li><li>UHF CB channel 5 is the emergency channel in Australia; keep radio messages short.</li></ol><figure class=\"fig\"><img loading=\"lazy\" src=\"img/fig_fuse.svg\" alt=\"fuse\"></figure><h3>Go deeper</h3><ul><li><a href=\"#/r/power/outage\">Power outage: first hour, first day, first week</a></li><li><a href=\"#/r/power/batteries\">Batteries: choose, charge, store and keep them alive</a></li><li><a href=\"#/r/power/genset\">Generators: choosing and using safely</a></li><li><a href=\"#/r/power/uhf\">UHF CB radio: channels and use</a></li><li><a href=\"#/r/fix/house\">Power off in the house</a></li><li><a href=\"xapp:1/index.html#/r/sguides/power\">Power and light</a> <span class=\"muted\">(in Survive & Hunt)</span></li><li><a href=\"xapp:1/index.html#/r/sguides/comms\">Calling for help and keeping in touch with no phone network</a> <span class=\"muted\">(in Survive & Hunt)</span></li></ul>"
+   "body": "<ol><li>Use torches and headlamps first; candles cause house fires.</li><li>Save your phone: low power mode, screen dim, apps closed; text rather than call. Turn it on at set times.</li><li>Charge phones and lights from a car (engine running, outdoors), a power bank or a small solar panel.</li><li>A generator goes <b>outside</b>, at least 6 m from doors, windows and vents. Plug things into the generator with heavy leads; never back-feed the house wiring.</li><li>Turn off the main switch and big appliances so nothing surges when power comes back.</li><li>UHF CB channel 5 is the emergency channel in Australia; keep radio messages short.</li></ol><figure class=\"fig\"><img loading=\"lazy\" src=\"img/fig_fuse.svg\" alt=\"fuse\"></figure><h3>Go deeper</h3><ul><li><a href=\"#/r/power/outage\">Power outage: first hour, first day, first week</a></li><li><a href=\"#/r/power/batteries\">Batteries: choose, charge, store and keep them alive</a></li><li><a href=\"#/r/power/genset\">Generators: choosing and using safely</a></li><li><a href=\"#/r/power/uhf\">UHF CB radio: channels and use</a></li><li><a href=\"#/r/fix/house\">Power off in the house</a></li><li><a href=\"xapp:1/index.html#/r/sguides/power\">Power and light</a> <span class=\"muted\">(in Survive & Hunt)</span></li><li><a href=\"xapp:1/index.html#/r/sguides/comms\">Calling for help and keeping in touch with no phone network</a> <span class=\"muted\">(in Survive & Hunt)</span></li></ul>"
   },
   {
    "id": "drawings",
@@ -1322,7 +1322,7 @@ body: `<p>Carry the tools to do the jobs you know how to do, plus the spares tha
 <div data-list="carkit"></div>
 <div data-list="remotekit"></div>
 <div data-flow="stay"></div>
-<div class="tip">Tell someone your route and when to raise the alarm. In the outback carry at least 7 litres of water per person per day, plus extra for the radiator.</div>` }
+<div class="tip">Tell someone your route and when to raise the alarm. In the outback carry at least 7 litres of water per person per day (10 in extreme heat), plus 20 litres for emergencies and extra for the radiator.</div>` }
   ]
 });
 
@@ -1926,7 +1926,7 @@ body: `<ul>
 </ul>
 <div class="warn">Only use a meter on 230 V if you're trained and the meter is rated (CAT III or better). This book's fault finding is for 12 V and 24 V.</div>` },
 { id: 'genset', icon: '🔌', t: 'Generators: choosing and using safely', k: 'generator inverter generator carbon monoxide backfeed changeover switch earthing sizing fuel',
-body: `<div class="danger"><b>Carbon monoxide kills.</b> Never run a generator inside, in a garage (even with the door open), under a house, or near windows, tents or caravans. Put it at least 3 to 5 m away from doors and windows, exhaust pointing away.</div>
+body: `<div class="danger"><b>Carbon monoxide kills.</b> Never run a generator inside, in a garage (even with the door open), under a house, or near windows, tents or caravans. Put it at least 6 m away from doors, windows and vents, exhaust pointing away.</div>
 <div class="danger"><b>Never "backfeed" a house</b> with a double-ended plug lead into a power point. It can electrocute you, your family or line workers fixing the grid, and burn the house. A licensed electrician must fit a generator inlet and changeover switch.</div>
 <ul>
 <li><b>Inverter generators</b> are quieter, use less fuel at low load, and give clean power for electronics.</li>
@@ -1978,7 +1978,7 @@ body: `<p>UHF CB is free to use in Australia (no licence needed, under ACMA's cl
 <ul>
 <img class="fig" src="img/fig_repeater.svg" alt="How a UHF repeater works">
 <li><b>Range:</b> handhelds a few km; car radio with a good antenna 5 to 20 km on flat ground; much more from hills or through a repeater (often 50 km or more).</li>
-<li>Older 40-channel radios are no longer legal to use. You need an 80-channel radio.</li>
+<li>Buy an 80-channel radio. An older 40-channel one still talks on the main 40 channels, and the radio authority (ACMA) still lists those channels in its rules.</li>
 <li>Antenna: high and clear. Low-gain (3 dB) for hills, high-gain (6 to 9 dB) for flat open country.</li>
 <li>Talk: press, wait a second, speak, let go. Keep it short. Use your vehicle or call name.</li>
 <li><b>Emergency call:</b> channel 5 duplex (or 35, or simplex 5 out of repeater range). "Emergency, emergency, emergency, this is ..." Give location, problem and people. If no answer, try channel 40 and anyone else listening.</li>
@@ -3146,7 +3146,7 @@ C.push(G.ch({ id: 'power', icon: 'bolt', t: 'Getting electricity into a dead bui
 <p><b>Backfeeding</b> means pushing generator power into the building wiring through a power point or a homemade lead with a plug on both ends. It is deadly for three reasons: the exposed pins of the lead are live; the power travels backwards out through the meter into the street, where the transformer steps it up to thousands of volts on lines someone may be touching; and if mains ever returns, it meets your generator out of step and destroys it.</p>
 <p><b>Solar:</b> almost all rooftop systems in Australia use grid-tied inverters built to AS/NZS 4777. They are required to shut down within 2 seconds when the grid disappears ("anti-islanding") and will not restart without it. The panels still produce DC up to 600 V in daylight, so the roof and the DC cables are live whatever the switches say.</p>`,
   need: { tools: ['Generator sized for the load (see the table)', 'Heavy-duty extension leads, 15 A rated (2.5 mm² cores) for long runs, fully unwound', 'A portable RCD (safety switch) or RCD-protected power board', 'Multimeter and non-contact voltage tester', 'Padlock and tag for the main switch'], parts: [] },
-  safety: ['Main switch off, locked and tagged before any generator is started anywhere on the site.', 'Never make or use a lead with a plug on both ends.', 'Run generators outdoors only, at least several metres from doors, windows and vents, exhaust pointing away. Carbon monoxide kills in sheds and garages.', 'Keep the generator dry but ventilated. Do not refuel it hot.', 'Solar DC isolators and cables stay live in daylight. Never unplug a solar connector: it can arc, burn and kill.', 'If you are not certain what a switch or wire does, leave it.'],
+  safety: ['Main switch off, locked and tagged before any generator is started anywhere on the site.', 'Never make or use a lead with a plug on both ends.', 'Run generators outdoors only, at least 6 m from doors, windows and vents, exhaust pointing away. Carbon monoxide kills in sheds and garages.', 'Keep the generator dry but ventilated. Do not refuel it hot.', 'Solar DC isolators and cables stay live in daylight. Never unplug a solar connector: it can arc, burn and kill.', 'If you are not certain what a switch or wire does, leave it.'],
   steps: [
     ['Isolate the building', 'Main switch off and locked. If there is solar or a battery, shut it down only by the steps on its own label. Do not unplug, cover or open anything: the roof cables stay live in daylight. That is a licensed electrician\'s job.', ''],
     ['List the loads', 'Write down what you want to run and the watts on each nameplate. Motors, fridges, pumps and compressors need 3 to 6 times their running watts for a moment at start-up.', 'A generator that covers the running total but not the starting surge will stall or trip.'],
@@ -3299,7 +3299,7 @@ C.push(G.ch({ id: 'batteries', icon: 'bolt', t: 'Batteries: testing, reviving an
 <tr><td>12.7 V</td><td>100%</td><td>1.265 to 1.280</td></tr><tr><td>12.4 V</td><td>75%</td><td>1.225</td></tr><tr><td>12.2 V</td><td>50%</td><td>1.190</td></tr><tr><td>12.0 V</td><td>25%</td><td>1.155</td></tr><tr><td>11.9 V or less</td><td>Flat</td><td>1.120</td></tr></table>
 <p class="g-small">AGM and gel batteries read about 0.1 V higher. For a 24 V bank double the figures; for 48 V multiply by four.</p>`,
   need: { tools: ['Multimeter', 'Battery hydrometer (for flooded batteries with caps)', 'Charger, or solar panel and charge controller', 'Safety glasses, rubber gloves, old clothes', 'Bicarbonate of soda and water for cleaning and spills'], parts: ['Distilled, demineralised or clean rain water (caught off glass or plastic, not a metal roof)', 'Petroleum jelly or grease for terminals'] },
-  safety: ['Charging batteries give off hydrogen, which explodes. Ventilate. No sparks, flames or smoking. Connect and disconnect chargers with the charger switched off.', 'Battery acid blinds. Glasses on. Flush splashes with lots of water.', 'Take off rings and watches: a spanner across the terminals welds itself and can burn to the bone.', 'Lift with your legs: a car battery is 15 to 25 kg, a forklift battery up to a tonne or more.', 'Swollen, hot, hissing or leaking batteries: leave them outside, away from buildings.'],
+  safety: ['Charging batteries give off hydrogen, which explodes. Ventilate. No sparks, flames or smoking. Connect and disconnect chargers with the charger switched off.', 'Battery acid blinds. Glasses on. Flush splashes with lots of water.', 'Take off rings and watches: a spanner across the terminals welds itself and can burn to the bone.', 'Lift with your legs: a car battery is 15 to 25 kg, a forklift battery up to a tonne or more.', 'Swollen, hot, hissing, smoking or leaking battery: do not touch or move it. Get everyone well away and call 000.'],
   steps: [
     ['Look', 'Cracked case, bulging sides, or frozen: scrap it. Clean the top with bicarbonate solution so dirt does not get into the cells.', ''],
     ['Measure the resting voltage', 'Under about 10.5 V it may have a shorted cell, or it may only be deeply flat. Try charging.', ''],
@@ -4717,7 +4717,7 @@ SKDeep.add = function (bid, after, ch) {
 <ul><li><b>Soil:</b> ground limestone or dry hydrate raises the pH of acid soil. See Fix the soil in SK Food, Water &amp; Health. Use it sparingly and not at the same time as manure.</li>
 <li><b>Latrines and carcass pits:</b> a sprinkling of dry lime cuts smell and flies.</li>
 <li><b>Hides:</b> a lime bath loosens hair before tanning. See Tanning leather in depth.</li>
-<li><b>Eggs:</b> clean, unwashed fresh eggs stored under a solution of hydrated lime in water keep for many months. See Freezing, vacuum sealing and eggs in SK Food, Water &amp; Health.</li></ul>`,
+<li><b>Eggs:</b> people once kept raw eggs for months in lime water. Do not rely on it: keep eggs in the fridge, or in the coolest spot and use them soon, cooked right through.</li></ul>`,
     scale: { 1: 'A shell burn on an open wood heap gives a few buckets of lime for whitewash and the garden.', 10: 'One pit kiln firing a year, of half a tonne of stone, supplies mortar and whitewash for a small settlement.', 70: 'A permanent kiln dug into a bank, a lime burner and helper, a covered putty pit, and firewood planned for it: lime burning eats wood.' },
     src: 'Our own guide, from traditional lime burning and building practice (as documented by building conservation bodies such as the Society for the Protection of Ancient Buildings and Historic England). Lime is caustic: eye and skin protection are essential.'
   });
@@ -5317,7 +5317,7 @@ SKDeep.add = function (bid, after, ch) {
     k: 'generator genset wont start pull start choke fuel oil sensor spark plug carburettor no power output circuit breaker honda yamaha',
     q: 'Check the six things in order: fuel switch on, fuel in the tank and fresh, choke on (cold engine), engine switch on, oil level full (low-oil sensor stops it starting), and spark plug clean. No power out: reset the circuit breaker, check the eco switch, and plug in a test load.',
     src: 'Honda EU and EG series owner\'s manuals; Yamaha EF series owner\'s manuals; our own words.',
-    d: 'Run a generator outside only, at least 3 m from doors and windows. Carbon monoxide kills without warning.',
+    d: 'Run a generator outside only, at least 6 m from doors, windows and vents. Carbon monoxide kills without warning.',
     s: ['Fuel valve on. Fuel cap vent open.', 'Engine switch on.', 'Choke on if the engine is cold.', 'Check oil: full to the bottom of the filler neck.', 'Pull slowly until it resists, then pull firmly.', 'If no start after 6 pulls, check the spark plug.'],
     x: ['Don\'t run it indoors, in a garage, or under a house.', 'Don\'t refuel while it is running or hot.', 'Don\'t connect it to house wiring without a licensed electrician and a changeover switch.'],
     body: `<h3>1. Will not start: fault chart</h3>

@@ -53,13 +53,13 @@
   ];
   window.APP_TOOLS = {
     calcs: [
-      { id: 'waterstore', icon: '💧', t: 'Emergency water to store', note: '10 L a person a day covers drinking, cooking and basic washing.',
+      { id: 'waterstore', icon: '💧', t: 'Emergency water to store', note: '10 L a person a day is the least for drinking, cooking and basic washing. WA Health says about 20 L.',
         fields: [{ id: 'p', label: 'People', value: 4 }, { id: 'd', label: 'Days', value: 14 }, { id: 'pl', label: 'Litres a person a day', value: 10 }, { id: 'pet', label: 'Pets (dog-sized)', value: 1 }],
         run: function (v) { var l = v.p * v.d * v.pl + v.pet * v.d * 2; return 'Store <b>' + big(l) + ' litres</b>. That is about ' + Math.ceil(l / 20) + ' × 20 L containers, or ' + Math.ceil(l / 1000) + ' × 1,000 L IBC. Swap stored tap water every 6 months.'; } },
       { id: 'bleach', icon: '🧪', t: 'Bleach for drinking water', note: 'Plain unscented household bleach only. Clear water. Wait 30 minutes. (NHMRC: up to 5 mg/L.)',
         fields: [{ id: 'l', label: 'Water', value: 10, unit: 'L' }, { id: 's', label: 'Bleach strength', value: 4, options: [[4, '4% (most supermarket bleach)'], [5, '5%'], [6, '6%'], [12.5, '12.5% liquid pool chlorine']] },
-          { id: 'c', label: 'Water', value: 1, options: [[1, 'Clear'], [2, 'Still a bit cloudy']] }],
-        run: function (v) { var ml = v.l * 4 * v.c / (v.s * 10); var drops = Math.round(ml * 20); return 'Add <b>' + (ml >= 2 ? r1(ml) + ' mL' : drops + ' drops') + '</b>' + (ml >= 2 ? ' (about ' + drops + ' drops)' : '') + ', mix, wait 30 minutes. It should smell faintly of chlorine.'; } },
+          { id: 'c', label: 'Water', value: 1, options: [[1, 'Clear'], [2, 'Still a bit cloudy, or very cold']] }],
+        run: function (v) { var ml = (v.s <= 6 ? v.l * 0.1 : v.l * 0.6 / v.s) * v.c; var drops = Math.round(ml * 20); return 'Add <b>' + (ml >= 2 ? r1(ml) + ' mL' : drops + ' drops') + '</b>' + (ml >= 2 ? ' (about ' + drops + ' drops)' : '') + ', mix, wait 30 minutes at 25 °C, 1 hour at 15 °C or 2 hours at 5 °C. It should smell faintly of chlorine.'; } },
       { id: 'tank', icon: '🌧️', t: 'Rain tank: what your roof catches', note: '1 mm of rain on 1 m² = 1 L. 0.8 allows for losses.',
         fields: [{ id: 'roof', label: 'Roof area feeding the tank', value: 150, unit: 'm²' }, { id: 'rain', label: 'Rain per year', value: 600, unit: 'mm' },
           { id: 'use', label: 'Use per day', value: 300, unit: 'L' }, { id: 'dry', label: 'Longest dry spell', value: 90, unit: 'days' }],
@@ -103,7 +103,7 @@
         fields: [{ id: 'age', label: 'Child\'s age', value: 3, options: [[0, 'Under 1 month'], [1, '1 to 3 months'], [3, 'Over 3 months']] }, { id: 'kg', label: 'Child\'s weight', value: 15, unit: 'kg' }, { id: 'med', label: 'Medicine', value: 1, options: [[1, 'Paracetamol'], [2, 'Ibuprofen']] },
           { id: 'mg', label: 'Strength on the bottle: mg', value: 120, unit: 'mg' }, { id: 'ml', label: 'per', value: 5, unit: 'mL' }],
         run: function (v) { if (v.kg <= 0 || v.mg <= 0 || v.ml <= 0) return 'Fill in every box.';
-          if (v.age < 1) return '<b>Ask a doctor first.</b> Don\'t give a baby under 1 month old paracetamol or ibuprofen unless a doctor says so. A baby this young with a fever needs a doctor now.';
+          if (v.age < 1) return '<b>Ask a doctor first.</b> Don\'t give a baby under 1 month old paracetamol or ibuprofen unless a doctor says so. A baby this young with a fever needs a hospital emergency department straight away, even if they seem well.';
           if (v.age < 3 && v.med == 2) return '<b>Ask a doctor first.</b> Ibuprofen is not for babies under 3 months.';
           if (v.kg < (v.age < 3 ? 3 : 5)) return '<b>Ask a doctor first.</b> That weight is very low for this age. Check the weight, then ask a doctor or pharmacist for the dose.';
           if (v.age < 3 && v.kg > 8) return '<b>Check the weight and the age.</b> ' + v.kg + ' kg is too heavy for a baby under 3 months, so no dose is shown. A baby under 3 months with a fever needs a hospital emergency department straight away.';

@@ -147,7 +147,7 @@ C.push(G.ch({ id: 'ki', icon: 'cross', t: 'Iodine tablets (potassium iodide, KI)
 <li>People over 40 have a low risk of thyroid cancer from radioactive iodine and get the least benefit. If tablets are short, they go to the children first.</li></ul>
 <div class="warn"><b>Do not take KI</b> if you are allergic to iodine, or have dermatitis herpetiformis or hypocomplementemic vasculitis. People with thyroid disease should take it only on medical advice.</div>
 <div class="danger"><b>These are not substitutes:</b> iodised table salt (you would need a poisonous amount of salt), iodine antiseptic such as Betadine or tincture of iodine (do not drink it), seaweed tablets, or water-purifying iodine tablets.</div></section>`,
-  scale: { 1: '<p>One strip of 130 mg tablets covers one adult for the period that matters. Tablets keep for years past the date if kept dry and sealed.</p>',
+  scale: { 1: '<p>One strip of 130 mg tablets covers one adult for the period that matters. Keep them dry and sealed, and replace them by the printed date.</p>',
     10: '<p>Write each person\'s dose on a card kept with the tablets, so nobody has to work it out under stress.</p>',
     70: '<p>Keep a list by age group. With limited tablets the order is: babies and children, teenagers, pregnant and breastfeeding women, adults under 40, then everyone else.</p>' },
   src: 'US FDA, "Potassium Iodide as a Thyroid Blocking Agent in Radiation Emergencies" (2001) and FDA KI FAQ; New York State Department of Health KI information; WHO, "Iodine thyroid blocking" (2017)' }));

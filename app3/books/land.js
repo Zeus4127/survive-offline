@@ -316,6 +316,6 @@ body: `<p>Carry the tools to do the jobs you know how to do, plus the spares tha
 <div data-list="carkit"></div>
 <div data-list="remotekit"></div>
 <div data-flow="stay"></div>
-<div class="tip">Tell someone your route and when to raise the alarm. In the outback carry at least 7 litres of water per person per day, plus extra for the radiator.</div>` }
+<div class="tip">Tell someone your route and when to raise the alarm. In the outback carry at least 7 litres of water per person per day (10 in extreme heat), plus 20 litres for emergencies and extra for the radiator.</div>` }
   ]
 });

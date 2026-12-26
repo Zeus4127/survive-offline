@@ -400,7 +400,9 @@
       function setDone(v) { var d = done(); if (v) d[key] = 1; else delete d[key]; set('done', d); dmark(); }
       db.onclick = function () { setDone(!done()[key]); }; dmark();
       var ta = M.querySelector('#note'), tmr = 0;
-      ta.oninput = function () { clearTimeout(tmr); tmr = setTimeout(function () { var o = get('notes', {}); if (ta.value.trim()) o[key] = ta.value; else delete o[key]; set('notes', o); }, 300); };
+      ta.oninput = function () { clearTimeout(tmr); tmr = setTimeout(save, 300); };
+      function save() { clearTimeout(tmr); tmr = 0; var o = get('notes', {}); if (ta.value.trim()) o[key] = ta.value; else delete o[key]; set('notes', o); }
+      ta.onblur = save;
       var ls = M.querySelector('[data-listen]');
       ls.onclick = function () { if (speaking) { stopSpeak(); ls.classList.remove('on'); ls.querySelector('span').textContent = 'Listen'; return; }
         if (speak(c.t + '. ' + (c.q ? Book.text(c.q) + '. ' : '') + Book.text(body))) { ls.classList.add('on'); ls.querySelector('span').textContent = 'Stop'; } else toast('Read aloud is not available on this device'); };
