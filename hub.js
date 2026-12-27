@@ -46,12 +46,10 @@
   }
   navigator.serviceWorker.getRegistration().then(function (r) {
     if (!r) return;
-    function waiting(w) { if (!w || !navigator.serviceWorker.controller) return; var s = $('upd'); s.classList.remove('hide'); $('updBtn').onclick = function () { w.postMessage('skip'); }; }
+    function waiting(w) { if (!w || !navigator.serviceWorker.controller) return; var s = $('upd'); s.classList.remove('hide'); $('updBtn').onclick = function () { location.reload(); }; }
     waiting(r.waiting);
     r.addEventListener('updatefound', function () { var n = r.installing; if (n) n.addEventListener('statechange', function () { if (n.state === 'installed') waiting(n); }); });
   });
-  var reloading = false;
-  navigator.serviceWorker.addEventListener('controllerchange', function () { if (reloading || !saved) return; reloading = true; location.reload(); });
   if (window.caches) caches.open('sk-status').then(function (c) { return c.match('fail.json'); }).then(function (r) { return r && r.json(); }).then(function (f) {
     if (f && !saved) status('bad', 'Last time the saving stopped part way. Stay on Wi-Fi: it is trying again now.'); if (f && saved) $('saveTxt').innerHTML += ' <b>The last update try (' + when(f.at) + ') did not finish; your saved copy still works.</b>';
   }).catch(function () { });

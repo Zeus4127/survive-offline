@@ -4280,3 +4280,4 @@ ${LAW}`
     b.chapters.forEach(function (c) { if (c.body) c.body = c.body.replace(/<p class="noprint"><a class="btn tonal" href="(survive|hunt)\.html[^"]*">[^<]*(Open with pictures|Photos, calls)[^<]*<\/a><\/p>/g, ''); c.body = strip(c.body); delete c.img; delete c.photo; });
   });
 })();
+(function () { var M = { hyperthermia: 'heatstroke', hyperthermic: 'heatstroke', hypoglycaemia: 'low blood sugar', hypoglycemia: 'low blood sugar', hyperglycemia: 'hyperglycaemia' }; function f(q) { return String(q || '').replace(/[a-z]+/gi, function (w) { return M[w.toLowerCase()] || w; }); } var s = Book.search, x = Book.searchIndex; Book.search = function (q) { return s(f(q)); }; Book.searchIndex = function (i, q) { return x(i, f(q)); }; })();
