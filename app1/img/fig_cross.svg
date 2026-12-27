@@ -1,14 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" font-family="Trebuchet MS,Arial" font-size="13">
-<rect width="360" height="240" rx="16" fill="#3a86c8"/>
-<g fill="#ffd633" stroke="#fff" stroke-width="1">
-<circle cx="120" cy="40" r="6"/><circle cx="120" cy="120" r="7"/><circle cx="85" cy="78" r="6"/><circle cx="152" cy="82" r="5"/><circle cx="135" cy="98" r="3"/></g>
-<line x1="120" y1="40" x2="120" y2="120" stroke="#fff" stroke-dasharray="3 3"/>
-<line x1="120" y1="120" x2="120" y2="215" stroke="#ffd633" stroke-width="2" stroke-dasharray="6 4"/>
-<g fill="#fff"><circle cx="250" cy="150" r="5"/><circle cx="285" cy="135" r="6"/></g>
-<line x1="250" y1="150" x2="285" y2="135" stroke="#fff" stroke-dasharray="3 3"/>
-<text x="232" y="172" fill="#fff">The Pointers</text>
-<text x="20" y="30" fill="#fff" font-weight="bold">Southern Cross</text>
-<text x="132" y="185" fill="#ffd633">about 4.5 cross-lengths</text>
-<rect x="0" y="215" width="360" height="25" fill="#5bc84f"/>
-<text x="102" y="233" fill="#1f3347" font-weight="bold">SOUTH</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="112 18 344 414" font-family="Trebuchet MS, Arial, sans-serif" role="img" aria-label="Facing south with the Southern Cross upright. The two Pointers are on its left. The long axis of the Cross runs straight on for four and a half Cross lengths to the south celestial pole. Straight down from there is south on the horizon.">
+<rect x="112" y="18" width="344" height="418" fill="#12324f"/><rect x="112" y="392" width="344" height="44" fill="#2c6b43"/>
+<line x1="297.4" y1="54.9" x2="302.1" y2="102.8" stroke="#fff" stroke-width="2"/><line x1="280.1" y1="76.3" x2="315.0" y2="68.4" stroke="#fff" stroke-width="1.4" opacity=".55"/><line x1="302.1" y1="102.8" x2="323.6" y2="318.3" stroke="#bfeaff" stroke-width="2.6" stroke-dasharray="7 6"/><line x1="300.9" y1="150.7" x2="312.9" y2="150.7" stroke="#bfeaff" stroke-width="2"/><text x="318.9" y="155.7" font-size="13" fill="#bfeaff">1</text><line x1="305.7" y1="198.6" x2="317.7" y2="198.6" stroke="#bfeaff" stroke-width="2"/><text x="323.7" y="203.6" font-size="13" fill="#bfeaff">2</text><line x1="310.4" y1="246.5" x2="322.4" y2="246.5" stroke="#bfeaff" stroke-width="2"/><text x="328.4" y="251.5" font-size="13" fill="#bfeaff">3</text><line x1="315.2" y1="294.3" x2="327.2" y2="294.3" stroke="#bfeaff" stroke-width="2"/><text x="333.2" y="299.3" font-size="13" fill="#bfeaff">4</text>
+<line x1="174.0" y1="121.6" x2="204.6" y2="101.0" stroke="#ffd633" stroke-width="1.4"/><line x1="189.3" y1="111.3" x2="322.7" y2="309.5" stroke="#ffd633" stroke-width="2.2" stroke-dasharray="7 6"/><path d="M181.8 116.4 l5.0 7.5 l7.5 -5.0" fill="none" stroke="#ffd633" stroke-width="1.8"/>
+<circle cx="297.4" cy="54.9" r="5.2" fill="#fff"/><circle cx="302.1" cy="102.8" r="6.8" fill="#fff"/><circle cx="280.1" cy="76.3" r="6.2" fill="#fff"/><circle cx="315.0" cy="68.4" r="4.6" fill="#fff"/><circle cx="307.7" cy="81.3" r="2.8" fill="#fff"/><circle cx="174.0" cy="121.6" r="7" fill="#ffd633"/><circle cx="204.6" cy="101.0" r="6.2" fill="#ffd633"/>
+<circle cx="323.6" cy="318.3" r="8" fill="none" stroke="#ff9142" stroke-width="3"/><line x1="323.6" y1="326.3" x2="323.6" y2="382" stroke="#ff9142" stroke-width="3"/><path d="M315.6 380h16l-8 13z" fill="#ff9142"/>
+<g fill="#fff" font-size="15" font-weight="bold"><text x="329" y="60">Southern</text><text x="329" y="78">Cross</text><text x="340" y="322">South pole</text><text x="340" y="340">of the sky</text><text x="324" y="413" text-anchor="middle" font-size="17">SOUTH</text></g>
+<text x="140" y="88" fill="#ffd633" font-size="15" font-weight="bold">Pointers</text>
+<text x="342" y="209" fill="#bfeaff" font-size="15"><tspan x="342">4½ times the</tspan><tspan x="342" dy="17">Cross's length</tspan></text>
+<text x="122" y="413" fill="#fff" font-size="13">East</text><text x="448" y="413" fill="#fff" font-size="13" text-anchor="end">West</text>
 </svg>
