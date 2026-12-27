@@ -85,7 +85,7 @@
       { id: 'stay', icon: '🏜️', t: 'Broken down remote: stay or walk?', note: 'Most people who die after outback breakdowns left their vehicle.', start: 's1',
         nodes: {
           s1: { q: 'Is anyone badly hurt or in danger right now (fire, flood, heat stroke)?', opts: [['Yes', 'help'], ['No', 's2']] },
-          help: { end: 'red', a: '<b>Call for help now:</b> 000 or 112 if there is any signal, UHF channel 5 duplex or 40, then set off your <b>PLB</b>. First aid: <a class="xapp" href="xapp:1/survive.html#/g/firstaid">Survive &amp; Hunt</a>. Stay together.' },
+          help: { end: 'red', a: '<b>Call for help now:</b> 000 or 112 if there is any signal, or set off your <b>PLB</b>. You can also try UHF channel 5 duplex or 40 (not monitored by emergency services — do not count on an answer). First aid: <a class="xapp" href="xapp:1/survive.html#/g/firstaid">Survive &amp; Hunt</a>. Stay together.' },
           s2: { q: 'Does someone know your route and when to raise the alarm?', opts: [['Yes', 's3'], ['No', 's3n']] },
           s3n: { end: 'amber', a: '<b>Stay with the vehicle.</b> Try every way to call out: phone from high ground, UHF ch 40 and 5, satellite messenger. Set off the PLB if you have no other way and water will run short. Make the car easy to see: bonnet up, bright things out, a smoky fire in a safe spot if a plane passes.' },
           s3: { q: 'Is help, a road with traffic or a homestead clearly within a short, safe walk (you can see it or know it is under a few km) and is it cool?', opts: [['Yes', 'walk'], ['No or not sure', 'stay']] },

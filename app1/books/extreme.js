@@ -55,7 +55,7 @@ Book.add({
         '<li><b>Recovery safety:</b> only use rated recovery points, never a tow ball. Keep everyone well clear of a snatch strap, and use a dampener over it.</li>' +
         '<li><b>Water crossings:</b> never drive, ride or walk through floodwater. At a normal, slow creek, check the depth and bottom first, but never on foot in crocodile country (see Terrain: river crossings).</li>' +
         '<li><b>Keys:</b> carry a spare key on a different person or hidden on your body, not in the car. Locked out of your own vehicle in the bush: call your roadside service or police; satellite messengers can reach them with no signal.</li><li><b>Breakdown:</b> stay with the vehicle. Use the PLB if you are in danger, rig shade, and ration sweat, not water.</li>' +
-        '<li><b>Communication:</b> UHF CB radio (channel 40 for highways, 5 and 35 for emergencies in many areas), a satellite messenger or phone, and a PLB.</li></ul>' +
+        '<li><b>Communication:</b> UHF CB radio (channel 40 for highways; channels 5 and 35 for emergencies only, not monitored by emergency services), a satellite messenger or phone, and a PLB.</li></ul>' +
         '<div class="law"><b>Permits:</b> many desert tracks and Aboriginal lands need a permit, and some parks need a pass. Tracks close in the wet season. Check the state road and park sites.</div>' },
     { id: 'snow', icon: '🏔️', t: 'Snow and alpine trips', k: 'snow alpine ski skiing cross country snowshoe avalanche blizzard',
       body: '<ul><li>Australian alpine weather can go from sunny to blizzard in an hour. Carry warm layers, a waterproof shell, gloves, beanie, goggles and a map and compass every time.</li>' +

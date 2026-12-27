@@ -3,7 +3,7 @@
    - links to the other Survival Knowledge apps: <a href="xapp:1/survive.html#/g/firstaid">...</a>
      open that app on that page (phone), or say which app it is in (browser, or app not installed) */
 (function () {
-  var NAMES = { 1: 'Survive & Hunt', 2: 'Food, Water & Health', 3: 'Machines, Power & Build', 4: 'Knowledge & People', 5: 'Rebuild Library' };
+  var NAMES = { 1: 'Survive & Hunt', 2: 'Food, Water & Health', 3: 'Machines, Power & Build', 4: 'People & Groups', 5: 'Rebuild Library' };
   window.SKAPPS = NAMES;
   function fill() {
     var A = window.APP || {};

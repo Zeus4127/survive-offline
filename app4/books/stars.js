@@ -9,7 +9,7 @@ Book.add({ id: 'stars', title: 'Stars, sun and time', icon: '⭐', sub: 'Knowled
     '<li>Draw a second line out at right angles from the <b>middle of the Pointers</b>. Where the two lines meet is the south celestial pole.</li>' +
     '<li>Drop straight down to the horizon. That point is <b>true south</b>. Pick a landmark under it.</li></ol>' +
     '<img class="fig" src="img/fig_cross_south.svg" alt="Southern Cross and Pointers with lines meeting at the south celestial pole">' +
-    '<div class="tip">Hand check: with your arm out straight, the south pole is roughly <b>two hand spans</b> (fingers spread) from the foot of the Cross along that line.</div>' +
+    '<div class="tip">Hand check: with your arm out straight, the south pole is <b>about one and a third hand spans (about 27 degrees)</b> (fingers spread) from the foot of the Cross along that line.</div>' +
     '<p>In most of southern Australia the Cross never sets. Further north it dips below the horizon some evenings, mostly in spring and early summer; use Orion or the rising and setting points (next page) then.</p>' +
     '<p>Quick night walking methods: <a href="xapp:1/survive.html#/g/nightnav">Survive &amp; Hunt</a>.</p>' },
   { id: 'eastwest', icon: '🌅', t: 'East, west and other star tricks', k: 'orion belt saucepan rise east set west planets',

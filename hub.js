@@ -13,11 +13,11 @@
   }
   function done(meta) {
     saved = meta; showNet();
-    $('save').classList.add('ok'); $('saveTitle').textContent = 'Saved on this phone'; $('saveIc').setAttribute('data-i', 'check');
+    $('save').classList.add('ok'); $('saveTitle').textContent = 'Saved on this device'; $('saveIc').setAttribute('data-i', 'check');
     $('bar').style.width = '100%';
-    $('saveTxt').innerHTML = 'All ' + meta.files + ' files are on this phone and work with no internet. Version of <b>' + when(meta.built) + '</b>, saved ' + when(meta.saved) + '.';
+    $('saveTxt').innerHTML = 'All ' + meta.files + ' files are on this device and work with no internet. Version of <b>' + when(meta.built) + '</b>, saved ' + when(meta.saved) + '.';
     $('ver').textContent = 'Version ' + meta.version;
-    status('ok', navigator.onLine ? 'Saved on this phone. Works with no internet.' : 'No internet. Using your saved copy from ' + when(meta.built) + '.', '✓');
+    status('ok', navigator.onLine ? 'Saved on this device. Works with no internet.' : 'No internet. Using your saved copy from ' + when(meta.built) + '.', '✓');
     protect();
   }
   $('sf').addEventListener('submit', function (e) {
@@ -31,7 +31,7 @@
   navigator.serviceWorker.addEventListener('message', function (e) {
     var d = e.data || {};
     if (d.sk === 'error') { if (saved) status('ok', 'Newest version could not finish downloading. Your saved copy still works.', '✓'); else { status('bad', 'Could not finish saving. Stay on Wi-Fi and reload this page.'); $('saveTitle').textContent = 'Not saved yet'; $('saveTxt').textContent = 'The download stopped part way. Nothing is broken: reload this page on Wi-Fi to try again.'; } }
-    if (d.sk === 'progress') { if (d.done < best) return; best = d.done; var pc = Math.round(d.done / d.total * 100); $('bar').style.width = pc + '%'; if (!saved) status('', 'Saving to this phone. Stay online…', pc + '%'); $('saveTxt').textContent = (saved ? 'Downloading the newest version: ' : 'Saving to this phone: ') + d.done + ' of ' + d.total + ' files. Your saved copy keeps working meanwhile.'; }
+    if (d.sk === 'progress') { if (d.done < best) return; best = d.done; var pc = Math.round(d.done / d.total * 100); $('bar').style.width = pc + '%'; if (!saved) status('', 'Saving to this device. Stay online…', pc + '%'); $('saveTxt').textContent = (saved ? 'Downloading the newest version: ' : 'Saving to this device: ') + d.done + ' of ' + d.total + ' files. Your saved copy keeps working meanwhile.'; }
     if (d.sk === 'meta' && d.meta) done(d.meta);
     if (d.sk === 'ready') ask();
   });

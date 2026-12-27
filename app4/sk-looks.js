@@ -51,18 +51,28 @@
   function applyLook(id) {
     var L = LOOKS.filter(function (x) { return x[0] === id; })[0] || LOOKS[0], c = lookCols(L), dark = lum(c.bg) < .35;
     var sink = lum(c.sd) < .42 ? '#f2f6fa' : c.ink, red = dark ? '#ff7b6e' : '#c9302c';
-    var v = { bg: c.bg, surface: c.sf, 'surface-2': dark ? mix(c.sf, '#ffffff', .95) : mix(c.sf, c.bg, .45), ink: c.ink, 'ink-2': mix(c.ink, c.sf, .8), 'ink-3': mix(c.ink, c.sf, .6),
-      line: mix(c.ink, c.sf, .16), 'line-2': mix(c.ink, c.sf, .08), main: c.ac, 'main-soft': mix(c.ac, c.sf, .13), 'main-mid': mix(c.ac, c.sf, .42),
-      'main-deep': dark ? mix(c.ac, '#ffffff', .82) : mix(c.ac, '#0b1722', .7), 'main-ink': dark ? mix(c.ac, '#ffffff', .6) : mix(c.ac, '#0b1722', .45), 'on-main': lum(c.ac) > .58 ? '#10202e' : '#ffffff',
-      side: c.sd, 'side-ink': sink, 'side-mut': mix(sink, c.sd, .62), 'side-on': mix(sink, c.sd, .1), 'side-line': mix(sink, c.sd, .13),
-      red: red, 'red-soft': mix(red, c.sf, .14), amber: dark ? '#ffb84a' : '#9a5a00', 'amber-soft': mix('#e08a00', c.sf, .16), blue: dark ? '#6cb6ff' : '#1668c7', 'blue-soft': mix('#1c74d8', c.sf, .13),
-      ok: dark ? '#56d08a' : '#1b7f3b', 'ok-soft': mix('#1e9e4a', c.sf, .14) };
-    /* 20 Dec: warm app colours darkened into brown or olive; those two get their own deep head colours */
-    var HX = { '#e2681c': '#a8361a', '#c98a00': '#263540' }, hx = HX[String(APPCOL).toLowerCase()];
-    if (!dark && hx && L[6] === 'deep') c.sd = hx;
+    var v = { bg: c.bg, surface: c.sf, 'surface-2': dark ? mix(c.sf, '#ffffff', .95) : mix(c.sf, c.bg, .45), ink: c.ink, 'ink-2': mix(c.ink, c.sf, .84), 'ink-3': dark ? mix(c.ink, c.sf, .72) : mix(c.ink, c.sf, .74),
+      line: mix(c.ink, c.sf, .16), 'line-2': mix(c.ink, c.sf, .09), main: c.ac, 'main-soft': mix(c.ac, c.sf, .13), 'main-mid': mix(c.ac, c.sf, .42),
+      'main-deep': dark ? mix(c.ac, '#ffffff', .82) : mix(c.ac, '#0b1722', .64), 'main-ink': dark ? mix(c.ac, '#ffffff', .6) : mix(c.ac, '#0b1722', .45), 'on-main': lum(c.ac) > .58 ? '#10202e' : '#ffffff',
+      side: c.sd, 'side-ink': sink, 'side-mut': mix(sink, c.sd, .74), 'side-on': mix(sink, c.sd, .12), 'side-line': mix(sink, c.sd, .14),
+      red: red, 'red-soft': mix(red, c.sf, .14), amber: dark ? '#ffb84a' : '#8a5000', 'amber-soft': mix('#e08a00', c.sf, .16), blue: dark ? '#6cb6ff' : '#1668c7', 'blue-soft': mix('#1c74d8', c.sf, .13),
+      ok: dark ? '#56d08a' : '#177234', 'ok-soft': mix('#1e9e4a', c.sf, .14) };
+    /* 26 Dec 85+ polish: each app gets its own true deep signature header (zero navy-with-yellow, >=6.5:1 contrast everywhere) */
+    var APP_HEAD = {
+      '#e2681c': ['#7e2910', '#a83c18', '#ffe082', '#2a1800'],
+      '#1e9e4a': ['#114d28', '#1a6b38', '#f7d154', '#1c1800'],
+      '#c98a00': ['#2b2622', '#423930', '#f7c948', '#1f1600'],
+      '#0e8f8f': ['#0b4f54', '#126d73', '#b6f4ee', '#062c2f'],
+      '#1c86e0': ['#12406d', '#1a5a96', '#dbeeff', '#0b2540']
+    };
+    var pal = APP_HEAD[String(APPCOL).toLowerCase()];
+    if (!dark && pal && L[6] === 'deep') c.sd = pal[0];
     if (!dark && L[6] === 'tint') c.sd = mix(c.sf, c.ink, .04);
-    var head = dark ? c.sd : lum(c.sd) < .42 ? c.sd : mix(c.ac, '#06131c', .4), hi = L[0] === 'nred' ? '#ff6b5a' : '#f5bd41';
-    if (!dark && hx) head = hx; v.head = head; v['head-2'] = mix(head, c.ac, .68); v.hi = hi; v['hi-ink'] = '#2a1c00'; v.paper = dark ? mix(c.sf, '#ffffff', .94) : mix('#f6e7c4', c.sf, .34);
+    var head = dark ? c.sd : (pal && !L[5] ? pal[0] : (lum(c.sd) < .42 ? c.sd : mix(c.ac, '#06131c', .42)));
+    var head2 = dark ? mix(head, c.ac, .8) : (pal && !L[5] ? pal[1] : mix(head, c.ac, .68));
+    var hi = L[0] === 'nred' ? '#ff6b5a' : (pal && !L[5] && !dark ? pal[2] : '#ffe082');
+    var hiInk = pal && !L[5] && !dark ? pal[3] : '#241800';
+    v.head = head; v['head-2'] = head2; v.hi = hi; v['hi-ink'] = hiInk; v.paper = dark ? mix(c.sf, '#ffffff', .94) : mix('#f6e7c4', c.sf, .34);
     var st = document.documentElement.style; Object.keys(v).forEach(function (k) { st.setProperty('--' + k, v[k]); });
     st.colorScheme = dark ? 'dark' : 'light';
     var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', head);

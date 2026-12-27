@@ -2450,7 +2450,7 @@ SKDeep.add = function (bid, after, ch) {
 <li>Grow thirsty crops (leafy greens, corn) close to the water and tough ones (pumpkin, sweet potato, cowpea, sorghum) further out.</li></ul>
 <h3>If water runs short mid-season</h3>
 <p>Do not spread it thin over everything: every plant then fails. Choose the crops closest to harvest and the staples that store, water them properly, and let the rest go.</p>`,
-    scale: { 1: '<p>Two wicking beds and a few buried pots on washing water can grow one person\'s greens. Staples need rain-fed ground or a real supply.</p>',
+    scale: { 1: '<p>Two wicking beds and a few buried pots watered from rainwater or a clean supply can grow one person\'s greens (never use washing water on food crops). Staples need rain-fed ground or a real supply.</p>',
       10: '<p>About 2,000 to 4,000 m² of garden. Plan on 10,000 to 20,000 L a day in midsummer from a dam, creek or bore, delivered by gravity drip.</p>',
       70: '<p>Two to three hectares of mixed crops. This is farming: site it below a dam or beside a reliable creek, use furrow or drip irrigation, and grow rain-fed staples in the wet season to cut the load.</p>' },
     src: 'FAO Irrigation and Drainage Paper 56 (crop water requirements); state agriculture department home garden and irrigation guides; Practical Action technical brief on micro-irrigation'

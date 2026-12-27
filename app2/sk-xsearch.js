@@ -3,7 +3,7 @@
    from CrossApp.java (reads another SK app's books_all.js only if it is signed with that app's known certificate).
    Use: SKX.available() -> [2, 4]; SKX.search('water filter') -> [{app, name, t, book, snip, href}] */
 (function () {
-  var NAMES = { 1: 'Survive & Hunt', 2: 'Food, Water & Health', 3: 'Machines, Power & Build', 4: 'Knowledge & People', 5: 'Rebuild Library' };
+  var NAMES = { 1: 'Survive & Hunt', 2: 'Food, Water & Health', 3: 'Machines, Power & Build', 4: 'People & Groups', 5: 'Rebuild Library' };
   var cache = {};
   function available() {
     try { return window.SH && SH.otherApps ? (SH.otherApps() || '').split(',').filter(Boolean).map(Number) : []; } catch (e) { return []; }

@@ -99,7 +99,7 @@
     var bar = document.createElement('header'); bar.className = 'bar';
     bar.innerHTML = '<button class="tb icon menu" type="button" data-menu="1" aria-label="Menu">' + ic('list', 22) + '</button>' +
       '<a class="bname" href="#/"><small>Survival Knowledge</small><b>' + esc(A.name || '') + '</b></a>' +
-      '<label class="sbox">' + ic('search', 17) + '<input id="tq" type="search" placeholder="Search ' + counts().ch.toLocaleString() + ' chapters by word or topic" autocomplete="off" aria-label="Search"></label>' +
+      '<label class="sbox">' + ic('search', 17) + '<input id="tq" type="search" placeholder="Search ' + counts().ch.toLocaleString() + ' chapters" autocomplete="off" aria-label="Search"></label>' +
       '<span class="sp"></span><span class="st"><i class="dot"></i>Offline ready</span><span class="st plain" id="clock"></span>' +
       '<button class="tb wide" type="button" data-grp="1" aria-label="Group size">Group of <b>1</b></button>' +
       '<a class="tb icon nowide" href="#/search" aria-label="Search">' + ic('search', 18) + '</a>' +
@@ -291,10 +291,10 @@
     if (tl.length) R += '<div class="sec-h"><h2>Tools</h2><a href="#/tools">Open all ' + nt + '</a></div>' + rowsHtml(tl.map(function (t) { return row('#/tools/' + t[0], t[2], t[4], '<span class="ic">' + ic(t[1], 17) + '</span>', t[3]); }).concat([row('print_book.html', 'Print or save as PDF', 'The whole app as a paper book', '<span class="ic">' + ic('print', 17) + '</span>')]));
     var extra = (H.quick || []).filter(function (q) { return !/tools\.html$|print_book|books\.html#print/.test(q[1]); });
     if (extra.length) R += '<div class="sec-h"><h2>Quick links</h2></div>' + rowsHtml(extra.map(function (q) { return row(fixHref(q[1]), q[0].replace(/^[^A-Za-z0-9]+/, ''), '', '<span class="ic">' + ic(/xapp:/.test(q[1]) ? 'globe' : 'arrow', 17) + '</span>'); }));
-    R += '<div class="sec-h"><h2>The Survival Knowledge series</h2></div>' + rowsHtml([1, 2, 3, 4, 5].map(function (k) {
+    var SR = '<div class="sec-h"><h2>The Survival Knowledge series</h2></div>' + rowsHtml([1, 2, 3, 4, 5].map(function (k) {
       return row(k === A.num ? '#/about' : 'xapp:' + k + '/index.html', NAMES[k], '', '<span class="n app" style="--c:' + APPC[k] + '">' + k + '</span>', k === A.num ? 'This app' : 'Open'); }));
     h += '<div class="hb">';   /* 20 Dec: the numbers grid left the home page */
-    h += '<div class="cols"><div>' + L + '</div><div>' + R + '</div></div></div>';
+    h += '<div class="cols"><div>' + L + '</div><div>' + R + '</div></div><div class="series">' + SR + '</div></div>';
     if (H.warn) h += '<div class="warn" style="margin-top:16px">' + H.warn + '</div>';
     return { t: A.name, nav: 'home', html: h + foot() };
   }

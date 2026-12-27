@@ -104,7 +104,7 @@ Book.add({
         '<li>Watch for: not coping with daily tasks, heavy drinking, hopelessness, talk of being a burden or of dying.</li>' +
         '<li><b>Ask directly</b> if you are worried: "Are you thinking about suicide?" Asking doesn\'t put the idea in their head. Listen, stay with them, remove means (firearms, medicines), get help.</li>' +
         '<li><b>Lifeline 13 11 14</b> (24 hours), <b>Beyond Blue 1300 22 4636</b>, MensLine 1300 78 99 78. Immediate danger: 000.</li></ul>' +
-        '<p class="xnote">Keeping a group together and staying sane over the long haul: <a class="xapp" href="xapp:4/index.html">Knowledge &amp; People</a>.</p>' },
+        '<p class="xnote">Keeping a group together and staying sane over the long haul: <a class="xapp" href="xapp:4/index.html">People &amp; Groups</a>.</p>' },
     { id: 'chronic', icon: '💊', t: 'Long-term conditions and medicine supply', k: 'chronic disease prescription supply insulin blood pressure',
       body: '<ul><li>Many people die in long emergencies from running out of their usual medicines (insulin, heart and blood pressure tablets, epilepsy, asthma preventers, mental health medicines).</li>' +
         '<li>Ask your GP and pharmacist to help you keep a <b>spare supply</b> (often 1 to 3 months) and a written list of every medicine, dose and condition. Keep a copy on paper and on your phone.</li>' +
