@@ -2402,10 +2402,54 @@ function search(q){if(!IDX)buildIdx();
     if(sc>0){if(all)sc+=words.length>1?12:4;if(e.k==='s')sc+=1+(3-e.o.u);if(e.k==='q'&&isQ)sc+=6;out.push({e:e,sc:sc})}});
   out.sort(function(a,b){return b.sc-a.sc});
   var top=out.length?out[0].sc:0;return out.filter(function(x){return x.sc>=Math.min(top*0.35,10)})}
+// Look-alike medical words: hypo/hyperthermia and hypo/hyperglycaemia are opposites that differ by two letters.
+// A misspelling goes to the closest right spelling. If the opposite word is nearly as close, both are searched, closest first.
+// Returns null when there is nothing to do, else {q: [query, look-alike query], lead: [words whose own page must come first], fixed: true if a spelling was changed}.
+function skNear(q){
+  var P=[['hypothermia','hypothermic','hyperthermia','hyperthermic'],['hypoglycaemia','hypoglycemia','hypoglycaemic','hypoglycemic','hyperglycaemia','hyperglycemia','hyperglycaemic','hyperglycemic']];
+  // letters changed, added, left out or swapped between a and b: [against the whole word b, against the start of b as it is typed]
+  function gap(a,b){var d=[],i,j,m=99;for(i=0;i<=a.length;i++)d[i]=[i];for(j=0;j<=b.length;j++)d[0][j]=j;
+    for(i=1;i<=a.length;i++)for(j=1;j<=b.length;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}
+    for(j=6;j<=b.length;j++)m=Math.min(m,d[a.length][j]);return [d[a.length][b.length],m]}
+  // real words that only look close (hypodermic, hypothyroid, hypocalcaemia...) are left alone
+  // [closest word, its look-alike, true if both are needed], or null when w is some other word
+  function pick(w,last){if(w.length<6||/^hyp(o|er)(thesi|theti|thyro|thala|derm(?!ia)|calc|uric|lact|xa?em|a?em)/.test(w))return null;var best=null,bm=99;
+    P.forEach(function(p){var h=p.length/2,lo=[99,99],hi=[99,99],at=w[0]==='h';
+      p.forEach(function(t,i){var g=gap(w,t),s=i<h?lo:hi;s[0]=Math.min(s[0],g[0]);s[1]=Math.min(s[1],g[1])});
+      var k=w.length>=8&&Math.min(lo[0],hi[0])<=(w.length>=10&&at?3:2)?0:last&&at&&Math.min(lo[1],hi[1])<=(w.length>=8?1:0)?1:-1;if(k<0)return;
+      var a=lo[k],b=hi[k];if(Math.min(a,b)>=bm)return;bm=Math.min(a,b);
+      if(a===b&&/^hyp[er]/.test(w))a++;  // a tie that starts "hype" or "hypr" goes to the hyper word
+      best=a<=b?[p[0],p[h],b-a<2]:[p[h],p[0],a-b<2]});
+    return best}
+  function right(w){return P.some(function(p){return w===p[0]||w===p[p.length/2]})}
+  var ws=String(q||'').toLowerCase().replace(/[^a-z0-9'\u2019\u00c0-\uffff]+/g,' ').trim().split(' '),one=[],two=[],lead=[],fixed=false,both=false,i,j,r;
+  function add(w){if(lead.indexOf(w)<0)lead.push(w)}
+  for(i=0;i<ws.length;i++){
+    j=i+1<ws.length&&/^h[a-z]{2,5}$/.test(ws[i])?pick(ws[i]+ws[i+1],i+2===ws.length):null;r=j||pick(ws[i],i===ws.length-1);
+    if(!r){one.push(ws[i]);two.push(ws[i]);continue}
+    add(r[0]);if(!j&&right(ws[i])){one.push(ws[i]);two.push(ws[i]);continue}
+    if(j)i++;fixed=true;one.push(r[0]);two.push(r[2]?r[1]:r[0]);if(r[2]){both=true;add(r[1])}}
+  if(!fixed&&(!lead.length||one.length<2))return null;
+  return {q:both?[one.join(' '),two.join(' ')]:[fixed?one.join(' '):q],lead:lead,fixed:fixed}}
+// said beside the title when both temperature cards are listed
+var skNearNote={hypothermia:' (too cold)',hyperthermia:' (too hot)'};
+// The word's own emergency card goes first, then its look-alike's card, then everything else in its usual order.
+// A right spelling in a longer search keeps the usual order when the first card names it ("hypothermia in a baby" still opens with the baby card).
+function searchNear(q){var n=LANG==='en'?skNear(q):null;if(!n)return search(q);
+  var seen=[],all=[],own=[],note;
+  n.lead.forEach(function(w){var x=search(w).filter(function(y){return y.e.k==='s'})[0];if(x)own.push({w:w,x:x})});
+  n.q.forEach(function(z){all=all.concat(search(z));note=FIXED});
+  FIXED=n.fixed?n.q.join(' / ').split(' '):note;
+  if(n.q.length>1)all.sort(function(x,y){return y.sc-x.sc});
+  else if(own.length===1){var c=all.filter(function(x){return x.e.k==='s'})[0];if(c&&(c.e===own[0].x.e||String(c.e.o.k).indexOf(n.lead[0])>=0))return all}
+  var top=own.filter(function(y){return seen.indexOf(y.x.e)<0&&seen.push(y.x.e)}).map(function(y){
+    var add=own.length>1&&/^(hypothermia|heatstroke)$/i.test(y.x.e.o.t)&&skNearNote[y.w];if(!add)return y.x;
+    var o=Object.create(y.x.e.o),e=Object.create(y.x.e);o.t=y.x.e.o.t+add;e.o=o;return {e:e,sc:y.x.sc}});
+  return top.concat(all.filter(function(x){return seen.indexOf(x.e)<0&&seen.push(x.e)}))}
 function hl(s,q){if(LANG!=='en')return esc(s);var ws=norm(q).split(' ').filter(function(w){return w.length>2&&!STOP[w]});var h=esc(s);ws.forEach(function(w){h=h.replace(new RegExp('\\b('+stem(w)+')','ig'),'<mark>$1</mark>')});return h}
 function results(){
   var q=$('#q').value.trim();if(!q){home();return}
-  var r=search(q),WH=WILD?WILD.hits(q):[];if(!r.length&&!WH.length){M.innerHTML='<div class="empty">'+T('Nothing found for "{0}".',esc(q))+'<br>'+T('Try a simpler word like "bleeding", "snake" or "fire".')+'</div>'+(HELP?HELP.btn():'')+callBtn();return}
+  var r=searchNear(q),WH=WILD?WILD.hits(q):[];if(!r.length&&!WH.length){M.innerHTML='<div class="empty">'+T('Nothing found for "{0}".',esc(q))+'<br>'+T('Try a simpler word like "bleeding", "snake" or "fire".')+'</div>'+(HELP?HELP.btn():'')+callBtn();return}
   var S1=r.filter(function(x){return x.e.k==='s'}).slice(0,12),Q=r.filter(function(x){return x.e.k==='q'}).slice(0,8),G=r.filter(function(x){return x.e.k==='g'}).slice(0,6);
   var h='<div class="res">'+(FIXED&&HELP?HELP.fixNote(FIXED):'');var isQ=QRE.test(norm(q).trim())||/\?\s*$/.test(q);
   if(isQ&&Q.length){h+=T('<h3>Questions</h3>')+Q.map(function(x){return qaHtml(x.e.o)}).join('');Q=[]}

@@ -4281,3 +4281,52 @@ ${LAW}`
   });
 })();
 (function () { var M = { hyperthermia: 'heatstroke', hyperthermic: 'heatstroke', hypoglycaemia: 'low blood sugar', hypoglycemia: 'low blood sugar', hyperglycemia: 'hyperglycaemia' }; function f(q) { return String(q || '').replace(/[a-z]+/gi, function (w) { return M[w.toLowerCase()] || w; }); } var s = Book.search, x = Book.searchIndex; Book.search = function (q) { return s(f(q)); }; Book.searchIndex = function (i, q) { return x(i, f(q)); }; })();
+(function () {
+if (!window.Book || !Book.search || !Book.searchIndex) return;
+// Look-alike medical words: hypo/hyperthermia and hypo/hyperglycaemia are opposites that differ by two letters.
+// A misspelling goes to the closest right spelling. If the opposite word is nearly as close, both are searched, closest first.
+// Returns null when there is nothing to do, else {q: [query, look-alike query], lead: [words whose own page must come first], fixed: true if a spelling was changed}.
+function skNear(q){
+  var P=[['hypothermia','hypothermic','hyperthermia','hyperthermic'],['hypoglycaemia','hypoglycemia','hypoglycaemic','hypoglycemic','hyperglycaemia','hyperglycemia','hyperglycaemic','hyperglycemic']];
+  // letters changed, added, left out or swapped between a and b: [against the whole word b, against the start of b as it is typed]
+  function gap(a,b){var d=[],i,j,m=99;for(i=0;i<=a.length;i++)d[i]=[i];for(j=0;j<=b.length;j++)d[0][j]=j;
+    for(i=1;i<=a.length;i++)for(j=1;j<=b.length;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}
+    for(j=6;j<=b.length;j++)m=Math.min(m,d[a.length][j]);return [d[a.length][b.length],m]}
+  // real words that only look close (hypodermic, hypothyroid, hypocalcaemia...) are left alone
+  // [closest word, its look-alike, true if both are needed], or null when w is some other word
+  function pick(w,last){if(w.length<6||/^hyp(o|er)(thesi|theti|thyro|thala|derm(?!ia)|calc|uric|lact|xa?em|a?em)/.test(w))return null;var best=null,bm=99;
+    P.forEach(function(p){var h=p.length/2,lo=[99,99],hi=[99,99],at=w[0]==='h';
+      p.forEach(function(t,i){var g=gap(w,t),s=i<h?lo:hi;s[0]=Math.min(s[0],g[0]);s[1]=Math.min(s[1],g[1])});
+      var k=w.length>=8&&Math.min(lo[0],hi[0])<=(w.length>=10&&at?3:2)?0:last&&at&&Math.min(lo[1],hi[1])<=(w.length>=8?1:0)?1:-1;if(k<0)return;
+      var a=lo[k],b=hi[k];if(Math.min(a,b)>=bm)return;bm=Math.min(a,b);
+      if(a===b&&/^hyp[er]/.test(w))a++;  // a tie that starts "hype" or "hypr" goes to the hyper word
+      best=a<=b?[p[0],p[h],b-a<2]:[p[h],p[0],a-b<2]});
+    return best}
+  function right(w){return P.some(function(p){return w===p[0]||w===p[p.length/2]})}
+  var ws=String(q||'').toLowerCase().replace(/[^a-z0-9'\u2019\u00c0-\uffff]+/g,' ').trim().split(' '),one=[],two=[],lead=[],fixed=false,both=false,i,j,r;
+  function add(w){if(lead.indexOf(w)<0)lead.push(w)}
+  for(i=0;i<ws.length;i++){
+    j=i+1<ws.length&&/^h[a-z]{2,5}$/.test(ws[i])?pick(ws[i]+ws[i+1],i+2===ws.length):null;r=j||pick(ws[i],i===ws.length-1);
+    if(!r){one.push(ws[i]);two.push(ws[i]);continue}
+    add(r[0]);if(!j&&right(ws[i])){one.push(ws[i]);two.push(ws[i]);continue}
+    if(j)i++;fixed=true;one.push(r[0]);two.push(r[2]?r[1]:r[0]);if(r[2]){both=true;add(r[1])}}
+  if(!fixed&&(!lead.length||one.length<2))return null;
+  return {q:both?[one.join(' '),two.join(' ')]:[fixed?one.join(' '):q],lead:lead,fixed:fixed}}
+// said beside the title when both temperature cards are listed
+var skNearNote={hypothermia:' (too cold)',hyperthermia:' (too hot)'};
+  // the word's own best page goes first, then its look-alike's best page, then everything else in its usual order.
+  // One word whose page is already in the first two keeps the usual order.
+  function both(find, q) {
+    var n = skNear(q); if (!n) return find(q);
+    var out = [], top = 0, seen = {};
+    n.q.forEach(function (z) { out = out.concat(find(z)); });
+    if (n.lead.length === 1 && out.length > 1) { var own = find(n.lead[0])[0]; if (own && out.slice(0, 2).some(function (x) { return x.ch === own.ch; })) return out; }
+    out.forEach(function (x) { top = Math.max(top, x.score); });
+    n.lead.forEach(function (w, i) { var x = find(w)[0]; if (x) { x.score = top + n.lead.length - i; if (n.lead.length > 1 && skNearNote[w] && /^(hypothermia|heatstroke)$/i.test(x.ch.t)) { var c = Object.create(x.ch); c.t = x.ch.t + skNearNote[w]; x.ch = c; } out.push(x); } });
+    out.sort(function (x, y) { return y.score - x.score; });
+    return out.filter(function (x) { var k = x.book.id + '/' + x.ch.id; return seen[k] ? false : (seen[k] = true); }).slice(0, 40);
+  }
+  var s = Book.search, x = Book.searchIndex;
+  Book.search = function (q) { return both(s, q); };
+  Book.searchIndex = function (i, q) { return both(function (z) { return x(i, z); }, q); };
+})();
