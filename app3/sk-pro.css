@@ -595,7 +595,7 @@ figure.fig{margin:14px 0}figure.fig img[src^="img/fig_"]{width:100%;max-width:56
 .rmain>.actwrap{order:1;margin-bottom:12px}.actwrap .actcard{border:0;padding:0;margin:0;background:none}
 /* 18 Dec: on narrow phones, never cut the app name or the chapter buttons: the name may take two lines and the buttons wrap. */
 @media (max-width:480px){.bar .bname b{white-space:normal;font-size:.9rem;line-height:1.1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.acts{flex-wrap:wrap;overflow-x:visible}}
-/* 18 Dec (zac's verdict 15: no coding-style fonts): every small label uses the plain app font, figures stay lined up. */
+/* 18 Dec (design verdict 15: no coding-style fonts): every small label uses the plain app font, figures stay lined up. */
 :root{--mono:var(--f)}
 .lab,.eyebrow,.cell b,.num b,.stat b,.tagl{font-variant-numeric:tabular-nums}
 /* 18 Dec: model-page tables (class rt). Real tables on medium and laptop screens; each row becomes a card on a phone. */
@@ -680,7 +680,7 @@ main table.stk td[data-l]:before{content:attr(data-l);display:block;font-size:.7
 .figbig img{width:100vw!important;max-height:none!important;transform:translate(-50%,-50%)!important}
 }
 /* red night: icons follow the red */
-html[style*="--hi: #ff6b5a"] .now .badge,html[style*="--hi:#ff6b5a"] .now .badge{background:#7a1d16!important;color:#ffb3a8!important}
+html[style*="--hi: #ff6b5a"] .now .badge,html[style*="--hi:#ff6b5a"] .now .badge{background:#7a1d16!important;color:#f4f7f8!important}
 
 @media (orientation:landscape) and (max-height:700px){.figbig img{width:auto!important;max-width:100vw!important;height:100vh!important;transform:none!important;position:static!important;margin:0 auto!important;display:block}}
 /* 20 Dec r5: on phones the top bar drops its search icon (Search is in the bottom bar), so the name fits beside day/night and SOS */

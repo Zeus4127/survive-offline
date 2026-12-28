@@ -1,4 +1,4 @@
-/* "Call a licensed pro" pages (zac's rule: fixed wiring, gas, asbestos and structural work always go to a licensed
+/* "Call a licensed pro" pages (Project rule: fixed wiring, gas, asbestos and structural work always go to a licensed
    tradesperson). Shared part: later apps (Build, Power & Electronics) link here instead of giving how-to steps. */
 Book.add({
   id: 'pro', title: 'Jobs for a licensed pro', icon: '👷', sub: 'Safety',

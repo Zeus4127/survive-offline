@@ -1,4 +1,4 @@
-/* gear_solar_boat.js: real-brand guides for 12 V solar and small outboards (zac 17 Nov).
+/* gear_solar_boat.js: real-brand guides for 12 V solar and small outboards (owner 17 Nov).
    Specs from: Victron SmartSolar MPPT 100/30 and 100/50 manual (battery presets table); REDARC BCDC1225D product manual;
    Yamaha and Mercury owner's manuals. Laid out by guidekit.js. */
 (function () {

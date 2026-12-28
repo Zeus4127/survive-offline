@@ -1,4 +1,4 @@
-/* Runs first on every page. zac's rule: bright look only, no dark themes. So the older pages always start in
+/* Runs first on every page. Project rule: bright look only, no dark themes. So the older pages always start in
    their light theme (their own dark-theme buttons are hidden by sh_patch.css). Australia (000) is the default region. */
 (function () {
   try {

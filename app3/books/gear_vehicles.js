@@ -1,4 +1,4 @@
-/* gear_vehicles.js: real-brand guide for servicing the most common Australian diesel 4WDs (zac 17 Nov).
+/* gear_vehicles.js: real-brand guide for servicing the most common Australian diesel 4WDs (owner 17 Nov).
    Filter kit contents checked against Ryco's catalogue (RSK15, RSK31C). Laid out by guidekit.js. */
 (function () {
   var G = window.Guide, A = (window.GEAR = window.GEAR || []);

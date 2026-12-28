@@ -1,4 +1,4 @@
-/* depth_air.js: Quick answers and in-depth sections for Machines: Air (zac 15 Nov: full detail, nothing cut). */
+/* depth_air.js: Quick answers and in-depth sections for Machines: Air (owner 15 Nov: full detail, nothing cut). */
 (function () {
   var D = {
     kinds: { q: 'CASA regulates all civil flying in Australia. Recreational aeroplanes (RAAus), gyroplanes (ASRA), gliders, balloons and hang gliders are run by self-administering bodies under CASA. Drones are CASA too.',

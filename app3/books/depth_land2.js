@@ -1,4 +1,4 @@
-/* depth_land2.js: more Quick answers and in-depth sections for Machines: Land (zac 15 Nov: full detail, nothing cut). */
+/* depth_land2.js: more Quick answers and in-depth sections for Machines: Land (owner 15 Nov: full detail, nothing cut). */
 (function () {
   var D = {
     battery: { q: 'Red to flat +, red to good +, black to good −, black to bare engine metal on the flat car. Run the good car a few minutes, crank 10 seconds at a time, remove leads in reverse, drive 30 minutes.',

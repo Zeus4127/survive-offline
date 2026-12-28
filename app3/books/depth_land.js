@@ -1,4 +1,4 @@
-/* depth_land.js: Quick answers and in-depth sections for Machines: Land (zac 15 Nov: full detail, nothing cut).
+/* depth_land.js: Quick answers and in-depth sections for Machines: Land (owner 15 Nov: full detail, nothing cut).
    Each entry sets the chapter's quick answer (q) and adds an "In depth" section (d) under the existing text. */
 (function () {
   var D = {

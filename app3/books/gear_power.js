@@ -1,4 +1,4 @@
-/* gear_power.js: real-brand guide chapters for generators and power gear (zac 17 Nov). Specs checked against the
+/* gear_power.js: real-brand guide chapters for generators and power gear (owner 17 Nov). Specs checked against the
    makers' own owner's manuals (named in each chapter). Laid out by guidekit.js. */
 (function () {
   var G = window.Guide;

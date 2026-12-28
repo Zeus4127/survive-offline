@@ -1,5 +1,5 @@
 /* workout.js (SK Pro, 18 Nov 2026): new guide for SK Machines, Power & Build.
-   "Work it out": how to fix a machine you have no manual for. zac's rule of 18 Nov: when we cannot carry the perfect
+   "Work it out": how to fix a machine you have no manual for. Project rule of 18 Nov: when we cannot carry the perfect
    information for every model, teach people to work it out offline: a method, reading what is stamped on the thing,
    testing with basic tools, general figures that are safe when no spec exists, substitutes, and a logbook.
    Written in our own words. General figures are industry-standard values; a maker's own figure always wins. */

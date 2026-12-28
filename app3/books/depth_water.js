@@ -1,4 +1,4 @@
-/* depth_water.js: Quick answers and in-depth sections for Machines: Water (zac 15 Nov: full detail, nothing cut). */
+/* depth_water.js: Quick answers and in-depth sections for Machines: Water (owner 15 Nov: full detail, nothing cut). */
 (function () {
   var D = {
     safety: { q: 'A lifejacket that fits for everyone (and wear it in small boats), a registered 406 MHz EPIRB beyond 2 nm, in-date flares, a marine radio, anchor, bailer or bilge pump, fire extinguisher, and a trip plan with someone ashore.',

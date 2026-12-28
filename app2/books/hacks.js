@@ -54,7 +54,7 @@ Book.add({
         '<li><b>Frozen peas = ice pack.</b> They mould around joints. Always wrap in a cloth, 15 to 20 minutes.</li>' +
         '<li><b>Duct tape over a hot spot stops blisters.</b> Tape smooth onto clean, dry skin before the blister forms.</li>' +
         '<li><b>Scrape out a bee sting.</b> Use a fingernail or card edge sideways; speed matters more than method.</li>' +
-        '<li><b>Mark the bite on the bandage.</b> After putting on a snakebite pressure bandage, mark the bite spot on it with a pen so the hospital can find it without unwrapping.</li>' +
+        '<li><b>Mark the bite on the bandage.</b> After putting on a snakebite pressure bandage, mark the bite spot on it with a pen so the hospital can find it without unwrapping. Call 000 (AU) or 111 (NZ) immediately for any snakebite or life-threatening emergency.</li>' +
         '<li><b>Water-bottle lantern.</b> A head torch strapped to a full water bottle facing in lights a whole room.</li>' +
         '<li><b>Tippy tap.</b> A bottle hung on a stick, tipped by a foot loop: hands-free hand washing on a cup of water.</li>' +
         '<li><b>Write the time on the person.</b> In a serious emergency, write times (bite, tourniquet, medicine given) on the skin with a marker.</li>' +

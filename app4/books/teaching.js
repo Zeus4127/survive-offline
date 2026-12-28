@@ -99,7 +99,7 @@ Book.add({
 <h3>Ages 9 to 12</h3>
 <ul><li>Read to learn. Times tables, fractions, measuring, area.</li><li>Cook a simple meal; safe knife use.</li><li>Hand tools: hammer, saw, drill, screwdriver, spade.</li><li>Care for hens, goats or rabbits daily.</li><li>Read a map, use a compass, find north by the sun.</li><li>Light and put out a fire safely; split kindling.</li><li>Recognise dangerous plants, snakes and spiders of your area.</li></ul>
 <h3>Ages 13 to 16</h3>
-<ul><li>Half the day in an apprenticeship.</li><li>Full first aid (CPR, bleeding, fractures, choking).</li><li>Run a job alone: water run, stores count, a garden bed, the hens.</li><li>Basic engine care, sharpening tools, sewing and mending.</li><li>Take a turn on watch with an adult.</li><li>Group skills: run a meeting, keep a record, settle a dispute.</li></ul>
+<ul><li>Half the day in an apprenticeship.</li><li>Full first aid (CPR, bleeding, fractures, choking, and calling 000 in AU or 111 in NZ).</li><li>Run a job alone: water run, stores count, a garden bed, the hens.</li><li>Basic engine care, sharpening tools, sewing and mending.</li><li>Take a turn on watch with an adult.</li><li>Group skills: run a meeting, keep a record, settle a dispute.</li></ul>
 <h3>Teenagers who are struggling</h3>
 <p>Give them real responsibility and a skilled adult to learn from. Teenagers who are trusted with real work usually step up; those treated as children often drift.</p>`,
     scale: { 1: '<p>One child: weave these into every day\'s work.</p>', 10: '<p>About 10: keep a skills list for each child in the people register.</p>', 70: '<p>Up to 70: the head teacher keeps a chart of every child against this list and reports to the council each term.</p>' },

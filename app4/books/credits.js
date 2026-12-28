@@ -1,4 +1,4 @@
-/* Credits and sources. zac's rule: only free and legal material. All text in this app is our own words. Where facts or
+/* Credits and sources. Project rule: only free and legal material. All text in this app is our own words. Where facts or
    numbers come from a source, that source is free to read and is named here. No copied text, photos or map tiles. */
 Book.add({
   id: 'credits', title: 'Credits and sources', icon: '📚', sub: 'Where the facts come from', hidden: true,
@@ -31,7 +31,7 @@ Book.add({
     { id: 'kids', icon: '🎒', t: 'Teaching', k: 'sources acara curriculum',
       body: '<ul><li><b>ACARA</b>, the Australian Curriculum (australiancurriculum.edu.au), free.</li><li><b>Raising Children Network</b> (raisingchildren.net.au, Australian Government funded): ages and stages.</li><li><b>Kids Helpline</b>.</li></ul>' },
     { id: 'licence', icon: '📄', t: 'Licence and disclaimer', k: 'licence disclaimer legal',
-      body: '<p>Text and drawings: made for zac\'s Survival Knowledge apps. Facts from the sources above are used under their free terms (Australian government material under CC BY 4.0 where stated; WHO material free for non-commercial use with credit; public facts and dates).</p>' +
+      body: '<p>Text and drawings: made for the Survival Knowledge apps. Facts from the sources above are used under their free terms (Australian government material under CC BY 4.0 where stated; WHO material free for non-commercial use with credit; public facts and dates).</p>' +
         '<p>This app is general information, not legal, medical, financial or professional advice. Laws and licences change and differ between states: always check the official site. In an emergency call 000.</p>' +
         '<p>Weapons Through History is history only. This app does not and will not give instructions for making or modifying firearms, ammunition, explosives, silencers or any other weapon.</p>' }
   ]

@@ -1,4 +1,4 @@
-/* Credits and sources. zac's rule: only free and legal material. All text in this app is our own words. Where facts or
+/* Credits and sources. Project rule: only free and legal material. All text in this app is our own words. Where facts or
    numbers come from a source, that source is free to read and is named here. No copied text, photos or map tiles. */
 Book.add({
   id: 'credits', ski: 'info', title: 'Credits and sources', icon: '📚', sub: 'Where the facts come from', hidden: true,
@@ -33,7 +33,7 @@ Book.add({
         '<li><b>CSIRO</b> public information on earth building and termites.</li>' +
         '<li><b>US Army field manuals and USDA Forest Products Laboratory Wood Handbook</b> (public domain US government works): timber, knots and lashings.</li></ul>' },
     { id: 'licence', icon: '⚖️', t: 'Licence and disclaimer', k: 'licence disclaimer legal',
-      body: '<p>Text and drawings: made for zac\'s Survival Knowledge apps. Facts from the sources above are used under their free terms (public domain US government works; Australian government material under CC BY 4.0 where stated).</p>' +
+      body: '<p>Text and drawings: made for the Survival Knowledge apps. Facts from the sources above are used under their free terms (public domain US government works; Australian government material under CC BY 4.0 where stated).</p>' +
         '<p>This app is general information, not professional, legal or engineering advice, and it does not replace training or a licence. Laws differ between states and change: always check the official site. In an emergency call 000.</p>' }
   ]
 });

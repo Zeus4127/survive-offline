@@ -1,4 +1,4 @@
-/* gear_engines.js: real-brand guides for small engines, pumps, chainsaws and mowers (zac 17 Nov).
+/* gear_engines.js: real-brand guides for small engines, pumps, chainsaws and mowers (owner 17 Nov).
    Specs from: Honda GX120/160/200 owner's manual 00X37-Z4V-6000; STIHL MS 210/230/250 instruction manual 0458-208-8621;
    Briggs & Stratton spark plug guide. Laid out by guidekit.js. */
 (function () {

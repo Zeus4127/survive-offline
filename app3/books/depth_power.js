@@ -1,4 +1,4 @@
-/* depth_power.js: Quick answers and in-depth sections for Power & Radio (zac 15 Nov: full detail, nothing cut). */
+/* depth_power.js: Quick answers and in-depth sections for Power & Radio (owner 15 Nov: full detail, nothing cut). */
 (function () {
   var D = {
     basics: { q: 'Watts = volts × amps. Watt-hours = watts × hours. A 100 Ah 12 V battery holds about 1,200 Wh. 230 V AC can kill; 12 V DC is safe to touch but can start fires through big currents.',

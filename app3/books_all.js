@@ -242,7 +242,7 @@ body: `<ol><li><b>Don't touch them</b> while they may still be in contact with p
 
 /* ---- books/workout.js ---- */
 /* workout.js (SK Pro, 18 Nov 2026): new guide for SK Machines, Power & Build.
-   "Work it out": how to fix a machine you have no manual for. zac's rule of 18 Nov: when we cannot carry the perfect
+   "Work it out": how to fix a machine you have no manual for. Project rule of 18 Nov: when we cannot carry the perfect
    information for every model, teach people to work it out offline: a method, reading what is stamped on the thing,
    testing with basic tools, general figures that are safe when no spec exists, substitutes, and a logbook.
    Written in our own words. General figures are industry-standard values; a maker's own figure always wins. */
@@ -586,7 +586,7 @@ body: `<ul>
 })();
 
 /* ---- books/gear_power.js ---- */
-/* gear_power.js: real-brand guide chapters for generators and power gear (zac 17 Nov). Specs checked against the
+/* gear_power.js: real-brand guide chapters for generators and power gear (owner 17 Nov). Specs checked against the
    makers' own owner's manuals (named in each chapter). Laid out by guidekit.js. */
 (function () {
   var G = window.Guide;
@@ -655,7 +655,7 @@ G.ch({ id: 'honda_eu22i', icon: '⚡', t: 'Honda EU22i / EU2200i inverter genera
 })();
 
 /* ---- books/gear_engines.js ---- */
-/* gear_engines.js: real-brand guides for small engines, pumps, chainsaws and mowers (zac 17 Nov).
+/* gear_engines.js: real-brand guides for small engines, pumps, chainsaws and mowers (owner 17 Nov).
    Specs from: Honda GX120/160/200 owner's manual 00X37-Z4V-6000; STIHL MS 210/230/250 instruction manual 0458-208-8621;
    Briggs & Stratton spark plug guide. Laid out by guidekit.js. */
 (function () {
@@ -826,7 +826,7 @@ A.push(G.ch({ id: 'mower_briggs_victa', icon: '🌱', t: 'Lawn mowers: Victa, Br
 })();
 
 /* ---- books/gear_solar_boat.js ---- */
-/* gear_solar_boat.js: real-brand guides for 12 V solar and small outboards (zac 17 Nov).
+/* gear_solar_boat.js: real-brand guides for 12 V solar and small outboards (owner 17 Nov).
    Specs from: Victron SmartSolar MPPT 100/30 and 100/50 manual (battery presets table); REDARC BCDC1225D product manual;
    Yamaha and Mercury owner's manuals. Laid out by guidekit.js. */
 (function () {
@@ -935,7 +935,7 @@ A.push(G.ch({ id: 'outboard_small', icon: '🚤', t: 'Small outboards: Yamaha, M
 })();
 
 /* ---- books/gear_vehicles.js ---- */
-/* gear_vehicles.js: real-brand guide for servicing the most common Australian diesel 4WDs (zac 17 Nov).
+/* gear_vehicles.js: real-brand guide for servicing the most common Australian diesel 4WDs (owner 17 Nov).
    Filter kit contents checked against Ryco's catalogue (RSK15, RSK31C). Laid out by guidekit.js. */
 (function () {
   var G = window.Guide, A = (window.GEAR = window.GEAR || []);
@@ -2076,7 +2076,7 @@ body: `<h3>Choosing the site</h3>
 <li>Toilets: about one for every 10 to 15 people, well away from water (see <a href="#build/toilet">Toilets</a>).</li>
 <li>A shared kitchen and dining shelter with a fire-safe cooking area; food stores up off the ground and rodent-proof.</li>
 <li>A workshop and tool store, a fuel store well away from sleeping areas, a first aid point.</li>
-<li>Wash area with grey water going to a garden or soak pit, never straight to a creek.</li></ul>
+<li>Wash area with grey water going to an ornamental garden (never vegetables, fruit, herbs or edible greens) or soak pit, never straight to a creek.</li></ul>
 <div class="law">Living on land, even in sheds, caravans or huts, is controlled by council planning rules. Check with your local council before you build. See <a href="books.html#pro/permits">Permits and approvals</a>.</div>
 <div data-list="siteplan"></div>` },
 { id: 'tools', icon: '🪚', t: 'Tools, measuring and setting out', k: 'hand tools saw chisel plane sharpening square 3 4 5 level string line measuring',
@@ -3542,7 +3542,7 @@ Book.add({
 });
 
 /* ---- books/credits.js ---- */
-/* Credits and sources. zac's rule: only free and legal material. All text in this app is our own words. Where facts or
+/* Credits and sources. Project rule: only free and legal material. All text in this app is our own words. Where facts or
    numbers come from a source, that source is free to read and is named here. No copied text, photos or map tiles. */
 Book.add({
   id: 'credits', ski: 'info', title: 'Credits and sources', icon: '📚', sub: 'Where the facts come from', hidden: true,
@@ -3577,13 +3577,13 @@ Book.add({
         '<li><b>CSIRO</b> public information on earth building and termites.</li>' +
         '<li><b>US Army field manuals and USDA Forest Products Laboratory Wood Handbook</b> (public domain US government works): timber, knots and lashings.</li></ul>' },
     { id: 'licence', icon: '⚖️', t: 'Licence and disclaimer', k: 'licence disclaimer legal',
-      body: '<p>Text and drawings: made for zac\'s Survival Knowledge apps. Facts from the sources above are used under their free terms (public domain US government works; Australian government material under CC BY 4.0 where stated).</p>' +
+      body: '<p>Text and drawings: made for the Survival Knowledge apps. Facts from the sources above are used under their free terms (public domain US government works; Australian government material under CC BY 4.0 where stated).</p>' +
         '<p>This app is general information, not professional, legal or engineering advice, and it does not replace training or a licence. Laws differ between states and change: always check the official site. In an emergency call 000.</p>' }
   ]
 });
 
 /* ---- books/depth_land.js ---- */
-/* depth_land.js: Quick answers and in-depth sections for Machines: Land (zac 15 Nov: full detail, nothing cut).
+/* depth_land.js: Quick answers and in-depth sections for Machines: Land (owner 15 Nov: full detail, nothing cut).
    Each entry sets the chapter's quick answer (q) and adds an "In depth" section (d) under the existing text. */
 (function () {
   var D = {
@@ -3695,7 +3695,7 @@ Book.add({
 })();
 
 /* ---- books/depth_build.js ---- */
-/* depth_build.js: Quick answers and in-depth sections for Build & Make (zac 15 Nov: full detail, nothing cut). */
+/* depth_build.js: Quick answers and in-depth sections for Build & Make (owner 15 Nov: full detail, nothing cut). */
 (function () {
   var D = {
     plan: { q: 'High and dry, away from dead limbs, water protected upstream, toilets downhill and downwind, fire break around buildings, two ways out, and check council rules before building.',
@@ -3745,7 +3745,7 @@ Book.add({
 })();
 
 /* ---- books/depth_power.js ---- */
-/* depth_power.js: Quick answers and in-depth sections for Power & Radio (zac 15 Nov: full detail, nothing cut). */
+/* depth_power.js: Quick answers and in-depth sections for Power & Radio (owner 15 Nov: full detail, nothing cut). */
 (function () {
   var D = {
     basics: { q: 'Watts = volts × amps. Watt-hours = watts × hours. A 100 Ah 12 V battery holds about 1,200 Wh. 230 V AC can kill; 12 V DC is safe to touch but can start fires through big currents.',
@@ -3795,7 +3795,7 @@ Book.add({
 })();
 
 /* ---- books/depth_water.js ---- */
-/* depth_water.js: Quick answers and in-depth sections for Machines: Water (zac 15 Nov: full detail, nothing cut). */
+/* depth_water.js: Quick answers and in-depth sections for Machines: Water (owner 15 Nov: full detail, nothing cut). */
 (function () {
   var D = {
     safety: { q: 'A lifejacket that fits for everyone (and wear it in small boats), a registered 406 MHz EPIRB beyond 2 nm, in-date flares, a marine radio, anchor, bailer or bilge pump, fire extinguisher, and a trip plan with someone ashore.',
@@ -3824,7 +3824,7 @@ Book.add({
 })();
 
 /* ---- books/depth_more.js ---- */
-/* depth_more.js: Quick answers and in-depth sections for Rebuild, Crafts, Science and Air (zac 15 Nov: full detail, nothing cut). */
+/* depth_more.js: Quick answers and in-depth sections for Rebuild, Crafts, Science and Air (owner 15 Nov: full detail, nothing cut). */
 (function () {
   var D = {
     'rebuild/waterwheel': { q: 'Overshot wheels (water onto the top) are the most efficient where you have 3 m or more of fall. Power ≈ 9.8 × litres per second × metres of fall × efficiency. A leat brings water from upstream; a sluice gate controls it.',
@@ -3880,7 +3880,7 @@ Book.add({
 })();
 
 /* ---- books/depth_air.js ---- */
-/* depth_air.js: Quick answers and in-depth sections for Machines: Air (zac 15 Nov: full detail, nothing cut). */
+/* depth_air.js: Quick answers and in-depth sections for Machines: Air (owner 15 Nov: full detail, nothing cut). */
 (function () {
   var D = {
     kinds: { q: 'CASA regulates all civil flying in Australia. Recreational aeroplanes (RAAus), gyroplanes (ASRA), gliders, balloons and hang gliders are run by self-administering bodies under CASA. Drones are CASA too.',
@@ -3906,7 +3906,7 @@ Book.add({
 })();
 
 /* ---- books/depth_land2.js ---- */
-/* depth_land2.js: more Quick answers and in-depth sections for Machines: Land (zac 15 Nov: full detail, nothing cut). */
+/* depth_land2.js: more Quick answers and in-depth sections for Machines: Land (owner 15 Nov: full detail, nothing cut). */
 (function () {
   var D = {
     battery: { q: 'Red to flat +, red to good +, black to good −, black to bare engine metal on the flat car. Run the good car a few minutes, crank 10 seconds at a time, remove leads in reverse, drive 30 minutes.',
@@ -6040,7 +6040,7 @@ SKDeep.add = function (bid, after, ch) {
 
 /* ---- deepen/v3_found1.js ---- */
 /* v3_found1.js (SK Pro v3, 19 Nov 2026): "What have you found?" situation walk-throughs, app 3.
-   zac 19 Nov: "if I've got nothing much and I'm walking around or on a bike and see some cars and a workshop I should be able
+   owner 19 Nov: "if I've got nothing much and I'm walking around or on a bike and see some cars and a workshop I should be able
    to know how to get one running from that app, the whole process, and then the 2000 other situations". Each chapter is a
    full walk-through from what you see to a working machine, linking the deep guides. Book goes first on the shelf. */
 (function () {
@@ -6342,7 +6342,7 @@ SKDeep.add = function (bid, after, ch) {
 
 /* ---- deepen/v3_models1.js ---- */
 /* v3_models1.js (SK Pro v3, 19 Nov 2026): "get it going" pages by make and model.
-   zac: "like how do i get a 2007 holden comadore going or a ford flacon or hilux 2008 diesel how to get started".
+   owner: "like how do i get a 2007 holden comadore going or a ford flacon or hilux 2008 diesel how to get started".
    One page per machine you would really use in Australia: what it is, how to get it started after sitting, its own faults
    and fixes. Only figures we could confirm are given; anything else says "read it off the car". Our own words. */
 (function () {
@@ -6531,7 +6531,7 @@ ${COMMON}
 })();
 
 /* ---- deepen/v3_models2.js ---- */
-/* v3_models2.js (SK Pro v3, 19 Nov 2026): "get it going" pages, utes and 4WDs first (zac: roads won't be driveable).
+/* v3_models2.js (SK Pro v3, 19 Nov 2026): "get it going" pages, utes and 4WDs first (owner: roads won't be driveable).
    LandCruiser 70 V8, LandCruiser 1HZ (old mechanical diesel), Patrol GU (ZD30 / TD42), Ranger PX and BT-50.
    Only figures we could confirm are given; anything else: read it off the vehicle. Our own words. */
 (function () {
@@ -6920,7 +6920,7 @@ ${DPF}
 
 /* ---- deepen/v3_jobs1.js ---- */
 /* v3_jobs1.js (SK Pro v3, 19 Nov 2026): the big vehicle jobs, step by step, for any engine.
-   zac: "how much repairs could you do on a vehicle". These lift the harder jobs (timing, head gasket, clutch,
+   owner: "how much repairs could you do on a vehicle". These lift the harder jobs (timing, head gasket, clutch,
    electrical faults with no diagram) from "possible" to "doable". Generic method; exact torques from the vehicle's
    own manual, a donor's stamped markings or the parts box. Our own words. */
 (function () {
@@ -7121,7 +7121,7 @@ ${TQ}
 
 /* ---- deepen/v3_models4.js ---- */
 /* v3_models4.js (SK Pro v3, 19 Nov 2026): tractors, and found aircraft.
-   zac: "planes and helicopters would be good". Aircraft pages are honest: flying with no training is likely to kill you;
+   owner: "planes and helicopters would be good". Aircraft pages are honest: flying with no training is likely to kill you;
    the pages cover keeping one safe for a trained pilot, and what can be salvaged from one. Our own words. */
 (function () {
   var R = window.SKDeep && SKDeep.rewrite; if (!R) return;
@@ -7269,7 +7269,7 @@ ${PLATE}
 
 /* ---- deepen/v3_gear2.js ---- */
 /* v3_gear2.js (SK Pro v3, 19 Nov 2026): "get it going" pages for the power and water machines you would really find in
-   Australia, built the same way as the vehicle model pages (zac 19 Nov: "make it the same as the vehicle one with how in
+   Australia, built the same way as the vehicle model pages (owner 19 Nov: "make it the same as the vehicle one with how in
    depth it goes with the detail and how useable it is and how real world it is").
    Each page: which one is it, get it going after it has sat, what stops it (symptom > check > fix), keep it alive.
    Only figures we could confirm are given; everything else says "read it off the machine". Our own words. */
@@ -7587,7 +7587,7 @@ ${PLATE}
 
 /* ---- deepen/v3_models5.js ---- */
 /* v3_models5.js (SK Pro v3, 20 Nov 2026): our own "get it going" manuals, batch 1: the rest of the utes.
-   zac 20 Nov: "you would need all manuals of old and new utes and suvs" ... "just make your own version".
+   owner 20 Nov: "you would need all manuals of old and new utes and suvs" ... "just make your own version".
    Factory workshop manuals are copyright, so these are our own words: which one is it, get it going after it has sat,
    what stops it (symptom > cause > fix), keep it going. Engine codes and years are the widely published ones; anything
    we could not confirm says "read it off the vehicle". No immobiliser or lock bypass steps. */
@@ -7831,7 +7831,7 @@ ${SAT}
 
 /* ---- deepen/v3_models6.js ---- */
 /* v3_models6.js (SK Pro v3, 20 Nov 2026): our own "get it going" manuals, batch 2: the big 4WDs.
-   zac 20 Nov: "just make your own version" (of the factory manuals for old and new utes and SUVs).
+   owner 20 Nov: "just make your own version" (of the factory manuals for old and new utes and SUVs).
    Our own words: which one is it, get it going after it has sat, what stops it, keep it going. Engine codes and years are
    the widely published ones; anything we could not confirm says "read it off the vehicle". No immobiliser bypass steps. */
 (function () {
@@ -7985,7 +7985,7 @@ ${SAT}
 
 /* ---- deepen/v3_models7.js ---- */
 /* v3_models7.js (SK Pro v3, 20 Nov 2026): our own "get it going" manuals, batch 3: family SUVs and the most common cars.
-   zac 20 Nov: "just make your own version". Our own words; engine codes and years are the widely published ones; anything
+   owner 20 Nov: "just make your own version". Our own words; engine codes and years are the widely published ones; anything
    we could not confirm says "read it off the vehicle". No immobiliser bypass steps. Hybrid high-voltage parts: hands off. */
 (function () {
   var R = window.SKDeep && SKDeep.rewrite; if (!R) return;
@@ -8107,7 +8107,7 @@ ${SAT}
 
 /* ---- deepen/v3_models8.js ---- */
 /* v3_models8.js (SK Pro v3, 20 Nov 2026): our own "get it going" manuals, batch 4: dirt, trail and farm bikes, quads and side-by-sides.
-   zac 20 Nov: "what about dirt or off road bikes so on roads will be useless" ... "just the general stuff nothing rare or unuseable".
+   owner 20 Nov: "what about dirt or off road bikes so on roads will be useless" ... "just the general stuff nothing rare or unuseable".
    Common Australian machines only. Our own words; model names and years are the widely published ones; anything we could not
    confirm says "read it off the bike". No key or immobiliser bypass steps. */
 (function () {
@@ -8319,7 +8319,7 @@ ${SAT}
 /* ---- deepen/v3_models9.js ---- */
 /* v3_models9.js (SK Pro v3, 20 Nov 2026): our own "get it going" manuals, batch 5: tractors up to 100 hp by brand, and earthmoving
    (skid steers and Bobcats, backhoes, mini and full-size excavators, dozers), plus the shared hydraulics know-how.
-   zac 20 Nov: "tractors but only upto 100 hp dosers, bobcats, skidsteer, backhoes, excavator" ... "just the gerenal stuff".
+   owner 20 Nov: "tractors but only upto 100 hp dosers, bobcats, skidsteer, backhoes, excavator" ... "just the gerenal stuff".
    Common Australian machines only. Our own words; models and years are the widely published ones; anything we could not confirm
    says "read it off the machine". */
 (function () {
@@ -11262,7 +11262,7 @@ ${SAT}
 
 /* ---- deepen/v3_pick1.js ---- */
 /* v3_pick1.js (SK Pro v3, 19 Nov 2026): "Find your machine" picker, like a car sales site.
-   zac: "set up like the carsales so what brand what model what type all the steps and then choose all the options and have
+   owner: "set up like the carsales so what brand what model what type all the steps and then choose all the options and have
    the how to repair it on there for each year but not if they're the same for a few years".
    Type -> Brand -> Model -> years and engine (years grouped where the machine is mechanically the same) -> its page.
    Add a machine = add one row to M. full:1 means it has its own "get it going" page; otherwise it opens the best page we have. */
@@ -11475,7 +11475,7 @@ ${SAT}
 })();
 
 /* ---- search2.js (SK Pro v3, 19 Nov 2026) ----
-   zac: "you would look up all problems or issues and how to resolve and fix it should come up or something close to it".
+   owner: "you would look up all problems or issues and how to resolve and fix it should come up or something close to it".
    Replaces Book.search / Book.searchIndex with a problem-first search:
    - small words ("how do i get a") are ignored; a typed year (2007) helps but is never required
    - words are stemmed (starting = start = started) and joined/split forms match (tooth ache = toothache)

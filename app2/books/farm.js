@@ -1,7 +1,7 @@
 /* farm.js (SK Pro, 18 Nov 2026): new guide for SK Food, Water & Health.
    Farming to feed a group for years: how much land, grain and root crops by hand, rotation and fertility,
    tools, animals at the scale of 1, 10 and 70 people, animal health, and using the whole animal.
-   Fills the gap zac named: the garden chapters were fine for a backyard, not for feeding a group.
+   Fills the gap owner named: the garden chapters were fine for a backyard, not for feeding a group.
    Yields are conservative hand-farming figures. Written in our own words, sources named per chapter. */
 Book.add({
   id: 'farm', title: 'Farming to feed a group', icon: 'leaf',

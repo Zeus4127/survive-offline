@@ -1,6 +1,6 @@
 /* daytoday.js (SK Pro, 18 Nov 2026): new guide for SK People & Groups: "Running the group day to day".
    Long-form chapters with example rosters, a staffing table, work crews, neighbours and alliances, moving the whole
-   group, births, deaths and succession, and worked case studies. Second writing round: zac wants depth, not summaries.
+   group, births, deaths and succession, and worked case studies. Second writing round: owner wants depth, not summaries.
    Written in our own words. */
 Book.add({
   id: 'daytoday', title: 'Running the group day to day', icon: 'clock',

@@ -1,4 +1,4 @@
-/* gear_food.js (SK app 2): real-brand guide chapters for preserving and water treatment gear (zac 17 Nov).
+/* gear_food.js (SK app 2): real-brand guide chapters for preserving and water treatment gear (owner 17 Nov).
    Sources: Presto pressure canner instructions form 72-719J (models 01755, 01781); USDA Complete Guide to Home Canning
    (public domain); Sawyer filter instructions. Laid out by guidekit.js. */
 (function () {

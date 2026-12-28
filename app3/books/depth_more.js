@@ -1,4 +1,4 @@
-/* depth_more.js: Quick answers and in-depth sections for Rebuild, Crafts, Science and Air (zac 15 Nov: full detail, nothing cut). */
+/* depth_more.js: Quick answers and in-depth sections for Rebuild, Crafts, Science and Air (owner 15 Nov: full detail, nothing cut). */
 (function () {
   var D = {
     'rebuild/waterwheel': { q: 'Overshot wheels (water onto the top) are the most efficient where you have 3 m or more of fall. Power ≈ 9.8 × litres per second × metres of fall × efficiency. A leat brings water from upstream; a sluice gate controls it.',

@@ -915,7 +915,7 @@ SKDeep.add = function (bid, after, ch) {
 })();
 
 /* ---- search2.js (SK Pro v3, 19 Nov 2026) ----
-   zac: "you would look up all problems or issues and how to resolve and fix it should come up or something close to it".
+   owner: "you would look up all problems or issues and how to resolve and fix it should come up or something close to it".
    Replaces Book.search / Book.searchIndex with a problem-first search:
    - small words ("how do i get a") are ignored; a typed year (2007) helps but is never required
    - words are stemmed (starting = start = started) and joined/split forms match (tooth ache = toothache)

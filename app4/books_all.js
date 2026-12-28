@@ -586,7 +586,7 @@ Book.add({
 /* ---- books/daytoday.js ---- */
 /* daytoday.js (SK Pro, 18 Nov 2026): new guide for SK People & Groups: "Running the group day to day".
    Long-form chapters with example rosters, a staffing table, work crews, neighbours and alliances, moving the whole
-   group, births, deaths and succession, and worked case studies. Second writing round: zac wants depth, not summaries.
+   group, births, deaths and succession, and worked case studies. Second writing round: owner wants depth, not summaries.
    Written in our own words. */
 Book.add({
   id: 'daytoday', title: 'Running the group day to day', icon: 'clock',
@@ -1841,7 +1841,7 @@ Book.add({ id: 'weapons', title: 'Weapons through history', icon: '🏺', sub: '
   ] });
 
 /* ---- books/credits.js ---- */
-/* Credits and sources. zac's rule: only free and legal material. All text in this app is our own words. Where facts or
+/* Credits and sources. Project rule: only free and legal material. All text in this app is our own words. Where facts or
    numbers come from a source, that source is free to read and is named here. No copied text, photos or map tiles. */
 Book.add({
   id: 'credits', title: 'Credits and sources', icon: '📚', sub: 'Where the facts come from', hidden: true,
@@ -1874,7 +1874,7 @@ Book.add({
     { id: 'kids', icon: '🎒', t: 'Teaching', k: 'sources acara curriculum',
       body: '<ul><li><b>ACARA</b>, the Australian Curriculum (australiancurriculum.edu.au), free.</li><li><b>Raising Children Network</b> (raisingchildren.net.au, Australian Government funded): ages and stages.</li><li><b>Kids Helpline</b>.</li></ul>' },
     { id: 'licence', icon: '📄', t: 'Licence and disclaimer', k: 'licence disclaimer legal',
-      body: '<p>Text and drawings: made for zac\'s Survival Knowledge apps. Facts from the sources above are used under their free terms (Australian government material under CC BY 4.0 where stated; WHO material free for non-commercial use with credit; public facts and dates).</p>' +
+      body: '<p>Text and drawings: made for the Survival Knowledge apps. Facts from the sources above are used under their free terms (Australian government material under CC BY 4.0 where stated; WHO material free for non-commercial use with credit; public facts and dates).</p>' +
         '<p>This app is general information, not legal, medical, financial or professional advice. Laws and licences change and differ between states: always check the official site. In an emergency call 000.</p>' +
         '<p>Weapons Through History is history only. This app does not and will not give instructions for making or modifying firearms, ammunition, explosives, silencers or any other weapon.</p>' }
   ]
@@ -3620,7 +3620,7 @@ SKDeep.add = function (bid, after, ch) {
 })();
 
 /* ---- deepen/merge4.js ---- */
-/* merge4.js (SK Pro, 18 Nov 2026): zac wants no thin "basic same stuff". Short security, trade, mind, law,
+/* merge4.js (SK Pro, 18 Nov 2026): owner wants no thin "basic same stuff". Short security, trade, mind, law,
    shortcut and history cards are joined into full guides (every line kept as a section), each with a new in-depth
    section, and two new full guides are added: alliances with other groups, and supporting people who cannot work. */
 (function () {
@@ -4492,7 +4492,7 @@ SKDeep.add = function (bid, after, ch) {
 
 /* ---- deepen/v3_found4.js ---- */
 /* v3_found4.js (SK Pro v3, 19 Nov 2026): "What is happening?" walk-throughs for People & Groups.
-   zac 19 Nov: every app gets a start page of real situations, each a full walk-through, linked to the deep guides.
+   owner 19 Nov: every app gets a start page of real situations, each a full walk-through, linked to the deep guides.
    Book goes first on the shelf. Our own words. */
 (function () {
   if (!window.Book || !window.SKDeep || !SKDeep.rewrite) return;
@@ -4619,7 +4619,7 @@ SKDeep.add = function (bid, after, ch) {
 
 /* ---- deepen/v3_found4b.js ---- */
 /* v3_found4b.js (SK Pro v3, 19 Nov 2026): more "What is happening? Start here" walk-throughs for People & Groups, built
-   to the depth of the vehicle pages (zac 19 Nov: "make it the same as the vehicle one with how in depth it goes with the
+   to the depth of the vehicle pages (owner 19 Nov: "make it the same as the vehicle one with how in depth it goes with the
    detail and how useable it is and how real world it is"). Real numbers: camp space, water, toilets and staffing use the
    Sphere Handbook (2018) minimum standards for people in camps. Our own words. */
 (function () {
@@ -4768,7 +4768,7 @@ SKDeep.add = function (bid, after, ch) {
 })();
 
 /* ---- search2.js (SK Pro v3, 19 Nov 2026) ----
-   zac: "you would look up all problems or issues and how to resolve and fix it should come up or something close to it".
+   owner: "you would look up all problems or issues and how to resolve and fix it should come up or something close to it".
    Replaces Book.search / Book.searchIndex with a problem-first search:
    - small words ("how do i get a") are ignored; a typed year (2007) helps but is never required
    - words are stemmed (starting = start = started) and joined/split forms match (tooth ache = toothache)

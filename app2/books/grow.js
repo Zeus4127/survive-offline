@@ -1,4 +1,4 @@
-/* Grow food. Built from zac's Survive Offline v4.20 "Grow your own food" guide (moved here), plus new chapters. Own words. */
+/* Grow food. Built from the companion Survive Offline v4.20 "Grow your own food" guide (moved here), plus new chapters. Own words. */
 Book.add({
   id: 'grow', title: 'Grow food', icon: '🌱', sub: 'Book 2', tile: 'Soil, compost, what to plant when, calorie crops, fruit trees, seed saving.',
   intro: 'Start small and win early. A small garden you look after beats a big one that dies. Grow what you like to eat first, then add the crops that actually keep you alive: potatoes, sweet potato, pumpkin, corn and beans.',

@@ -1,4 +1,4 @@
-/* Keep food. Built from zac's Survive Offline v4.20 "Keep food without a fridge" guide (moved here) plus new chapters.
+/* Keep food. Built from the companion Survive Offline v4.20 "Keep food without a fridge" guide (moved here) plus new chapters.
    Canning times: USDA Complete Guide to Home Canning (2015 revision, public domain), for 0 to 300 m (0 to 1,000 ft).
    Power-cut times: Food Safety Information Council / FSANZ. */
 Book.add({

@@ -262,7 +262,7 @@ Book.add({
 });
 
 /* ---- books/grow.js ---- */
-/* Grow food. Built from zac's Survive Offline v4.20 "Grow your own food" guide (moved here), plus new chapters. Own words. */
+/* Grow food. Built from the companion Survive Offline v4.20 "Grow your own food" guide (moved here), plus new chapters. Own words. */
 Book.add({
   id: 'grow', title: 'Grow food', icon: '🌱', sub: 'Book 2', tile: 'Soil, compost, what to plant when, calorie crops, fruit trees, seed saving.',
   intro: 'Start small and win early. A small garden you look after beats a big one that dies. Grow what you like to eat first, then add the crops that actually keep you alive: potatoes, sweet potato, pumpkin, corn and beans.',
@@ -455,7 +455,7 @@ Book.add({
 });
 
 /* ---- books/keep.js ---- */
-/* Keep food. Built from zac's Survive Offline v4.20 "Keep food without a fridge" guide (moved here) plus new chapters.
+/* Keep food. Built from the companion Survive Offline v4.20 "Keep food without a fridge" guide (moved here) plus new chapters.
    Canning times: USDA Complete Guide to Home Canning (2015 revision, public domain), for 0 to 300 m (0 to 1,000 ft).
    Power-cut times: Food Safety Information Council / FSANZ. */
 Book.add({
@@ -547,7 +547,7 @@ Book.add({
 
 /* ---- books/pantry.js ---- */
 /* Pantry and cooking: store, cook without power, bread, nutrition, little-known tips (water/food/garden/health tips moved
-   from zac's Survive Offline v4.20). Own words. */
+   from the companion Survive Offline v4.20). Own words. */
 Book.add({
   id: 'pantry', title: 'Pantry and cooking', icon: '🥫', sub: 'Book 5', tile: 'A pantry that rotates, cooking without power, bread from scratch, staying healthy on stored food.',
   intro: 'Store what you eat, and eat what you store. A pantry you never touch is wasted money and a nasty shock to your gut when you finally need it. This book covers building the pantry, cooking when the power is out, and not getting sick on a stored-food diet.',
@@ -709,12 +709,15 @@ Book.add({
   id: 'medicine', title: 'Medicine', icon: '🩺', sub: 'Book 7', tile: 'When help is hours or days away: wounds, infection, breaks, illness, teeth, childbirth.',
   intro: '<b>Call 000 first</b> whenever you can. This book is for when help is slow or far away: remote properties, cut-off roads, long emergencies. It goes further than basic first aid but it is not a medical degree. Do a first aid course, ideally a remote area first aid course. The first steps for CPR, bleeding, snakebite, burns and shock are in Survive &amp; Hunt, so they stay in one place and are always up to date.',
   chapters: [
-    { id: 'firstaid', icon: '🆘', t: 'First aid basics (in Survive & Hunt)', k: 'cpr drsabcd bleeding snakebite burns shock first aid',
-      body: '<p>The everyday first aid cards are in app 1. Tap to open them:</p>' +
+    { id: 'firstaid', icon: '🆘', t: 'First aid basics (choking, poison, CPR)', k: 'cpr drsabcd tourniquet choking choke poison poisoning swallowed chemicals snakebite burns shock first aid',
+      body: '<p>The full set of 265 everyday first aid cards is in app 1. Tap to open them:</p>' +
         '<ul><li><a class="xapp" href="xapp:1/survive.html#/g/firstaid">First aid guide (DRSABCD, CPR, recovery position)</a></li>' +
         '<li><a class="xapp" href="xapp:1/survive.html#/s/snake">Snakebite</a> and other bites and stings</li>' +
-        '<li><a class="xapp" href="xapp:1/survive.html#/home">All 265 emergency cards</a> (bleeding, burns, heat, cold, drowning, choking)</li></ul>' +
-        '<div class="warn">If you don\'t have app 1: <b>DRSABCD</b> (ANZCOR Guideline 8): Danger, Response, Send for help (000), Airway, Breathing, CPR (30 compressions to 2 breaths, 100 to 120 a minute, a third of the chest depth), Defibrillator (turn it on and follow the voice).</div>' },
+        '<li><a class="xapp" href="xapp:1/survive.html#/home">All 265 emergency cards</a> (bleeding, burns, heat, cold, drowning, choking, poison)</li></ul>' +
+        '<div class="warn">If you don\'t have app 1: <b>DRSABCD</b> (ANZCOR Guideline 8): Danger, Response, Send for help (000), Airway, Breathing, CPR (30 compressions to 2 breaths, 100 to 120 a minute, a third of the chest depth), Defibrillator (turn it on and follow the voice).</div>' +
+        '<h3>Choking (ANZCOR)</h3><ol><li>If they can cough, let them cough hard and stay with them.</li><li>If they cannot cough, speak or breathe: <b>call 000</b>.</li><li>Lean them forward and give up to <b>5 sharp back blows</b> between the shoulder blades with the heel of your hand.</li><li>If that fails, give up to <b>5 chest thrusts</b>: one hand on the middle of the back, the heel of the other hand on the lower half of the breastbone. Alternate 5 back blows and 5 chest thrusts until clear.</li><li>If they collapse, start CPR. Do not use abdominal thrusts (Heimlich) and do not sweep blindly in the mouth.</li></ol>' +
+        '<h3>Swallowed poison</h3><ol><li><b>Call Poisons 13 11 26 now</b>, even if they seem well. Call 000 first if they are drowsy, fitting or struggling to breathe.</li><li>Keep the container to tell them what, how much and when.</li><li>Wipe and rinse the mouth if on the lips; recovery position if drowsy. Do not induce vomiting or give food or drink unless told to.</li></ol>' +
+        '<h3>Heavy bleeding &amp; tourniquet</h3><ol><li>Call 000 and press hard directly on the wound with clean cloth.</li><li>If life-threatening limb bleeding keeps pumping or pouring despite firm direct pressure, apply a tourniquet 5 to 7 cm above the wound (never over a joint), tighten until bleeding stops, and write down the time.</li></ol>' },
     { id: 'remote', icon: '🚁', t: 'Remote care: the big picture', k: 'remote rfds evacuation satellite plb when to evacuate',
       body: '<div data-flow="urgent"></div><ul><li><b>Get advice early.</b> Call 000 (or 112 on a mobile). With no reception: PLB, satellite messenger or satellite phone. The Royal Flying Doctor Service gives remote medical advice and evacuations.</li>' +
         '<li><b>Write it down:</b> time of injury, what happened, pulse, breathing rate, temperature, alertness, what you gave and when. Every 15 to 30 minutes for someone seriously ill. Doctors on the phone need this.</li>' +
@@ -736,7 +739,7 @@ Book.add({
         '<div class="danger"><b>Sepsis is an emergency.</b> Signs: fever or feeling very cold, shivering, fast breathing, fast heart, confusion, mottled or pale skin, very little urine, "I feel like I might die". Call 000 or evacuate now. Sepsis kills within hours.</div>' +
         '<p>For long trips or remote living, talk to your GP about whether to carry prescribed antibiotics and written instructions. Never take leftover or someone else\'s antibiotics.</p><h2 class="indepth">In depth</h2><h3>Common infections and what they look like</h3><table><tr><th>Infection</th><th>Signs</th><th>Action</th></tr><tr><td>Wound infection</td><td>Spreading redness, heat, swelling, pus, smell, more pain after day 2</td><td>Open, drain, clean, dress daily; doctor</td></tr><tr><td>Cellulitis</td><td>Spreading red, hot, swollen skin, often a leg, with fever</td><td>Rest, raise, mark the edge, doctor today (antibiotics)</td></tr><tr><td>Abscess or boil</td><td>Hot painful lump that softens and points</td><td>Warm soaks; drainage by a doctor if big</td></tr><tr><td>Ingrown toenail infection</td><td>Red, swollen nail edge</td><td>Warm salt soaks 3 times a day, lift the corner with clean cotton</td></tr><tr><td>Lymphangitis</td><td>Red streak running up a limb</td><td>Urgent doctor</td></tr><tr><td>Sepsis</td><td>Very unwell, fast breathing, confusion, mottled skin</td><td>000 / evacuate</td></tr></table><h3>Preventing infection in a long emergency</h3><ul><li>Clean water for wound washing; soap; boiled instruments.</li><li>Gloves (or freshly washed hands) for every dressing.</li><li>Good food, especially protein and vitamin C.</li><li>Keep wounds covered from flies; check daily.</li><li>Tetanus vaccination for everyone before trouble starts.</li><li>Control diabetes as well as possible: high sugar fuels infection.</li></ul><h3>Sterilising instruments without an autoclave</h3><ul><li>Clean off all dirt first.</li><li>Boil fully covered for at least 20 minutes, or pressure cook (a pressure canner at 15 psi for 20-30 minutes reaches about 121 °C, close to a medical autoclave).</li><li>Let dry on a clean cloth, store wrapped. Alcohol wipes alone do not sterilise.</li></ul>' },
     { id: 'burns', icon: '🔥', t: 'Burns after the first 20 minutes', k: 'burns blister dressing cool water',
-      body: '<ul><li><b>First:</b> cool running water for <b>20 minutes</b> (ANZCOR Guideline 9.4), even up to 3 hours after the burn. No ice, butter or toothpaste.</li>' +
+      body: '<ul><li><b>First:</b> cool running water for <b>20 minutes</b> (ANZCOR Guideline 9.4), even up to 3 hours after the burn. No ice, butter, oil or toothpaste.</li>' +
         '<li>Then cover loosely with cling wrap (lengthways, not wrapped tight) or a non-stick dressing. Burn gel dressings help pain.</li>' +
         '<li>Leave blisters alone. Keep the person warm (cooling big burns can drop body temperature).</li>' +
         '<li>Raise burned limbs. Give pain relief (see <a href="books.html#medkit/pain">Pain relief</a>) and lots to drink if they are awake.</li>' +
@@ -1288,7 +1291,7 @@ Book.add({
 })();
 
 /* ---- books/gear_food.js ---- */
-/* gear_food.js (SK app 2): real-brand guide chapters for preserving and water treatment gear (zac 17 Nov).
+/* gear_food.js (SK app 2): real-brand guide chapters for preserving and water treatment gear (owner 17 Nov).
    Sources: Presto pressure canner instructions form 72-719J (models 01755, 01781); USDA Complete Guide to Home Canning
    (public domain); Sawyer filter instructions. Laid out by guidekit.js. */
 (function () {
@@ -1654,7 +1657,7 @@ C.push(G.ch({ id: 'land', icon: 'leaf', t: 'Living and growing food on land that
 /* farm.js (SK Pro, 18 Nov 2026): new guide for SK Food, Water & Health.
    Farming to feed a group for years: how much land, grain and root crops by hand, rotation and fertility,
    tools, animals at the scale of 1, 10 and 70 people, animal health, and using the whole animal.
-   Fills the gap zac named: the garden chapters were fine for a backyard, not for feeding a group.
+   Fills the gap owner named: the garden chapters were fine for a backyard, not for feeding a group.
    Yields are conservative hand-farming figures. Written in our own words, sources named per chapter. */
 Book.add({
   id: 'farm', title: 'Farming to feed a group', icon: 'leaf',
@@ -1921,7 +1924,7 @@ Book.add({
 });
 
 /* ---- books/credits.js ---- */
-/* Credits and sources. zac's rule: only free and legal material. All text in this app is our own words. Where facts or
+/* Credits and sources. Project rule: only free and legal material. All text in this app is our own words. Where facts or
    numbers come from a source, that source is free to read and is named here. No copied text, photos or map tiles. */
 Book.add({
   id: 'credits', title: 'Credits and sources', icon: '📚', sub: 'Where the facts come from', hidden: true,
@@ -1946,14 +1949,14 @@ Book.add({
       body: '<ul><li><b>USDA Complete Guide to Home Canning</b> (2015, public domain) and the National Center for Home Food Preservation: canning methods and times.</li>' +
         '<li><b>Food Standards Australia New Zealand (FSANZ)</b> and the <b>Food Safety Information Council</b>: the 2-hour/4-hour rule, temperatures, power cuts.</li>' +
         '<li><b>State agriculture departments</b> (NSW DPI, Agriculture Victoria, Qld DAF, WA DPIRD): poultry, livestock, bees, PIC and NLIS rules, gardening by climate.</li>' +
-        '<li><b>Survive Offline v4.20</b> (zac\'s own app): self-reliance levels, food store calculator, tips, grow and keep-food guides were moved into this app.</li></ul>' },
+        '<li><b>Survive Offline v4.20</b> (companion app): self-reliance levels, food store calculator, tips, grow and keep-food guides were moved into this app.</li></ul>' },
     { id: 'nature', icon: '🌿', t: 'Plants, animals and fungi', k: 'sources ala atlas living australia',
       body: '<ul><li><b>Wikimedia Commons</b> (commons.wikimedia.org): the photos in the Picture guide, only public domain, CC0 or CC BY, each credited under the photo and in Picture guide &gt; Photo credits.</li><li><b>Atlas of Living Australia</b> (ala.org.au, open data, CC BY): names, where species live.</li>' +
         '<li><b>Australian state herbaria and museums</b> (for example the Australian Museum, Queensland Museum): dangerous animals.</li>' +
         '<li><b>Australian Venom Research Unit</b> (University of Melbourne) public information.</li>' +
         '<li><b>Aboriginal and Torres Strait Islander knowledge</b>: only facts that are already published and widely known are mentioned, with credit to the books they come from. This app does not record cultural knowledge. For more, read: Jennifer Isaacs, <i>Bush Food: Aboriginal Food and Herbal Medicine</i> (1987); Tim Low, <i>Wild Food Plants of Australia</i> (1988) and <i>Bush Medicine</i> (1990). Respect Country: ask Traditional Owners before collecting on their land.</li></ul>' },
     { id: 'licence', icon: '⚖️', t: 'Licence and disclaimer', k: 'licence disclaimer legal',
-      body: '<p>Text and drawings: made for zac\'s Survival Knowledge apps. Facts from the sources above are used under their free terms (public domain US government works; Australian government material under CC BY 4.0 where stated; open data under CC BY with credit).</p>' +
+      body: '<p>Text and drawings: made for the Survival Knowledge apps. Facts from the sources above are used under their free terms (public domain US government works; Australian government material under CC BY 4.0 where stated; open data under CC BY with credit).</p>' +
         '<p>This app is general information, not medical, legal or professional advice. Laws and licences change and differ between states: always check the official site. In an emergency call 000.</p>' }
   ]
 });
@@ -2100,9 +2103,11 @@ SKDeep.add = function (bid, after, ch) {
 <h3>Chlorine: getting the dose right</h3>
 <p>Liquid bleach loses strength with age: roughly a fifth of its chlorine each year at room temperature, faster in heat. Bleach more than a year old may need double the dose. That is why the smell test matters: after 30 minutes the water should have a faint swimming-pool smell. No smell means not enough chlorine.</p>
 <table><tr><th>Bleach strength on the label</th><th>Drops per litre, clear water</th><th>Per 20 L</th></tr>
-<tr><td>4 to 5%</td><td>2 to 3</td><td>2.5 mL (half a teaspoon)</td></tr>
-<tr><td>6%</td><td>2</td><td>2 mL</td></tr>
-<tr><td>8.25%</td><td>1 to 2</td><td>1.5 mL</td></tr></table>
+<tr><td>4%</td><td>2 drops</td><td>2.0 mL</td></tr>
+<tr><td>5%</td><td>1 drop</td><td>1.6 mL</td></tr>
+<tr><td>6%</td><td>1 drop</td><td>1.3 mL</td></tr>
+<tr><td>8.25%</td><td>1 drop per 2 L (treat at least 2 L)</td><td>0.9 mL</td></tr>
+<tr><td>12.5% (liquid pool chlorine)</td><td>1 drop per 2 L (treat at least 2 L)</td><td>0.6 mL</td></tr></table>
 <ul><li>Double the dose for cloudy, coloured or very cold water.</li>
 <li>Wait 30 minutes at 25 °C, 1 hour at 15 °C, or 2 hours at 5 °C.</li>
 <li>Chlorine works poorly above pH 8 (some bore water). Use a longer wait or boil instead.</li>
@@ -2216,7 +2221,7 @@ SKDeep.add = function (bid, after, ch) {
 <ol><li>Wash with dish soap and a clean brush or by rolling with a few litres inside. Rinse until no suds.</li>
 <li>Sanitise: 1 teaspoon of plain bleach per litre of water, enough to wet every surface. Roll or slosh for a minute, then drain. No need to rinse.</li>
 <li>Fill with a clean food-grade hose (drinking-water hose is usually blue or white; green garden hose adds taste and lead). Run the hose for a minute first.</li>
-<li>If the water is not chlorinated town water, add plain unscented household bleach (4 to 5%): 5 mL for every 30 L. That is about 35 mL for 200 L or 165 mL for 1,000 L.</li>
+<li>If the water is not chlorinated town water, add plain unscented household bleach (4 to 5%): 3 mL for every 30 L (about 4 mg/L, within the 5 mg/L NHMRC guideline). That is about 20 mL for 200 L or 100 mL for 1,000 L (up to 125 mL per 1,000 L max for 4% bleach).</li>
 <li>Seal, label with the date and the source, and keep the opening covered.</li></ol>
 <h3>Getting water out without dirtying it</h3>
 <ul><li>A tap at the bottom is best. Next best is a hand drum pump kept only for water.</li>
@@ -2450,7 +2455,7 @@ SKDeep.add = function (bid, after, ch) {
 <li>Grow thirsty crops (leafy greens, corn) close to the water and tough ones (pumpkin, sweet potato, cowpea, sorghum) further out.</li></ul>
 <h3>If water runs short mid-season</h3>
 <p>Do not spread it thin over everything: every plant then fails. Choose the crops closest to harvest and the staples that store, water them properly, and let the rest go.</p>`,
-    scale: { 1: '<p>Two wicking beds and a few buried pots on washing water can grow one person\'s greens. Staples need rain-fed ground or a real supply.</p>',
+    scale: { 1: '<p>Two wicking beds and a few buried pots watered from rainwater or a clean supply can grow one person\'s greens (never use washing water on food crops). Staples need rain-fed ground or a real supply.</p>',
       10: '<p>About 2,000 to 4,000 m² of garden. Plan on 10,000 to 20,000 L a day in midsummer from a dam, creek or bore, delivered by gravity drip.</p>',
       70: '<p>Two to three hectares of mixed crops. This is farming: site it below a dam or beside a reliable creek, use furrow or drip irrigation, and grow rain-fed staples in the wet season to cut the load.</p>' },
     src: 'FAO Irrigation and Drainage Paper 56 (crop water requirements); state agriculture department home garden and irrigation guides; Practical Action technical brief on micro-irrigation'
@@ -4604,7 +4609,7 @@ SKDeep.add = function (bid, after, ch) {
 
 /* ---- deepen/plants_deep.js ---- */
 /* plants_deep.js (SK Pro, 18 Nov 2026): in-depth layer for "Edible plants A to Z" in SK Food, Water & Health.
-   zac dropped all photos, so identification now rests on words. Four long chapters go first in the book
+   owner dropped all photos, so identification now rests on words. Four long chapters go first in the book
    (identifying with no pictures, the deadly look-alikes, wild mushrooms, which wild plants actually feed you),
    and the most useful species get a worked "in depth" section. Written in our own words. Sources named per chapter. */
 (function () {
@@ -4871,7 +4876,7 @@ SKDeep.add = function (bid, after, ch) {
 })();
 
 /* ---- deepen/merge2.js ---- */
-/* merge2.js (SK Pro, 18 Nov 2026): zac wants no thin cards. The 105 edible animal cards and 176 plant cards are
+/* merge2.js (SK Pro, 18 Nov 2026): owner wants no thin cards. The 105 edible animal cards and 176 plant cards are
    joined into family field guides (every species kept as its own section with its table), each with a new opening
    and an in-depth section on finding, preparing, keeping and staying safe. Farm-animal stubs that only said
    "see Livestock" are dropped. Fungi from both books go into one fungi guide. Old links are pointed at the new guide. */
@@ -5095,7 +5100,7 @@ SKDeep.add = function (bid, after, ch) {
 })();
 
 /* ---- deepen/cards2.js ---- */
-/* cards2.js (SK Pro, 18 Nov 2026): zac wants every guide laid out like the first aid cards: red danger line where
+/* cards2.js (SK Pro, 18 Nov 2026): owner wants every guide laid out like the first aid cards: red danger line where
    it matters, numbered "do this" steps and a "Do not" box at the top, then the full guide below. Facts here repeat
    what the full guide below says and its named sources. */
 (function () {
@@ -7444,7 +7449,7 @@ SKDeep.add = function (bid, after, ch) {
 
 /* ---- deepen/v3_found2.js ---- */
 /* v3_found2.js (SK Pro v3, 19 Nov 2026): "What have you found?" walk-throughs for Food, Water & Health.
-   zac 19 Nov: every app gets a start page of real situations, each a full walk-through from what you see to what you do,
+   owner 19 Nov: every app gets a start page of real situations, each a full walk-through from what you see to what you do,
    linked to the deep guides. Book goes first on the shelf. Our own words; doses only by link to named sources. */
 (function () {
   if (!window.Book || !window.SKDeep || !SKDeep.rewrite) return;
@@ -7672,7 +7677,7 @@ SKDeep.add = function (bid, after, ch) {
 
 /* ---- deepen/v3_stock2.js ---- */
 /* v3_stock2.js (SK Pro v3, 19 Nov 2026): animal and crop pages built like the vehicle model pages
-   (zac 19 Nov: "make it the same as the vehicle one with how in depth it goes with the detail and how useable it is and
+   (owner 19 Nov: "make it the same as the vehicle one with how in depth it goes with the detail and how useable it is and
    how real world it is"). Each page: which one is it, take it over today, what goes wrong (sign > check > fix),
    the numbers (water, feed, spacing, days, yield), keep it going for years. Our own words. Figures are the common
    Australian state agriculture department figures; where a farm differs, read it off the animals and the paddock. */
@@ -7956,7 +7961,7 @@ ${VET}
 })();
 
 /* ---- search2.js (SK Pro v3, 19 Nov 2026) ----
-   zac: "you would look up all problems or issues and how to resolve and fix it should come up or something close to it".
+   owner: "you would look up all problems or issues and how to resolve and fix it should come up or something close to it".
    Replaces Book.search / Book.searchIndex with a problem-first search:
    - small words ("how do i get a") are ignored; a typed year (2007) helps but is never required
    - words are stemmed (starting = start = started) and joined/split forms match (tooth ache = toothache)
@@ -8110,4 +8115,106 @@ ${VET}
     delete b.cover; delete b.img;
     b.chapters.forEach(function (c) { if (c.body) c.body = c.body.replace(/<p class="noprint"><a class="btn tonal" href="(survive|hunt)\.html[^"]*">[^<]*(Open with pictures|Photos, calls)[^<]*<\/a><\/p>/g, ''); c.body = strip(c.body); delete c.img; delete c.photo; });
   });
+})();
+/* ---- medical search safety v3 (plain-English + look-alike guard ported from app1) ---- */
+(function () {
+  if (!window.Book || !Book.search || !Book.searchIndex) return;
+  var NON_HUMAN_HEAT_RE = /\b(bab(?:y|ies)|infants?|newborns?|bubs?|dogs?|cats?|pets?|cars?|engines?|motors?|generators?|greenhouses?|compost|soil|goats?|sheep|cows?|cattle|horses?|chickens?|chooks?|livestock|animals?|meat|fridges?|ovens?|kilns?)\b/i;
+  function normMed(q) {
+    var s = String(q || '');
+    if (!NON_HUMAN_HEAT_RE.test(s)) {
+      s = s.replace(/\btoo\s+cold\b/gi, 'hypothermia')
+           .replace(/\btoo\s+hot\b/gi, 'heatstroke')
+           .replace(/\boverheating\b/gi, 'heatstroke');
+    }
+    s = s.replace(/\bgrey\s+water\b/gi, 'greywater');
+    var M = {
+      hyperthermia: 'heatstroke', hyperthermic: 'heatstroke',
+      hypoglycemia: 'hypoglycaemia', hypoglycaemic: 'hypoglycaemia', hypoglycemic: 'hypoglycaemia',
+      hyperglycemia: 'hyperglycaemia', hyperglycemic: 'hyperglycaemia'
+    };
+    return s.replace(/[a-z]+/gi, function (w) { return M[w.toLowerCase()] || w; });
+  }
+  function skNear(q) {
+    var P = [['hypothermia', 'hypothermic', 'hyperthermia', 'hyperthermic'], ['hypoglycaemia', 'hypoglycemia', 'hypoglycaemic', 'hypoglycemic', 'hyperglycaemia', 'hyperglycemia', 'hyperglycaemic', 'hyperglycemic']];
+    function gap(a, b) {
+      var d = [], i, j, m = 99;
+      for (i = 0; i <= a.length; i++) d[i] = [i];
+      for (j = 0; j <= b.length; j++) d[0][j] = j;
+      for (i = 1; i <= a.length; i++) for (j = 1; j <= b.length; j++) {
+        d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+      }
+      for (j = 6; j <= b.length; j++) m = Math.min(m, d[a.length][j]);
+      return [d[a.length][b.length], m];
+    }
+    function pick(w, last) {
+      if (w.length < 6 || /^hyp(o|er)(thesi|theti|thyro|thala|derm(?!ia)|calc|uric|lact|xa?em|a?em)/.test(w)) return null;
+      var best = null, bm = 99;
+      P.forEach(function (p) {
+        var h = p.length / 2, lo = [99, 99], hi = [99, 99], at = w[0] === 'h';
+        p.forEach(function (t, i) { var g = gap(w, t), s = i < h ? lo : hi; s[0] = Math.min(s[0], g[0]); s[1] = Math.min(s[1], g[1]); });
+        var k = w.length >= 8 && Math.min(lo[0], hi[0]) <= (w.length >= 10 && at ? 3 : 2) ? 0 : last && at && Math.min(lo[1], hi[1]) <= (w.length >= 8 ? 1 : 0) ? 1 : -1;
+        if (k < 0) return;
+        var a = lo[k], b = hi[k]; if (Math.min(a, b) >= bm) return; bm = Math.min(a, b);
+        if (a === b && /^hyp[er]/.test(w)) a++;
+        best = a <= b ? [p[0], p[h], b - a < 2] : [p[h], p[0], a - b < 2];
+      });
+      return best;
+    }
+    function right(w) { return P.some(function (p) { return w === p[0] || w === p[p.length / 2]; }); }
+    var ws = String(q || '').toLowerCase().replace(/[^a-z0-9'\u2019\u00c0-\uffff]+/g, ' ').trim().split(' '), one = [], two = [], lead = [], fixed = false, both = false, i, j, r;
+    function add(w) { if (lead.indexOf(w) < 0) lead.push(w); }
+    for (i = 0; i < ws.length; i++) {
+      j = i + 1 < ws.length && /^h[a-z]{2,5}$/.test(ws[i]) ? pick(ws[i] + ws[i + 1], i + 2 === ws.length) : null;
+      r = j || pick(ws[i], i === ws.length - 1);
+      if (!r) { one.push(ws[i]); two.push(ws[i]); continue; }
+      add(r[0]); if (!j && right(ws[i])) { one.push(ws[i]); two.push(ws[i]); continue; }
+      if (j) i++; fixed = true; one.push(r[0]); two.push(r[2] ? r[1] : r[0]); if (r[2]) { both = true; add(r[1]); }
+    }
+    if (!fixed && (!lead.length || one.length < 2)) return null;
+    return { q: both ? [one.join(' '), two.join(' ')] : [fixed ? one.join(' ') : q], lead: lead, fixed: fixed };
+  }
+  var skNearNote = { hypothermia: ' (too cold)', hyperthermia: ' (too hot)', hypoglycaemia: ' (low blood sugar)', hyperglycaemia: ' (high blood sugar)' };
+  function pinFirstAid(rawQ, out) {
+    var q = String(rawQ || '').trim().toLowerCase();
+    var target = null;
+    if (/\b(choking|choke)\b/.test(q) && /\b(dogs?|cats?|pets?|horses?|goats?|sheep|cows?|cattle|animals?|chickens?|chooks?|birds?)\b/.test(q)) target = ['animals', 'vet'];
+    else if (/\b(choking|choke)\b/.test(q) && !/\b(engines?|carburett?ors?|motors?|mowers?|chainsaws?)\b/.test(q)) target = ['medicine', 'firstaid'];
+    else if (/\bfood\s+poison(?:ing|ed)?\b/.test(q)) target = ['medicine', 'gastro'];
+    else if (/\bpoison(?:ing|ed|s)?\b/.test(q) && !/\b(pests?|gardens?|plants?|mushrooms?|snakes?|spiders?|ivy|weeds?|sprays?|crops?|blood|food|carbon|monoxide|co|fish|shellfish|dogs?|cats?|animals?|livestock|goats?|sheep|cattle|horses?|poultry|chickens?)\b/.test(q)) target = ['medicine', 'firstaid'];
+    else if (/\btourniquet\b/.test(q)) target = ['medicine', 'wounds'];
+    else if (/\b(heavy|severe|bad|uncontrolled)\s+bleed(?:ing)?\b/.test(q) && !/\b(preg\w*|birth|labour|labor|period|menstrua\w*)\b/.test(q)) target = ['medicine', 'wounds'];
+    else if (/\b(heatstroke|hyperthermia|hyperthermic|overheating|too\s+hot|too\s+cold|hypothermia|hypothermic)\b/.test(q) && !NON_HUMAN_HEAT_RE.test(q)) target = ['medicine', 'heatcold'];
+    else if (/\b(hypoglycaemi\w*|hypoglycemi\w*|hyperglycaemi\w*|hyperglycemi\w*)\b/.test(q)) target = ['medicine', 'sudden'];
+    if (!target || !window.Book) return out;
+    var bk = Book.get(target[0]);
+    var ch = bk && bk.chapters.filter(function (c) { return c.id === target[1]; })[0];
+    if (!ch) return out;
+    var topScore = out.length ? out[0].score + 10 : 100;
+    var key = target[0] + '/' + target[1];
+    return [{ score: topScore, book: bk, ch: ch, snip: ch.t }].concat(out.filter(function (x) { return (x.book.id + '/' + x.ch.id) !== key; })).slice(0, 40);
+  }
+  function both(find, q) {
+    var n = skNear(q);
+    if (!n) return pinFirstAid(q, find(normMed(q)));
+    var out = [], top = 0, seen = {};
+    n.q.forEach(function (z) { out = out.concat(find(normMed(z))); });
+    out.forEach(function (x) { top = Math.max(top, x.score); });
+    n.lead.forEach(function (w, i) {
+      var x = find(normMed(w))[0];
+      if (x) {
+        x.score = top + n.lead.length - i;
+        if (n.lead.length > 1 && skNearNote[w] && x.ch.t.indexOf(skNearNote[w]) < 0) {
+          var c = Object.create(x.ch); c.t = x.ch.t + skNearNote[w]; x.ch = c;
+        }
+        out.push(x);
+      }
+    });
+    out.sort(function (x, y) { return y.score - x.score; });
+    return pinFirstAid(q, out.filter(function (x) { var k = x.book.id + '/' + x.ch.id; return seen[k] ? false : (seen[k] = true); }).slice(0, 40));
+  }
+  var s = Book.search, x = Book.searchIndex;
+  Book.search = function (q) { return both(s, q); };
+  Book.searchIndex = function (i, q) { return both(function (z) { return x(i, z); }, q); };
 })();

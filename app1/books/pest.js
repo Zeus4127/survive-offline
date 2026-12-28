@@ -46,7 +46,8 @@ Book.add({
         '<li><b>Dog ate a bait?</b> There is no antidote to 1080. Get to a vet immediately; making the dog vomit early is its best chance. Signs: vomiting, running wildly, howling, fits.</li>' +
         '<li>PAPP baits have an antidote vets can give if they act very fast.</li>' +
         '<li>Feral pig baits (for example sodium nitrite bait in a pig-only feeder) are for authorised use only.</li>' +
-        '<li>Do not eat meat from animals that may have eaten baits, and never feed it to dogs.</li></ul>' },
+        '<li>Do not eat meat from animals that may have eaten baits, and never feed it to dogs.</li>' +
+        '<li><b>Human exposure or suspected poisoning:</b> Call Poisons Information Centre on 13 11 26 (AU) or 0800 764 766 (NZ), or in a life-threatening emergency call 000 (AU) or 111 (NZ).</li></ul>' },
     { id: 'cats', icon: '🐈', t: 'Feral cats', k: 'feral cat trap shoot control wildlife',
       body: '<ul><li>Feral cats kill millions of native animals every night. Control them where they threaten wildlife, around farm sheds and near nesting areas.</li>' +
         '<li>Cage traps baited with fish or chicken work best in cooler months, when food is short.</li>' +

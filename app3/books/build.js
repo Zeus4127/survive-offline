@@ -14,7 +14,7 @@ body: `<h3>Choosing the site</h3>
 <li>Toilets: about one for every 10 to 15 people, well away from water (see <a href="#build/toilet">Toilets</a>).</li>
 <li>A shared kitchen and dining shelter with a fire-safe cooking area; food stores up off the ground and rodent-proof.</li>
 <li>A workshop and tool store, a fuel store well away from sleeping areas, a first aid point.</li>
-<li>Wash area with grey water going to a garden or soak pit, never straight to a creek.</li></ul>
+<li>Wash area with grey water going to an ornamental garden (never vegetables, fruit, herbs or edible greens) or soak pit, never straight to a creek.</li></ul>
 <div class="law">Living on land, even in sheds, caravans or huts, is controlled by council planning rules. Check with your local council before you build. See <a href="books.html#pro/permits">Permits and approvals</a>.</div>
 <div data-list="siteplan"></div>` },
 { id: 'tools', icon: '🪚', t: 'Tools, measuring and setting out', k: 'hand tools saw chisel plane sharpening square 3 4 5 level string line measuring',

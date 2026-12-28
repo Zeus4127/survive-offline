@@ -1,5 +1,5 @@
 /* Pantry and cooking: store, cook without power, bread, nutrition, little-known tips (water/food/garden/health tips moved
-   from zac's Survive Offline v4.20). Own words. */
+   from the companion Survive Offline v4.20). Own words. */
 Book.add({
   id: 'pantry', title: 'Pantry and cooking', icon: '🥫', sub: 'Book 5', tile: 'A pantry that rotates, cooking without power, bread from scratch, staying healthy on stored food.',
   intro: 'Store what you eat, and eat what you store. A pantry you never touch is wasted money and a nasty shock to your gut when you finally need it. This book covers building the pantry, cooking when the power is out, and not getting sick on a stored-food diet.',

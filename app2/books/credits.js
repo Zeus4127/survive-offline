@@ -1,4 +1,4 @@
-/* Credits and sources. zac's rule: only free and legal material. All text in this app is our own words. Where facts or
+/* Credits and sources. Project rule: only free and legal material. All text in this app is our own words. Where facts or
    numbers come from a source, that source is free to read and is named here. No copied text, photos or map tiles. */
 Book.add({
   id: 'credits', title: 'Credits and sources', icon: '📚', sub: 'Where the facts come from', hidden: true,
@@ -23,14 +23,14 @@ Book.add({
       body: '<ul><li><b>USDA Complete Guide to Home Canning</b> (2015, public domain) and the National Center for Home Food Preservation: canning methods and times.</li>' +
         '<li><b>Food Standards Australia New Zealand (FSANZ)</b> and the <b>Food Safety Information Council</b>: the 2-hour/4-hour rule, temperatures, power cuts.</li>' +
         '<li><b>State agriculture departments</b> (NSW DPI, Agriculture Victoria, Qld DAF, WA DPIRD): poultry, livestock, bees, PIC and NLIS rules, gardening by climate.</li>' +
-        '<li><b>Survive Offline v4.20</b> (zac\'s own app): self-reliance levels, food store calculator, tips, grow and keep-food guides were moved into this app.</li></ul>' },
+        '<li><b>Survive Offline v4.20</b> (companion app): self-reliance levels, food store calculator, tips, grow and keep-food guides were moved into this app.</li></ul>' },
     { id: 'nature', icon: '🌿', t: 'Plants, animals and fungi', k: 'sources ala atlas living australia',
       body: '<ul><li><b>Wikimedia Commons</b> (commons.wikimedia.org): the photos in the Picture guide, only public domain, CC0 or CC BY, each credited under the photo and in Picture guide &gt; Photo credits.</li><li><b>Atlas of Living Australia</b> (ala.org.au, open data, CC BY): names, where species live.</li>' +
         '<li><b>Australian state herbaria and museums</b> (for example the Australian Museum, Queensland Museum): dangerous animals.</li>' +
         '<li><b>Australian Venom Research Unit</b> (University of Melbourne) public information.</li>' +
         '<li><b>Aboriginal and Torres Strait Islander knowledge</b>: only facts that are already published and widely known are mentioned, with credit to the books they come from. This app does not record cultural knowledge. For more, read: Jennifer Isaacs, <i>Bush Food: Aboriginal Food and Herbal Medicine</i> (1987); Tim Low, <i>Wild Food Plants of Australia</i> (1988) and <i>Bush Medicine</i> (1990). Respect Country: ask Traditional Owners before collecting on their land.</li></ul>' },
     { id: 'licence', icon: '⚖️', t: 'Licence and disclaimer', k: 'licence disclaimer legal',
-      body: '<p>Text and drawings: made for zac\'s Survival Knowledge apps. Facts from the sources above are used under their free terms (public domain US government works; Australian government material under CC BY 4.0 where stated; open data under CC BY with credit).</p>' +
+      body: '<p>Text and drawings: made for the Survival Knowledge apps. Facts from the sources above are used under their free terms (public domain US government works; Australian government material under CC BY 4.0 where stated; open data under CC BY with credit).</p>' +
         '<p>This app is general information, not medical, legal or professional advice. Laws and licences change and differ between states: always check the official site. In an emergency call 000.</p>' }
   ]
 });

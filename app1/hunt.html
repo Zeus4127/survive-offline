@@ -3408,7 +3408,7 @@ var Astro = (function () {
 /* today.js (v0.6): the Wavessa-style shell for Hunter's Handbook.
    - Today screen (#/home): greeting, state, solunar ring, sun and moon times, best periods, in season now,
      "before you go" check, this week from the log, quick actions.
-   - Look and feel sheet: Light / Dark / Match phone, plus 5 styles (no purple or pink, per zac's rules).
+   - Look and feel sheet: Light / Dark / Match phone, plus 5 styles (no purple or pink, per project rules).
    - Line-icon tab bar: Today, Animals, Can I?, Caller, Log. */
 var ICON = {
   today: '<path d="M12 4V2M12 22v-2M4 12H2M22 12h-2M5.6 5.6 4.2 4.2M19.8 19.8l-1.4-1.4M5.6 18.4l-1.4 1.4M19.8 4.2l-1.4 1.4"/><circle cx="12" cy="12" r="4.5"/>',
@@ -3683,7 +3683,7 @@ function deEmoji(root) {
 
 /* Map marks: a round badge with the line icon inside, drawn on the map canvas. */
 var MARK_ICON = { car: ['car', '#1f6feb'], stand: ['stand', '#8a5a2b'], seen: ['binoculars', '#2e7d32'], shot: ['target', '#c62828'], hit: ['drop', '#b71c1c'],
-  down: ['flag', '#6a1b9a'], camp: ['tent', '#ef6c00'], water: ['drop', '#0277bd'], other: ['pin', '#455a64'], log: ['log', '#37474f'] };
+  down: ['flag', '#d97706'], camp: ['tent', '#ef6c00'], water: ['drop', '#0277bd'], other: ['pin', '#455a64'], log: ['log', '#37474f'] };
 var _p2d = {};
 function iconPaths(name) {
   if (_p2d[name]) return _p2d[name];
@@ -4251,7 +4251,7 @@ window.svPacks = { list: [{ id: 'trails_au', title: 'Australia', short: 'Austral
 window.svPackPing = function () {};
 window.svMapBase = 'maps/';
 
-/* map_trails.js: copied unchanged from Survive Offline v4.6 src/trailmap.js (zac's own app). */
+/* map_trails.js: copied unchanged from Survive Offline v4.6 src/trailmap.js (project own app). */
 /* Detailed trail and topo layer for the offline map, from the optional trails_* packs (OpenStreetMap, ODbL).
    Each pack: index.js -> svTrailIndex({id,name,date,cs,q,cells,credit}), c/<x>_<y>.js -> svTrailCell("<id>/<x>_<y>",{l,a,p,n}).
    Cells are 0.5 degrees; coordinates are 1e-5 degree steps from the cell's south-west corner, delta-encoded.
@@ -4310,7 +4310,7 @@ function near(me,cb){var out=[];if(!on())return out;var d=0.5;cellsIn(me.lon-d,m
 function credits(){return Object.keys(IDX).map(function(k){var d=IDX[k];return d.name+' ('+d.date+')'}).join(', ')}
 return {on:on,draw:draw,near:near,POI:POI,credits:credits,setRedraw:function(f){red=f},scan:scan}})();
 
-/* map_base.js: copied from Survive Offline v4.6 src/maps.js (zac's own app). Changes for Hunter's Handbook:
+/* map_base.js: copied from Survive Offline v4.6 src/maps.js (project own app). Changes for Hunter's Handbook:
    light/dark check uses the html.dark class, waypoints draw their own icon, and window.mapOverlay draws the track, vehicle and log spots. */
 /* Offline map: land, roads, rivers, railways, borders, towns and airports from Natural Earth (public domain),
    with your GPS position, saved places and the nearest towns. No internet. Data is in maps/ (world.js + c/<x>_<y>.js,
