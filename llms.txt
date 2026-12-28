@@ -1,0 +1,42 @@
+# Survive Offline
+
+> Survive Offline is a 100% offline-first Australian and New Zealand (AU+NZ) preparedness, first aid, bushcraft, and wildlife reference system available today as a live Web PWA (with AU/NZ country picker, 12-chapter NZ guide, wildlife media, Field Dark/Daylight/Night Red modes, and NHMRC bleach water-dosing guidance) and Standard Android app (v4.23, ~414 MB). Five dedicated 1 GB+ Big offline Android apps (v3.0.6) are coming soon and not released yet.
+
+- **Status:** Live (Web PWA + Standard Android)
+- **Canonical URL:** https://zeus4127.github.io/survive-offline/ (Live GitHub Pages offline PWA + Standard Android APK (v4.23); 5 Big Android apps coming soon, not released yet)
+- **Location / Region:** Australia & New Zealand (AU+NZ edition; metric units)
+- **Audience:** Australian and New Zealand households, travellers, campers, rural residents, and emergency-preparedness planners needing offline reference guides without mobile reception.
+- **Facts Verified:** 2026-12-29
+
+## Verified Key Facts
+
+- Available live today: 100% offline-first Web PWA and Standard Android App (v4.23, ~414 MB on GitHub Releases).
+- Coming soon (not released yet): 5 dedicated 1 GB+ Big offline Android apps (v3.0.6: Survive & Hunt, Food Water & Health, Machines Power & Build, People & Groups, and Rebuild Library).
+- Live Web PWA includes an AU/NZ country picker, a 12-chapter New Zealand guide, offline wildlife media, and NHMRC bleach water-dosing guidance.
+- Built for Australia and New Zealand with metric units and official emergency numbers: AU 000 / 112, Poisons 13 11 26, SES 132 500; NZ 111 / 112, Poisons 0800 764 766.
+- High-contrast Field Dark, Sun-Glare Daylight, and Night-Vision Red display modes designed for outdoor and low-light readability.
+- Built for Australia and New Zealand with official emergency numbers (000 / 111) and offline-first guides; general information only, not medical or legal advice.
+
+## Live Web PWA
+
+- [Survive Offline Web PWA](https://zeus4127.github.io/survive-offline/): Live offline-capable AU+NZ preparedness, first aid, wildlife, and emergency-number web app.
+
+## Common Questions (Plain-English Summary)
+
+- **Does Survive Offline work completely without mobile signal or Wi-Fi?** Yes. Both the live Web PWA (once cached) and the Standard Android app (v4.23) are built offline-first so guides, checklists, and references open in Airplane Mode without network access.
+- **Is Survive Offline tailored for Australia and New Zealand?** Yes. The live Web PWA includes an AU/NZ country picker, a 12-chapter New Zealand guide, metric units, NHMRC bleach water-dosing guidance, and official AU (000 / 112, Poisons 13 11 26, SES 132 500) and NZ (111 / 112, Poisons 0800 764 766) emergency numbers.
+- **Which Survive Offline apps are available today and which are coming soon?** Available today: the live Web PWA and the Standard Android app (v4.23, ~414 MB via GitHub Releases). Coming soon and not released yet: the 5 Big offline Android apps (v3.0.6: Survive & Hunt, Food Water & Health, Machines Power & Build, People & Groups, and Rebuild Library, each over 1 GB and under 4 GB).
+- **What display modes does Survive Offline support outdoors and at night?** The live site includes Field Dark, Sun-Glare Daylight, and Night-Vision Red display modes for readable high-contrast viewing in bright sunlight or low-light conditions.
+
+## Boundaries & Honest Disclosures
+
+- General information only — does NOT provide medical or legal advice and does NOT replace calling emergency services (000 in Australia, 111 in New Zealand, or 112 mobile) or qualified medical professionals.
+- The 5 Big offline Android apps (v3.0.6) are coming soon and are NOT released yet — only the Web PWA and Standard Android app (v4.23) are available today.
+- Does NOT require an internet connection, account login, or cloud subscription after installation.
+- Does NOT ship US-only 911 instructions or imperial-only measurements inside AU+NZ builds.
+
+## Optional
+
+- [Full Plain-English AI Reference (llms-full.txt)](./llms-full.txt): Complete verified Q&A, boundaries, and structured facts for Survive Offline.
+- Structured Schema.org JSON-LD is embedded inline inside the site's HTML pages (zero fabricated ratings).
+- Crawler policy (`robots.txt`) applies at a custom domain root once moved off the `github.io` subfolder.

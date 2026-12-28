@@ -11,6 +11,79 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="hub.css">
 <script src="site.js"></script><script src="country.js"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://zeus4127.github.io/survive-offline#entity",
+      "name": "Survive Offline",
+      "description": "Survive Offline is a 100% offline-first Australian and New Zealand (AU+NZ) preparedness, first aid, bushcraft, and wildlife reference system available today as a live Web PWA (with AU/NZ country picker, 12-chapter NZ guide, wildlife media, Field Dark/Daylight/Night Red modes, and NHMRC bleach water-dosing guidance) and Standard Android app (v4.23, ~414 MB). Five dedicated 1 GB+ Big offline Android apps (v3.0.6) are coming soon and not released yet.",
+      "url": "https://zeus4127.github.io/survive-offline/",
+      "applicationCategory": "ReferenceApplication",
+      "operatingSystem": "Web PWA, Android",
+      "softwareVersion": "4.23",
+      "isAccessibleForFree": true,
+      "inLanguage": "en-AU",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "AUD",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://zeus4127.github.io/survive-offline#faq",
+      "name": "Survive Offline — Frequently Asked Questions",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does Survive Offline work completely without mobile signal or Wi-Fi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Both the live Web PWA (once cached) and the Standard Android app (v4.23) are built offline-first so guides, checklists, and references open in Airplane Mode without network access."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Survive Offline tailored for Australia and New Zealand?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The live Web PWA includes an AU/NZ country picker, a 12-chapter New Zealand guide, metric units, NHMRC bleach water-dosing guidance, and official AU (000 / 112, Poisons 13 11 26, SES 132 500) and NZ (111 / 112, Poisons 0800 764 766) emergency numbers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which Survive Offline apps are available today and which are coming soon?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Available today: the live Web PWA and the Standard Android app (v4.23, ~414 MB via GitHub Releases). Coming soon and not released yet: the 5 Big offline Android apps (v3.0.6: Survive & Hunt, Food Water & Health, Machines Power & Build, People & Groups, and Rebuild Library, each over 1 GB and under 4 GB)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What display modes does Survive Offline support outdoors and at night?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The live site includes Field Dark, Sun-Glare Daylight, and Night-Vision Red display modes for readable high-contrast viewing in bright sunlight or low-light conditions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Survive Offline provide medical or legal advice?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Built for Australia and New Zealand with official emergency numbers (000 / 111) and offline-first guides; general information only, not medical or legal advice. Always call 000 (AU), 111 (NZ), or 112 whenever emergency services are reachable."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <header class="bar">
