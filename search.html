@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B1215">
+<title>Search · Survive Offline</title>
+<meta name="description" content="Search emergency cards and all five Survive Offline books. Works with no signal. Spelling mistakes are fine.">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<script>try{document.documentElement.setAttribute('data-sk-theme',localStorage.getItem('sk.hub.theme')||'dark')}catch(e){}</script>
+<link rel="stylesheet" href="hub.css"><link rel="stylesheet" href="emergency-now.css">
+<script src="site.js"></script><script src="country.js"></script>
+</head>
+<body class="searchpage">
+<header class="bar"><a class="brand" href="index.html"><span class="logo"><img src="icon-192.png" alt="" width="32" height="32"></span><span>Survive Offline</span></a><span id="net" class="net" role="status"><span class="dot"></span><span id="netTxt">Online</span></span></header>
+<main>
+<h1 class="vh">Search all five books</h1>
+<form class="search" id="sf" role="search" action="search.html"><i class="ski" data-i="search"></i><input id="q" name="q" type="search" autocomplete="off" autocapitalize="none" enterkeyhint="search" placeholder="What is happening?" aria-label="Search emergencies and all five books"><button type="submit">Search</button></form>
+<div id="em"></div>
+<p id="say" class="say" role="status"></p>
+<div id="out"></div>
+<p class="foot" id="sfoot">In an emergency call 000 in Australia, 111 in New Zealand.</p>
+</main>
+<nav class="dock" aria-label="Quick"><button type="button" class="hot-em" data-emergency-now="1"><i class="ski" data-i="alert"></i>Emergency</button><a href="index.html"><i class="ski" data-i="home"></i>Home</a><a href="index.html#books"><i class="ski" data-i="book"></i>Books</a><a href="index.html#calcs"><i class="ski" data-i="calc"></i>Calculators</a></nav>
+<script src="app1/sk-icons.js"></script><script src="emergency-now.js"></script><script src="find.js"></script>
+<script>
+(function(){
+  var NAMES={1:'Survive & Hunt',2:'Food, Water & Health',3:'Machines, Power & Build',4:'People & Groups',5:'Rebuild Library'};
+  var q=document.getElementById('q'),em=document.getElementById('em'),out=document.getElementById('out'),say=document.getElementById('say'),W=null,ready=false,id=0,want='',parts={},t=0,all=false;
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function sw(s){return window.SKC?SKC.swap(s):s}
+  function row(x){var h='<b>'+esc(sw(x.t))+'</b><small>'+esc(x.book)+(x.app>1?' · '+esc(NAMES[x.app]):'')+'</small>';
+    if(x.body)return '<details class="hit"><summary>'+h+'</summary><div class="ans">'+sw(x.body)+'</div></details>';
+    return '<a class="hit" href="'+esc(x.href)+'">'+h+(x.snip?'<span class="snip">'+esc(sw(x.snip))+'…</span>':'')+'</a>'}
+  function draw(){
+    var pin={};SKFind.hits(want).forEach(function(c){pin[c.id]=1});
+    var a=(parts[1]||[]).filter(function(x){return !pin[x.card]}),b=parts[2]||[],mix=a.concat(b).sort(function(x,y){return y.score-x.score}),n=all?60:12;
+    out.innerHTML=mix.slice(0,n).map(row).join('')+(mix.length>n?'<button type="button" class="more" id="more">Show '+(mix.length-n)+' more</button>':'');
+    if(!parts[2])say.textContent=mix.length?'Looking in the other four books…':'Looking…';
+    else say.textContent=mix.length?mix.length+' answers in all five books':(em.innerHTML?'':'Nothing found. Try one simple word, like water, burn or battery.');
+  }
+  function ask(){if(!W||!ready||!want)return;id++;parts={};W.postMessage({q:want,id:id})}
+  function boot(){if(W)return;
+    try{W=new Worker('search-worker.js')}catch(e){location.replace('app1/index.html#/search/'+encodeURIComponent(want));return}
+    W.onerror=function(){say.textContent='The books are not saved on this phone yet. The emergency cards above still work.'};
+    W.onmessage=function(e){var d=e.data;if(d.ready){ready=true;ask();return}
+      if(d.error){if(d.id===id||!ready){if(!parts[1])parts[1]=[];parts[2]=[];draw();say.textContent=ready?'Some books are not saved on this phone yet, so this list is not complete.':'The books are not saved on this phone yet. The emergency cards still work.'}return}
+      if(d.id!==id)return;parts[d.part]=d.list;draw()};
+    W.postMessage({start:1,country:window.SKC?SKC.code:'au'})}
+  if(window.SKC&&SKC.code==='nz'){var sf=document.getElementById('sfoot');if(sf)sf.textContent='Set for New Zealand. In an emergency call 111. Poisons: 0800 764 766.';}
+  /* nothing typed yet: a few things people look for */
+  function start(){var isNZ=!!(window.SKC&&SKC.code==='nz');say.textContent='People look for';out.innerHTML='<div class="links">'+['Boil water','Power out',isNZ?'Earthquake':'Snake bite','Food in the fridge','Solar','Bogged car','Start a fire','Lost'].map(function(x){return '<button type="button" class="en-btn" data-try="'+x+'">'+x+'</button>'}).join('')+'</div>'}
+  function run(now){
+    var v=q.value.trim();em.innerHTML=SKFind.html(SKFind.hits(v));
+    try{history.replaceState(null,'','search.html'+(v?'?q='+encodeURIComponent(v):''))}catch(e){}
+    clearTimeout(t);all=false;if(v.length<2){want='';id++;parts={};start();return}
+    if(v===want&&parts[2])return;want=v;say.textContent='Looking…';t=setTimeout(function(){boot();ask()},now?0:350)}
+  q.addEventListener('input',function(){run(false)});
+  document.getElementById('sf').addEventListener('submit',function(e){e.preventDefault();run(true);q.blur()});
+  out.addEventListener('click',function(e){var t=e.target.closest('[data-try]');if(t){q.value=t.getAttribute('data-try');run(true)}else if(e.target.id==='more'){all=true;draw()}});
+  function net(){var on=navigator.onLine;document.getElementById('net').classList.toggle('off',!on);document.getElementById('netTxt').textContent=on?'Online':'No signal'}
+  addEventListener('online',net);addEventListener('offline',net);net();
+  var m=/[?&]q=([^&]*)/.exec(location.search);if(m)try{q.value=decodeURIComponent(m[1].replace(/\+/g,' '))}catch(e){}
+  if(q.value)run(true);else{start();q.focus()}
+})();
+</script>
+</body>
+</html>

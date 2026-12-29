@@ -4,9 +4,10 @@
 (function () {
   var a = document.createElement('a');
   a.href = 'index.html'; a.id = 'shHome';
-  a.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7M5 10v10h14V10M10 20v-6h4v6"/></svg>';
+  a.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7M5 10v10h14V10M10 20v-6h4v6"/></svg><span>Survive &amp; Hunt</span>';
   a.setAttribute('aria-label', 'Back to Survive and Hunt home');
-  document.body.appendChild(a);
+  var hdr = document.querySelector('header');
+  if (hdr && hdr.parentNode) hdr.parentNode.insertBefore(a, hdr.nextSibling); else document.body.insertBefore(a, document.body.firstChild);
   var me = document.currentScript && document.currentScript.getAttribute('data-app');
   // in the smaller build, say which pack is missing instead of showing broken media
   var NEED = me === 'hunt' ? [[/^#\/(call|caller)/, 'calls', 'Game calls'], [/^#\/howto/, 'howto', 'Hunting how-to videos'], [/^#\/map/, 'trails_au', 'Detailed Australia maps'], [/^#\/(animal|animals|photos)/, 'photos', 'Animal photos']]

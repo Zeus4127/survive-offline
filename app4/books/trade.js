@@ -25,7 +25,7 @@ Book.add({ id: 'trade', title: 'Trading and barter', icon: '🔄', sub: 'People'
     '<tr><td>A bar of cured homemade soap</td><td>about 1 hour</td></tr><tr><td>A tray of 24 vegie seedlings</td><td>2–3 hours</td></tr>' +
     '<tr><td>Sharpening an axe or chainsaw chain</td><td>about 1 hour</td></tr><tr><td>A haircut</td><td>about 1 hour</td></tr>' +
     '<tr><td>A trailer load of split firewood</td><td>6–8 hours</td></tr><tr><td>A day of babysitting or farm work</td><td>8 hours</td></tr></table>' +
-    '<p>Adjust for scarcity: in a shortage, fuel, salt, batteries and medicines can be worth far more than their work time. Be fair anyway. Check a deal with the <a href="books.html#trade/fair">fair swap calculator</a>.</p>' },
+    '<p>Adjust for scarcity: in a shortage, fuel, salt, batteries and medicines can be worth far more than their work time. Be fair anyway. Check a deal with the <a href="books.html#trade/trade-basics">fair swap calculator</a>.</p>' },
   { id: 'market', icon: '🏪', t: 'Running a swap meet or market', k: 'swap meet market organise community',
     body: '<ul><li>Pick a safe, public, regular spot and time (Saturday morning at the hall).</li><li>Set simple rules: no weapons, no alcohol, no prescription medicines, food must be labelled with what is in it and when it was made.</li>' +
     '<li>Have a notice board for skills offered and wanted.</li><li>A couple of volunteers keep an eye on things and settle disputes.</li>' +

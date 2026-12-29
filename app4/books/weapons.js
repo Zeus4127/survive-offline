@@ -1,5 +1,5 @@
 Book.add({ id: 'weapons', title: 'Weapons through history', icon: '🏺', sub: 'History', tile: 'From stone to steel, history only', wide: true,
-  intro: 'A short history of how people hunted and fought, from stone tools to modern firearms, and how each change reshaped societies. This is history only: there are no instructions for making or modifying any weapon in this app, by design. For safe firearm handling and the licences you need, see Survive &amp; Hunt and <a href="books.html#laws/firearms">Licences and laws</a>.',
+  intro: 'A short history of how people hunted and fought, from stone tools to modern firearms, and how each change reshaped societies. This is history only: there are no instructions for making or modifying any weapon in this app, by design. For safe firearm handling and the licences you need, see Survive &amp; Hunt and <a href="books.html#laws/laws-all">Licences and laws</a>.',
   chapters: [
   { id: 'stone', icon: '🪨', t: 'Stone, wood and bone', k: 'stone age hand axe spear club prehistory',
     body: '<ul><li>The oldest known shaped stone tools are around <b>3.3 million years</b> old, from Kenya. For most of human history, the same tool cut meat, scraped hides and defended the camp.</li>' +
@@ -54,7 +54,7 @@ Book.add({ id: 'weapons', title: 'Weapons through history', icon: '🏺', sub: '
     '<li><b>Eureka Stockade</b> (1854): miners at Ballarat fought soldiers and police over licence fees and rights; it is often linked to the growth of Australian democracy.</li>' +
     '<li><b>World Wars</b>: Australians at Gallipoli and on the Western Front carried the Lee–Enfield rifle. In WWII the <b>Owen gun</b>, designed by Evelyn Owen of Wollongong, was valued for working in jungle mud.</li>' +
     '<li><b>1996</b>: after the Port Arthur massacre in Tasmania, all states and the Commonwealth agreed the <b>National Firearms Agreement</b>: licensing, registration, genuine-reason rules, safe storage, and bans on automatic and most semi-automatic long arms. A national buyback collected and destroyed roughly <b>650,000</b> firearms.</li></ul>' +
-    '<p>Today\'s licence rules: <a href="books.html#laws/firearms">Licences and laws</a>.</p>' },
+    '<p>Today\'s licence rules: <a href="books.html#laws/laws-all">Licences and laws</a>.</p>' },
   { id: 'defence', icon: '🛡️', t: 'Armour, forts and defence', k: 'armour fort wall defence trench helmet history',
     body: '<p>Every new weapon brought a defence, and every defence a new weapon:</p><ul>' +
     '<li>Shields → stronger spears and axes. Walls → siege towers and catapults. Stone castles → cannon. Angled star forts → bigger guns.</li>' +

@@ -108,7 +108,7 @@ body: `<p>Pumps move water for stock, gardens, firefighting and the house. For w
 <p>Engine care is the same as any small engine: see <a href="books.html#land/small">Small engines</a>.</p>` },
 { id: 'outage', icon: '🕯️', t: 'Power out at home: what to do', k: 'blackout power outage cut storm fallen power lines life support fridge food',
 body: `<ol>
-<li><b>Fallen power lines:</b> stay at least 8 m away (further if the ground is wet) and keep others away. Call 000 and your electricity network. Assume every fallen line is live.</li>
+<li><b>Fallen power lines:</b> stay at least 10 m away (further if the ground is wet) and keep others away. Call 000 and your electricity network. Assume every fallen line is live.</li>
 <li>Check whether it's just you: look at neighbours, the network's outage map. If only you, check your switchboard: a tripped safety switch may be the cause (turn everything off, reset, then turn on one by one to find the fault).</li>
 <li>Turn off and unplug sensitive gear so the surge when power returns doesn't hurt it. Leave one light on to know when it's back.</li>
 <li>Keep the fridge and freezer shut. A full freezer keeps food frozen for about 24 to 48 hours. For food safety see <a href="xapp:2/books.html#keep">Food, Water &amp; Health</a>.</li>

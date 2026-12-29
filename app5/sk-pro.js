@@ -53,7 +53,7 @@
 
   /* looks live in sk-looks.js (shared with the older pages) */
   var LOOKS = SKLook.LOOKS, LOOKNOTE = SKLook.NOTE, lookCols = SKLook.cols, applyLook = SKLook.apply;
-  function look() { return get('look', 'happy'); }
+  function look() { return SKLook.current(); }
   function dens(v) { if (v) set('dens', v); document.documentElement.classList.toggle('compact', get('dens', 'roomy') === 'compact'); }
   function closePop() { [].forEach.call(document.querySelectorAll('.pop,.scrim.clear'), function (x) { x.remove(); }); [].forEach.call(document.querySelectorAll('[data-looks]'), function (b) { b.classList.remove('on'); }); if (window.sheetOpen === closePop) window.sheetOpen = null; }
   function looksPop() {
@@ -100,13 +100,13 @@
     bar.innerHTML = '<button class="tb icon menu" type="button" data-menu="1" aria-label="Menu">' + ic('list', 22) + '</button>' +
       '<a class="bname" href="#/"><small>Survival Knowledge</small><b>' + esc(A.name || '') + '</b></a>' +
       '<label class="sbox">' + ic('search', 17) + '<input id="tq" type="search" placeholder="Search ' + counts().ch.toLocaleString() + ' chapters by word or topic" autocomplete="off" aria-label="Search"></label>' +
-      '<span class="sp"></span><span class="st"><i class="dot"></i>Offline ready</span><span class="st plain" id="clock"></span>' +
+      '<span class="sp"></span><span class="st"><i class="dot"></i><span data-saved="1">' + esc((window.SK_SITE && SK_SITE.savedText) || 'Offline ready') + '</span></span><span class="st plain" id="clock"></span>' +
       '<button class="tb wide" type="button" data-grp="1" aria-label="Group size">Group of <b>1</b></button>' +
       '<a class="tb icon nowide" href="#/search" aria-label="Search">' + ic('search', 18) + '</a>' +
       '<button class="tb icon nowide" type="button" data-looks="1" aria-label="Colours and display">' + ic('sun', 18) + '</button>' +
       '<button class="tb wide" type="button" data-looks="1">' + ic('sun', 15) + 'Colours</button>' +
       '<a class="tb wide" href="#/about">Help</a>' +
-      '<button class="sos" type="button" data-sos="1" aria-label="Emergency numbers and tools">' + ic('phone', 14) + 'SOS</button>';
+      '<button class="sos" type="button" data-sos="1" aria-label="Emergency: numbers and first steps">' + ic('phone', 14) + 'Emergency</button>';
     document.body.insertBefore(bar, document.body.firstChild); document.body.insertBefore(side, bar);
     var rp = document.createElement('div'); rp.className = 'rprog'; rp.id = 'rprog'; document.body.appendChild(rp);
     var nav = document.createElement('nav'); nav.className = 'nav'; nav.setAttribute('aria-label', 'Main');
@@ -352,12 +352,43 @@
 
   function quick(c, body) {
     var head = '<h2>' + ic('bolt', 16) + 'Quick answer</h2>';
-    if (c.q) return '<div class="qa">' + head + '<p>' + c.q + '</p></div>';
-    if (body.indexOf('class="quick') >= 0 || body.indexOf('class="keypts') >= 0) return '';
     var tmp = document.createElement('div'); tmp.innerHTML = body;
-    var first = tmp.querySelector('ol, ul'); if (!first || first.children.length < 4) return '';
-    var pts = [].slice.call(first.children, 0, 3).map(function (li) { var t = (li.textContent || '').replace(/\s+/g, ' ').trim(); var cut = t.indexOf('. '); return cut > 20 && cut < 140 ? t.slice(0, cut + 1) : (t.length > 160 ? t.slice(0, 157) + '…' : t); });
-    return '<div class="qa">' + head + '<ul>' + pts.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>';
+    function clean(el) {
+      var h = el.innerHTML;
+      if (typeof h === 'string') { var d = document.createElement('div'); d.innerHTML = h.replace(/<\/(?:p|li|div|h\d|br|tr|td|th|b|strong)>/gi, '$& '); return (d.textContent || '').replace(/\s+/g, ' ').replace(/ ([.,;:!?])/g, '$1').trim(); }
+      return (el.textContent || '').replace(/\s+/g, ' ').trim();
+    }
+    function isGenericCall(t) { return /^Call (?:000|111) if anyone is in danger, badly hurt or not breathing normally\.?$/i.test(t); }
+    var warns = [], seenW = {};
+    [].forEach.call(tmp.querySelectorAll('.danger, .warn'), function (el) {
+      var t = clean(el); if (!t || isGenericCall(t) || seenW[t]) return; seenW[t] = 1; warns.push(t);
+    });
+    function warnHtml(list, title) {
+      if (!list.length) return '';
+      return '<div class="qa-warn"><b>' + esc(title || 'Read all warnings first') + '</b><ul>' + list.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>';
+    }
+    if (c.q) {
+      var qLow = (Book.text(c.q) || '').toLowerCase();
+      var missW = warns.filter(function (w) { return qLow.indexOf(w.toLowerCase().slice(0, 32)) < 0; });
+      return '<div class="qa">' + head + warnHtml(missW, 'Read all warnings first') + '<p>' + c.q + '</p></div>';
+    }
+    if (body.indexOf('class="quick') >= 0 || body.indexOf('class="keypts') >= 0) return '';
+    /* Emergency cards are already a short step list: put warnings first without duplicating every step above the card body */
+    var isCard = !!(c.grp && /^\s*(?:<div class="danger">[\s\S]*?<\/div>\s*)?<ol\b/i.test(body));
+    if (isCard) {
+      return warns.length ? '<div class="qa qa-card">' + warnHtml(warns, 'Read all warnings first') + '</div>' : '';
+    }
+    var lists = tmp.querySelectorAll('ol, ul'), first = null;
+    for (var li = 0; li < lists.length; li++) { if (!lists[li].closest || !lists[li].closest('.warn, .danger')) { first = lists[li]; break; } }
+    if (!first) first = lists[0];
+    if (!first || first.children.length < 4) return '';
+    var allPts = [].slice.call(first.children).map(clean).filter(Boolean);
+    var totalLen = allPts.join(' ').length;
+    if (totalLen <= 900) {
+      return '<div class="qa">' + head + warnHtml(warns, 'Read all warnings first') + '<ul>' + allPts.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>';
+    }
+    var note = warns.length ? '<p class="qa-note"><b>Read all warnings first</b> — full list shown below with nothing cut off.</p>' : '<p class="qa-note">Full list shown below with nothing cut off.</p>';
+    return '<div class="qa qa-long">' + head + note + warnHtml(warns, 'Warnings') + '<ul>' + allPts.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>';
   }
 
   var speaking = false;

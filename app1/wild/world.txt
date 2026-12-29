@@ -1,7 +1,7 @@
 # Dangerous wildlife beyond the photo area. One per line:
 # region | group | common name | scientific name | level (1 dangerous, 2 take care) | emergency card id | note
 # regions: au Australia coast and tropics, am Americas, eu Europe and northern Asia, af Africa, as South and Southeast Asia, sea Oceans and coasts
-au|reptiles|Inland Taipan|Oxyuranus microlepidotus|1|snake|The most venomous land snake, found in remote inland Australia. Shy, but a bite is a life-threatening emergency.
+au|reptiles|Inland Taipan|Oxyuranus microlepidotus|1|snake|The most venomous land snake, found in remote inland Australia. Shy, but a bite is a life-threatening emergency: call 000.
 au|reptiles|Coastal Taipan|Oxyuranus scutellatus|1|snake|Large, fast and highly venomous snake of northern and eastern coastal Australia. Pressure bandage and call for help at once.
 au|reptiles|Eastern Tiger Snake|Notechis scutatus|1|snake|Highly venomous snake of southern and eastern Australia, often near water.
 au|reptiles|Mulga (King Brown) Snake|Pseudechis australis|1|snake|Large venomous snake found across most of mainland Australia.

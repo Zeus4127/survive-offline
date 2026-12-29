@@ -1,6 +1,8 @@
-/* emergency-now.js: Persistent 1-Tap EMERGENCY NOW Panic Triage Overlay + Web Audio 110 BPM ANZCOR CPR Metronome
-   + Tsunami 10m / 1km ("Long or Strong, Get Gone") + Offline GPS Lat/Lon & SMS-Ready Location Card.
-   100% offline vanilla JS, zero external audio files, zero network calls, AU+NZ verified life-safety accuracy. */
+/* emergency-now.js: the emergency panel. One tap from every page, works with no signal, no outside files, no network calls.
+   - pick what is happening -> the first steps fill the screen; Call and Back stay at the bottom, under a thumb
+   - CPR beat at 110 a minute, kept in time with the clock; it keeps going while you look at another card
+   - the phone's own Back button steps back inside the panel instead of leaving the page
+   - my location, for reading out or texting to someone who can call */
 (function () {
   'use strict';
   if (window.__SK_EMERGENCY_NOW_INIT) return;
@@ -39,100 +41,82 @@
     return {
       bleed: {
         id: 'bleed',
-        kicker: 'TRAUMA · STOP BLOOD LOSS',
         title: 'Severe Bleeding',
-        sub: 'Direct pressure · pack · limb tourniquet',
-        accent: 't-red',
-        badge: 'CALL ' + em + ' IMMEDIATELY',
+        badge: 'Call ' + em + ' now',
         steps: [
-          'Call <b>' + em + '</b> (or <b>112</b> on mobile). Press <b>hard and directly</b> onto the wound with a clean pad, cloth, or your hand. Do not release pressure to peek.',
-          'If blood soaks through, place a second pad on top and press harder. For a deep wound, pack clean cloth firmly into the cavity and hold strong continuous pressure.',
-          'For life-threatening arm or leg bleeding that firm pressure will not stop: apply a wide (<b>5 cm+</b>) tourniquet <b>5–7 cm above the wound</b> (never on a joint), tighten until bleeding stops, and write down the exact time. Lay the person flat and keep them warm.'
+          'Call <b>' + em + '</b>' + (nz ? '' : ' (or <b>112</b> on mobile)') + '. Press <b>hard and directly</b> onto the wound with a clean pad, cloth, or your hand. Do not release pressure to peek.',
+          'If blood soaks through, place a second pad on top and press harder. If it still soaks through, remove the pads to find the exact bleeding spot and press directly on it. If trained and a haemostatic dressing is available, apply it with firm pressure.',
+          'For life-threatening arm or leg bleeding that firm pressure will not stop: apply a wide (<b>5 cm+</b>) tourniquet <b>5 cm above the wound</b> (never on a joint), leave it uncovered so staff can see it, tighten until bleeding stops, and write down the exact time. Lay the person flat and keep them warm.'
         ],
         dont: '<b>DO NOT:</b> Never remove a tourniquet once applied. Never pull out an impaled object — build padding around it and press beside it. Never use thin cord or wire.',
-        href: appLink('app1/books.html#cards/bleed'),
-        hrefLabel: 'Open full Severe Bleeding card'
+        href: appLink('app1/index.html#/r/cards/bleed'),
+        hrefLabel: 'Full bleeding card'
       },
       choke: {
         id: 'choke',
-        kicker: 'AIRWAY · ANZCOR PROTOCOL',
-        title: 'Choking (Adult & Infant)',
-        sub: '5 back blows · 5 chest thrusts · NO Heimlich',
-        accent: 't-red',
-        badge: 'CALL ' + em + ' IF CANNOT BREATHE',
+        title: 'Choking',
+        badge: 'Call ' + em + ' if they cannot breathe',
         steps: [
           'If they can cough strongly, encourage them to keep coughing and stay with them. If they <b>cannot cough, speak, or breathe</b>, call <b>' + em + '</b> on speaker now.',
           'Lean them forward and deliver up to <b>5 sharp back blows</b> between the shoulder blades with the heel of your hand, checking after each blow.',
           'If still blocked, give up to <b>5 chest thrusts</b> (one hand on middle of back, heel of other hand on lower half of breastbone). Alternate 5 back blows and 5 chest thrusts. <i>Infant (&lt;1 yr):</i> lay face-down along forearm, 5 back blows then 5 two-finger chest thrusts. If unresponsive, start CPR immediately.'
         ],
         dont: '<b>DO NOT:</b> Never use abdominal thrusts (Heimlich manoeuvre) — ANZCOR prohibits them due to internal injury risk. Never blind finger-sweep the mouth.',
-        href: appLink('app1/books.html#cards/choke'),
-        hrefLabel: 'Open full Choking card',
+        href: appLink('app1/index.html#/r/cards/choke'),
+        hrefLabel: 'Full choking card',
         cprBtn: true
       },
       snake: {
         id: 'snake',
-        kicker: nz ? 'AU / NZ SEA SNAKE · PIT BANDAGE' : 'AU SNAKEBITE · PIT BANDAGE',
-        title: 'Snakebite (PIT Bandage)',
-        sub: 'Keep still · firm elastic wrap · splint limb',
-        accent: 't-euc',
-        badge: 'CALL ' + em + ' · POISONS ' + poi,
+        title: 'Snakebite',
+        badge: 'Call ' + em + ' now',
         steps: [
           'Call <b>' + em + '</b> immediately. Keep the person <b>completely still, calm, and lying flat</b> — walking or moving pumps venom through the lymphatic system.',
-          'Apply a <b>Pressure Immobilisation Bandage (PIT)</b>: wrap a broad elastic roller bandage firmly over the bite site first, then wrap from fingers or toes all the way up the limb (as tight as for a sprained ankle — fingers/toes stay warm and pink).',
+          'Apply a <b>Pressure Immobilisation Bandage (PIT)</b>: wrap a broad elastic roller bandage firmly over the bite site first, then wrap from fingers or toes all the way up the limb (tight enough that you cannot easily slide a finger under it — fingers/toes stay warm and pink).',
           '<b>Splint the entire limb</b> so joints cannot bend. Mark the bite site on the outside of the bandage with a pen, write down the time, and bring transport to the patient — never let them walk.'
         ],
         dont: '<b>DO NOT:</b> <b>NEVER wash the bite</b> (hospital swabs detect venom), <b>NEVER cut or suck</b> the wound, and <b>NEVER apply a tourniquet</b>.',
-        href: appLink(nz ? 'app1/books.html#nz/bites' : 'app1/books.html#cards/snake'),
-        hrefLabel: 'Open full Snakebite PIT card'
+        href: appLink(nz ? 'app1/index.html#/r/nz/bites' : 'app1/index.html#/r/cards/snake'),
+        hrefLabel: 'Full snakebite card'
       },
       burn: {
         id: 'burn',
-        kicker: 'THERMAL / SCALD · 20 MIN COOL',
-        title: 'Burns (20 Min Cool Water)',
-        sub: '20 min cool running water · loose cling wrap',
-        accent: 't-amber',
-        badge: '20 MIN COOL RUNNING WATER',
+        title: 'Burns',
+        badge: '20 minutes of cool running water',
         steps: [
           'Hold the burn under <b>cool running water for a full 20 minutes</b> (still effective up to 3 hours after the burn). Do not delay.',
           'Gently remove rings, watches, and clothing near the burn <b>unless stuck to the skin</b>. Keep the rest of the person warm to prevent hypothermia.',
-          'Cover loosely with clean <b>cling wrap</b> (laid along the limb, never wrapped tight) or a clean non-fluffy cloth. Call <b>' + em + '</b> for large/deep burns, smoke inhalation, electrical burns, or burns to face, airway, hands, feet, groin, or joints. See a doctor for any blistered burn, child burn, or burn bigger than a 20c coin.'
+          'Cover loosely with clean <b>cling film</b> laid over the burn (never wrapped around a limb, never on the face, never on chemical burns) or a clean non-fluffy cloth. Call <b>' + em + '</b> for large/deep burns, smoke inhalation, electrical burns, or burns to face, airway, hands, feet, groin, or joints. See a doctor for any blistered burn, child burn, or burn bigger than a 20c coin.'
         ],
-        dont: '<b>DO NOT:</b> Never use ice, iced water, butter, oil, toothpaste, or creams. Never pop blisters.',
-        href: appLink('app1/books.html#cards/burn'),
-        hrefLabel: 'Open full Burns card'
+        dont: '<b>DO NOT:</b> Never use ice, iced water, butter, oil, toothpaste, or creams. Never put cling film on the face or on chemical burns. Never pop blisters.',
+        href: appLink('app1/index.html#/r/cards/burn'),
+        hrefLabel: 'Full burns card'
       },
       bushfire: {
         id: 'bushfire',
-        kicker: nz ? 'WILDFIRE / FENZ · LEAVE EARLY' : 'BUSHFIRE / AFDRS · LEAVE EARLY',
-        title: 'Bushfire / Wildfire',
-        sub: 'Leave early · solid shelter · natural fibres',
-        accent: 't-red',
-        badge: 'LEAVING EARLY IS SAFEST',
+        title: nz ? 'Wildfire' : 'Bushfire',
+        badge: 'Leaving early is safest',
         steps: [
           '<b>Leaving early is the safest choice.</b> Check official fire alerts (' + (nz ? 'FENZ / Civil Defence' : 'AFDRS / state fire service') + ') and emergency radio. Take go-bag, medicines, and pets; drive away from the fire, never into smoke.',
           'If trapped and unable to leave safely: shelter inside a <b>solid building</b> before the fire front arrives. Close all doors and windows, fill baths/sinks with water, and stay low away from windows.',
           'Wear <b>long cotton or wool clothing</b> (never synthetics), sturdy boots, and cover mouth/nose. After the front passes, check carefully for embers. Call <b>' + em + '</b> if life is threatened.'
         ],
         dont: '<b>DO NOT:</b> Never drive into thick smoke or towards a fire front. Never shelter in an open paddock, shed, or water tank.',
-        href: appLink(nz ? 'app1/books.html#nz/fire' : 'app1/books.html#cards/bushfire'),
-        hrefLabel: 'Open full Bushfire card'
+        href: appLink(nz ? 'app1/index.html#/r/nz/fire' : 'app1/index.html#/r/cards/bushfire'),
+        hrefLabel: 'Full fire card'
       },
       lost: {
         id: 'lost',
-        kicker: 'EXPOSURE · LOST / COLD / HEAT',
-        title: 'Lost / Cold / Heat',
-        sub: 'STOP stay put · warm core · cool heatstroke',
-        accent: 't-sky',
-        badge: 'STOP · SHELTER · SIGNAL',
+        title: 'Lost, cold or hot',
+        badge: 'Stop. Shelter. Signal.',
         steps: [
-          '<b>Lost (STOP):</b> Stop, Think, Observe, Plan. Stay put if anyone knows your route. Try SMS or <b>' + em + ' / 112</b>, lay out bright gear/SOS, and build wind/rain shelter before dark.',
-          '<b>Cold / Hypothermia:</b> Get out of wind and wet, insulate from the ground, swap wet clothes for dry wool/synthetics, and warm the core (chest, armpits, groin). Handle gently; call <b>' + em + '</b> if confused, slurring, or drowsy.',
-          '<b>Heatstroke (Life-Threatening):</b> Very hot skin + confusion, slurred speech, or collapse = call <b>' + em + '</b> now. Cool aggressively immediately (cold water immersion up to neck, or drench with water + fan hard + ice packs to neck, armpits, groin).'
+          '<b>Lost (STOP):</b> Stop, Think, Observe, Plan. Stay put if anyone knows your route. Try SMS to a friend or call <b>' + (nz ? em : em + ' / 112') + '</b>, lay out bright gear/SOS, and build wind/rain shelter before dark.',
+          '<b>Cold / Hypothermia:</b> Move out of wind and wet, lay them flat, handle gently, swap wet clothes for dry layers, and wrap in blankets plus a windproof/plastic layer (including head). Share body heat skin-to-skin; if using warm packs or water bottles, wrap them well or place outside a dry layer on armpits, chest or back (never on bare skin or frostbite). Call <b>' + em + '</b> if confused, slurring, or drowsy.',
+          '<b>Heatstroke (Life-Threatening):</b> Very hot skin + confusion, slurred speech, or collapse = call <b>' + em + '</b> now. <b>Over 5 years:</b> immerse whole body from neck down in cold water for 15 minutes; if not possible, wet with cool water, fan continuously, and apply ice packs to groin, armpits, cheeks, palms and soles. <b>Aged 5 and under:</b> cool in a lukewarm bath with sponging, or keep moistening skin, and fan continuously — do not immerse in cold water.'
         ],
-        dont: '<b>DO NOT:</b> Hypothermia: never rub limbs, use hot baths, or give alcohol. Heatstroke: never give paracetamol or aspirin. Lost: never keep walking in the dark.',
-        href: appLink('app1/books.html#cards/lost'),
-        hrefLabel: 'Open Lost & Exposure cards',
+        dont: '<b>DO NOT:</b> Hypothermia: never use hot baths, hot showers, or bare heat packs on skin; never rub limbs; never give alcohol, caffeine or nicotine. Heatstroke: never give paracetamol, aspirin or ibuprofen. Lost: never keep walking in the dark.',
+        href: appLink('app1/index.html#/r/cards/lost'),
+        hrefLabel: 'Full lost card',
         gpsBtn: true
       }
     };
@@ -141,10 +125,10 @@
   var DRSABCD = [
     ['D', 'Danger', 'Check for danger to you, bystanders, and the injured person (traffic, power, fire, water).'],
     ['R', 'Response', 'Shout loudly and squeeze their shoulders: "Can you hear me? Squeeze my hand."'],
-    ['S', 'Send for help', 'Call 000 (AU) / 111 (NZ) / 112 on speaker now. Send someone for an AED (defibrillator).'],
+    ['S', 'Send for help', 'Call ' + emNum() + ' on speaker now. Send someone for an AED (defibrillator).'],
     ['A', 'Airway', 'Open mouth, clear visible fluid/obstruction; tilt head back and lift chin (neutral for babies).'],
     ['B', 'Breathing', 'Look, listen, and feel for normal breathing up to 10s. Occasional gasping is NOT normal breathing.'],
-    ['C', 'CPR (110 BPM)', 'Push hard & fast in centre of chest: 1/3 depth (>5 cm adults), 100–120/min. 30 pushes : 2 breaths (or Hands-Only).'],
+    ['C', 'CPR', 'Push hard & fast in centre of chest: 1/3 depth (>5 cm adults), 100–120/min. 30 pushes : 2 breaths (or Hands-Only).'],
     ['D', 'Defibrillation', 'Switch on AED as soon as it arrives, attach pads as shown, and follow every voice prompt.']
   ];
 
@@ -169,48 +153,27 @@
     wakeNote: ''
   };
 
-  function setWakeNote(msg, ok) {
+  function setWakeNote(msg) {
     cprState.wakeNote = msg || '';
     var el = document.getElementById('enWakeNote');
-    if (!el) return;
-    if (!msg) { el.hidden = true; el.textContent = ''; return; }
-    el.hidden = false;
-    el.className = 'en-wake-note' + (ok ? ' ok' : ' warn');
-    el.textContent = msg;
+    if (el) { el.hidden = !msg; el.textContent = msg || ''; }
   }
+  var TAP = 'Your phone may go dark. Touch the screen now and then to keep it on.';
 
   function requestWakeLock() {
-    if (!('wakeLock' in navigator) || !navigator.wakeLock || typeof navigator.wakeLock.request !== 'function') {
-      setWakeNote('Screen Wake Lock is not supported by this browser — keep screen awake manually during CPR.', false);
-      return;
-    }
+    if (!navigator.wakeLock || typeof navigator.wakeLock.request !== 'function') { setWakeNote(TAP); return; }
     try {
       navigator.wakeLock.request('screen').then(function (sentinel) {
-        if (!cprState.running) {
-          try { sentinel.release(); } catch (e) { }
-          return;
-        }
-        cprState.wakeLock = sentinel;
-        setWakeNote('Screen Wake Lock active — screen kept awake during CPR.', true);
-        if (sentinel && sentinel.addEventListener) {
-          sentinel.addEventListener('release', function () {
-            if (cprState.wakeLock === sentinel) cprState.wakeLock = null;
-          });
-        }
-      }, function () {
-        setWakeNote('Could not lock screen awake — tap screen periodically so your phone does not sleep during CPR.', false);
-      });
-    } catch (e) {
-      setWakeNote('Screen Wake Lock unavailable — keep screen awake manually during CPR.', false);
-    }
+        if (!cprState.running) { try { sentinel.release(); } catch (e) { } return; }
+        cprState.wakeLock = sentinel; setWakeNote('');
+        if (sentinel.addEventListener) sentinel.addEventListener('release', function () { if (cprState.wakeLock === sentinel) cprState.wakeLock = null; });
+      }, function () { setWakeNote(TAP); });
+    } catch (e) { setWakeNote(TAP); }
   }
 
   function releaseWakeLock() {
-    if (cprState.wakeLock) {
-      try { cprState.wakeLock.release(); } catch (e) { }
-      cprState.wakeLock = null;
-    }
-    setWakeNote('', false);
+    if (cprState.wakeLock) { try { cprState.wakeLock.release(); } catch (e) { } cprState.wakeLock = null; }
+    setWakeNote('');
   }
 
   document.addEventListener('visibilitychange', function () {
@@ -250,30 +213,28 @@
   }
 
   function updateCprUI(flashKind) {
+    var strip = document.getElementById('enCprStrip'); if (strip) strip.hidden = !(cprState.running && view !== 'cpr');
     var ring = document.getElementById('enCprRing');
     var num = document.getElementById('enCprNum');
     var lbl = document.getElementById('enCprLbl');
     var elTime = document.getElementById('enCprTime');
-    var elCycles = document.getElementById('enCprCycles');
     var elTotal = document.getElementById('enCprTotal');
     var btn = document.getElementById('enCprToggle');
     if (!ring) return;
 
     if (cprState.phase === 'breaths') {
       num.textContent = '2';
-      lbl.textContent = 'GIVE BREATHS';
+      lbl.textContent = 'breaths';
     } else {
       num.textContent = String(cprState.mode === '30:2' ? cprState.beatInCycle : cprState.totalCompressions);
-      lbl.textContent = cprState.running ? 'PUSH 1/3 DEPTH' : (cprState.elapsedMs > 0 ? 'PAUSED · TIME KEPT' : 'READY · 110 BPM');
+      lbl.textContent = cprState.running ? 'push' : (cprState.elapsedMs > 0 ? 'stopped' : 'ready');
     }
     var curElapsed = cprState.running ? (Date.now() - cprState.startTime) : cprState.elapsedMs;
     if (elTime) elTime.textContent = fmtMMSS(curElapsed);
-    if (elCycles) elCycles.textContent = String(cprState.cycles);
     if (elTotal) elTotal.textContent = String(cprState.totalCompressions);
     if (btn) {
-      btn.textContent = cprState.running ? 'STOP CPR METRONOME' : (cprState.elapsedMs > 0 ? 'RESUME 110 BPM CPR METRONOME' : 'START 110 BPM CPR METRONOME');
+      btn.textContent = cprState.running ? 'Stop the beat' : (cprState.elapsedMs > 0 ? 'Start again' : 'Start the beat');
       btn.classList.toggle('running', cprState.running);
-      btn.setAttribute('aria-pressed', cprState.running ? 'true' : 'false');
     }
     ring.classList.remove('beat', 'breath');
     if (flashKind === 'push') {
@@ -317,7 +278,13 @@
     cprState.startTime = Date.now() - (cprState.elapsedMs || 0);
     requestWakeLock();
     cprTick();
-    cprState.beatTimer = setInterval(cprTick, INTERVAL_MS);
+    /* each beat is timed from the first one, so small delays never add up */
+    var t0 = performance.now(), n = 0;
+    (function next() {
+      n++; var late = performance.now() - (t0 + n * INTERVAL_MS);
+      if (late > INTERVAL_MS) { t0 = performance.now(); n = 1; }   /* the phone was asleep: start a fresh count, do not rush to catch up */
+      cprState.beatTimer = setTimeout(function () { cprTick(); if (cprState.running) next(); }, Math.max(0, t0 + n * INTERVAL_MS - performance.now()));
+    })();
     cprState.clockTimer = setInterval(function () {
       var elTime = document.getElementById('enCprTime');
       if (elTime && cprState.running) {
@@ -332,7 +299,7 @@
       cprState.elapsedMs = Date.now() - cprState.startTime;
     }
     cprState.running = false;
-    if (cprState.beatTimer) { clearInterval(cprState.beatTimer); cprState.beatTimer = null; }
+    if (cprState.beatTimer) { clearTimeout(cprState.beatTimer); cprState.beatTimer = null; }
     if (cprState.clockTimer) { clearInterval(cprState.clockTimer); cprState.clockTimer = null; }
     releaseWakeLock();
     if (!silentReset) updateCprUI(null);
@@ -376,43 +343,28 @@
   }
 
   function buildSmsText() {
-    var noteEl = document.getElementById('enGpsNote');
-    var note = noteEl ? toPlainAscii(noteEl.value) : '';
-    var country = isNZ() ? 'NZ (111)' : 'AU (000)';
-    var loc = (gpsData.lat != null && gpsData.lon != null)
-      ? (gpsData.lat.toFixed(5) + ', ' + gpsData.lon.toFixed(5) + ' (' + toDMS(gpsData.lat, true) + ' ' + toDMS(gpsData.lon, false) + ', +/-' + Math.round(gpsData.acc || 0) + 'm, fixed ' + (gpsData.ts || fmtHHMM()) + ')')
-      : 'GPS unavailable - see landmark note';
-    return toPlainAscii('EMERGENCY HELP NEEDED [' + country + ']. Location: ' + loc + (note ? ' | Details: ' + note : '') + '. Please call emergency services if I lose signal.');
+    var noteEl = document.getElementById('enGpsNote'), note = noteEl ? toPlainAscii(noteEl.value) : '';
+    var here = gpsData.lat != null;
+    return toPlainAscii('EMERGENCY. Please call ' + emNum() + ' for me now.' + (here ? ' I am at ' + gpsData.lat.toFixed(5) + ', ' + gpsData.lon.toFixed(5) + ' (within ' + Math.round(gpsData.acc || 0) + ' m, at ' + gpsData.ts + ').' : '') +
+      (note ? ' ' + note + '.' : (here || !gpsData.err ? '' : ' My phone cannot find my location.')) + (here ? ' Map: https://maps.google.com/?q=' + gpsData.lat.toFixed(5) + ',' + gpsData.lon.toFixed(5) : ''));
   }
 
   function renderGpsBox() {
-    var out = document.getElementById('enGpsOut');
-    var smsBtn = document.getElementById('enGpsSmsLink');
+    var out = document.getElementById('enGpsOut'), smsBtn = document.getElementById('enGpsSmsLink');
     if (!out) return;
-    if (gpsData.lat != null && gpsData.lon != null) {
-      out.innerHTML =
-        '<b>Decimal:</b> ' + gpsData.lat.toFixed(5) + ', ' + gpsData.lon.toFixed(5) + '<br>' +
-        '<b>DMS:</b> ' + toDMS(gpsData.lat, true) + ' &nbsp; ' + toDMS(gpsData.lon, false) + '<br>' +
-        '<b>Accuracy:</b> +/-' + Math.round(gpsData.acc || 0) + ' m &nbsp; <b>Captured:</b> ' + (gpsData.ts || fmtHHMM()) +
-        (gpsData.alt != null ? ' &nbsp; <b>Altitude:</b> ' + Math.round(gpsData.alt) + ' m' : '') + '<br>' +
-        '<b>SMS Preview (plain ASCII):</b> ' + buildSmsText().replace(/</g, '&lt;');
-    } else if (gpsData.err) {
-      out.innerHTML =
-        '<b>GPS status:</b> ' + gpsData.err + '<br>' +
-        '<span>Your phone GPS receiver works without mobile signal outdoors with clear sky. If location access is blocked or indoors, type your nearest road, mile marker, or landmark below to prepare an SMS-ready message.</span><br>' +
-        '<b>SMS Preview (plain ASCII):</b> ' + buildSmsText().replace(/</g, '&lt;');
-    } else {
-      out.innerHTML = 'Tap <b>Get My GPS Coordinates</b> to read your device GPS chip offline (zero mobile data required, up to 60 s cold-fix timeout).<br><b>SMS Preview (plain ASCII):</b> ' + buildSmsText().replace(/</g, '&lt;');
-    }
-    if (smsBtn) {
-      smsBtn.setAttribute('href', 'sms:?body=' + encodeURIComponent(buildSmsText()));
-    }
+    var esc = function (t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+    out.innerHTML = gpsData.lat != null
+      ? '<p class="en-co"><small>Latitude</small><b>' + gpsData.lat.toFixed(5) + '</b><small>Longitude</small><b>' + gpsData.lon.toFixed(5) + '</b></p><p>Right to within ' + Math.round(gpsData.acc || 0) + ' m, at ' + gpsData.ts + '.<br>Also written ' + toDMS(gpsData.lat, true).replace('deg', '°') + ', ' + toDMS(gpsData.lon, false).replace('deg', '°') + '</p>'
+      : gpsData.err ? '<p><b>' + gpsData.err + '</b></p>' : '';
+    out.hidden = !out.innerHTML;
+    var pv = document.getElementById('enGpsText'); if (pv) pv.innerHTML = esc(buildSmsText());
+    if (smsBtn) smsBtn.setAttribute('href', 'sms:?body=' + encodeURIComponent(buildSmsText()));
   }
 
   function copyText(txt, statusLabel) {
     var st = document.getElementById('enGpsStatus');
     function done(ok) {
-      if (st) st.textContent = ok ? statusLabel : 'Copy failed — long-press the coordinates box above to copy.';
+      if (st) st.textContent = ok ? statusLabel : 'Could not copy. Press and hold the message to copy it.';
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(txt).then(function () { done(true); }, function () { fallbackCopy(txt, done); });
@@ -435,414 +387,250 @@
 
   function requestGps() {
     var st = document.getElementById('enGpsStatus');
-    if (!navigator.geolocation) {
-      gpsData = { lat: null, lon: null, acc: null, alt: null, ts: null, err: 'Geolocation is not supported by this browser.' };
-      renderGpsBox();
-      if (st) st.textContent = 'Use the landmark field below for an SMS-ready message.';
-      return;
-    }
-    if (st) st.textContent = 'Reading device GPS chip (up to 60 s cold-fix outdoors, works offline)...';
-    navigator.geolocation.getCurrentPosition(
-      function (pos) {
-        gpsData = {
-          lat: pos.coords.latitude,
-          lon: pos.coords.longitude,
-          acc: pos.coords.accuracy,
-          alt: pos.coords.altitude,
-          ts: fmtHHMM(new Date()),
-          err: null
-        };
-        renderGpsBox();
-        if (st) st.textContent = 'GPS locked at ' + gpsData.ts + ' (+/-' + Math.round(gpsData.acc || 0) + ' m). Ready to copy or SMS.';
-      },
-      function (err) {
-        var msg = 'Location unavailable.';
-        if (err && err.code === 1) msg = 'Location permission denied - enable Location in browser/phone settings or enter your landmark below.';
-        else if (err && err.code === 2) msg = 'GPS signal unavailable indoors - step into clear sky or enter your landmark below.';
-        else if (err && err.code === 3) msg = 'GPS timed out (60 s) - move away from thick cover and try again, or enter your landmark below.';
-        /* Clear stale coordinates so an old fix is never mistaken for current location */
-        gpsData = { lat: null, lon: null, acc: null, alt: null, ts: null, err: msg };
-        renderGpsBox();
-        if (st) st.textContent = 'Stale coordinates cleared. Enter nearest road or landmark below for SMS.';
-      },
-      { enableHighAccuracy: true, timeout: 60000, maximumAge: 30000 }
-    );
+    function fail(msg) { gpsData = { lat: null, lon: null, acc: null, ts: null, err: msg }; renderGpsBox(); if (st) st.textContent = 'Type the nearest road, track or landmark below instead.'; }   /* an old fix is never shown as current */
+    if (!navigator.geolocation) { fail('This browser cannot read your location.'); return; }
+    if (st) st.textContent = 'Finding you. This can take up to a minute. Stand in the open if it is safe.';
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      gpsData = { lat: pos.coords.latitude, lon: pos.coords.longitude, acc: pos.coords.accuracy, ts: fmtHHMM(new Date(pos.timestamp || Date.now())), err: null };
+      renderGpsBox(); if (st) st.textContent = '';
+    }, function (err) {
+      fail(err && err.code === 1 ? 'Location is switched off for this site. Allow it in your phone settings.' : err && err.code === 3 ? 'It took too long. Move into the open and try again.' : 'No satellite signal here. Move into the open and try again.');
+    }, { enableHighAccuracy: true, timeout: 60000, maximumAge: 30000 });
   }
 
-  /* ---------- Build Overlay DOM ---------- */
-  var overlay = null;
-  var activeCardId = 'bleed';
-  var activeTab = 'triage';
-  var drsTicks = {};
+  /* ---------- The panel ---------- */
+  var overlay = null, view = 'home', drsTicks = {}, lastFocusedEl = null, closing = false;
+  function ico(n) { return '<i class="ski" data-i="' + n + '" aria-hidden="true"></i>'; }
+  function tel(n) { return 'tel:' + n.replace(/\s/g, ''); }
+  function link(id) { return appLink('app1/index.html#/r/' + id); }
 
-  function renderCard(id) {
-    activeCardId = id || 'bleed';
-    var cards = getCards();
-    var c = cards[activeCardId] || cards.bleed;
-    var box = document.getElementById('enActionCard');
-    if (!box) return;
+  /* what is happening: [view, words, icon] or [link, words, icon, 1] */
+  function tiles() {
+    var nz = isNZ();
+    return [['cpr', 'Not breathing', 'pulse'], ['bleed', 'Severe bleeding', 'drop'], ['choke', 'Choking', 'alert'], [link('cards/heart'), 'Heart attack', 'heart', 1], [link('cards/stroke'), 'Stroke', 'pulse', 1], [link('cards/anaph'), 'Allergic reaction', 'alert', 1],
+      nz ? [link('nz/quake'), 'Earthquake', 'alert', 1] : ['snake', 'Snakebite', 'snake'], ['burn', 'Burns', 'bolt'], ['bushfire', nz ? 'Wildfire' : 'Bushfire', 'flame'], [link(nz ? 'nz/flood' : 'cards/flood'), 'Flood', 'wave', 1], ['tsunami', 'Tsunami', 'wave'], ['lost', 'Lost, cold or hot', 'compass']];
+  }
+  function more() {
+    return [['cards/cprchild', 'Child or baby not breathing'], ['cards/drown', 'Drowning'], ['cards/unres', 'Unconscious but breathing'], ['cards/poison', 'Swallowed poison'], ['cards/asthma', 'Asthma attack'], ['cards/seizure', 'Seizure or fit'],
+      ['cards/spine', 'Neck or back injury'], ['cards/fracture', 'Broken bone'], ['cards/heatstroke', 'Heatstroke'], ['cards/hypotherm', 'Too cold'], [isNZ() ? 'nz/bites' : 'cards/spider', isNZ() ? 'Bites and stings' : 'Spider bite'], ['cards/panic', 'Panic attack']]
+      .map(function (x) { return '<a class="en-btn" href="' + link(x[0]) + '">' + x[1] + '</a>'; }).join('');
+  }
 
-    document.querySelectorAll('.en-tile[data-en-card]').forEach(function (b) {
-      b.setAttribute('aria-expanded', b.getAttribute('data-en-card') === activeCardId ? 'true' : 'false');
-    });
+  function vHome() {
+    var nz = isNZ();
+    return '<h2 class="en-h" tabindex="-1">What is happening?</h2><div class="en-tiles">' + tiles().map(function (t) {
+      var inner = ico(t[2]) + '<b>' + t[1] + '</b>';
+      return t[3] ? '<a class="en-tile" href="' + t[0] + '">' + inner + '</a>' : '<button type="button" class="en-tile' + (t[0] === 'cpr' ? ' top' : '') + '" data-en-go="' + t[0] + '">' + inner + '</button>'; }).join('') + '</div>' +
+      '<div class="en-nums"><a class="en-btn" href="' + tel(poiNum()) + '"><span>Poisons<b>' + poiNum() + '</b></span></a>' +
+      (nz ? '' : '<a class="en-btn" href="tel:132500"><span>SES, storm and flood<b>132 500</b></span></a>') +
+      '<button type="button" class="en-btn" data-en-go="gps">' + ico('pin') + '<span>My location</span></button><a class="en-btn" href="' + appLink('search.html') + '">' + ico('search') + '<span>Search</span></a></div>' +
+      '<h3 class="en-h3">More emergencies</h3><div class="en-more">' + more() + '</div>';
+  }
 
-    var stepsHtml = c.steps.map(function (s, idx) {
-      return '<li><span class="en-step-n">' + (idx + 1) + '</span><span>' + s + '</span></li>';
-    }).join('');
+  function vCard(id) {
+    var c = getCards()[id];
+    return '<h2 class="en-h" tabindex="-1">' + c.title + '</h2><p class="en-badge">' + c.badge + '</p>' +
+      '<ol class="en-steps">' + c.steps.map(function (s, i) { return '<li><span class="en-step-n" aria-hidden="true">' + (i + 1) + '</span><span>' + s + '</span></li>'; }).join('') + '</ol>' +
+      '<div class="en-dont">' + c.dont + '</div><div class="en-card-actions">' +
+      (c.cprBtn ? '<button type="button" class="en-btn" data-en-go="cpr">Not breathing: start CPR</button><a class="en-btn" href="' + link('cards/chokebaby') + '">Choking baby</a>' : '') +
+      (id === 'snake' ? '<a class="en-btn" href="' + tel(poiNum()) + '">Poisons ' + poiNum() + '</a>' : '') +
+      (c.gpsBtn ? '<button type="button" class="en-btn" data-en-go="gps">My location</button><a class="en-btn" href="' + link('cards/hypotherm') + '">Too cold</a><a class="en-btn" href="' + link('cards/heatstroke') + '">Heatstroke</a>' : '') +
+      '<a class="en-btn" href="' + c.href + '">' + c.hrefLabel + '</a></div>';
+  }
 
-    box.innerHTML =
-      '<div class="en-card-head"><h3>' + c.title + '</h3><span class="en-badge">' + c.badge + '</span></div>' +
-      '<ol class="en-steps">' + stepsHtml + '</ol>' +
-      '<div class="en-dont">' + c.dont + '</div>' +
-      '<div class="en-card-actions">' +
-      '<a class="en-btn primary" href="tel:' + emNum() + '">Call ' + emNum() + ' (' + (isNZ() ? 'NZ' : 'AU') + ')</a>' +
-      (c.cprBtn ? '<button type="button" class="en-btn amber" data-en-tab="cpr">Open 110 BPM CPR Metronome</button>' : '') +
-      (c.gpsBtn ? '<button type="button" class="en-btn ok" data-en-tab="gps">Open Offline GPS / SMS Card</button>' : '') +
-      '<a class="en-btn" href="' + c.href + '">' + c.hrefLabel + ' →</a>' +
-      '</div>';
+  function vCpr() {
+    return '<h2 class="en-h" tabindex="-1">Not breathing: start CPR</h2>' +
+      '<p class="en-lead">Call <b>' + emNum() + '</b> on speaker. Send someone for an AED.</p>' +
+      '<div class="en-cpr-stage"><div class="en-pulse-ring" id="enCprRing"><span class="en-pulse-num" id="enCprNum">0</span><span class="en-pulse-lbl" id="enCprLbl">ready</span></div>' +
+      '<div class="en-cpr-side"><button type="button" class="en-cpr-mainbtn" id="enCprToggle">Start the beat</button><p class="en-metric"><b id="enCprTime">00:00</b> <span id="enCprTotal">0</span> pushes</p></div></div>' +
+      '<p class="en-guard" id="enGuard" role="alert" hidden></p><p class="en-wake-note" id="enWakeNote" hidden></p>' +
+      '<ol class="en-steps tight"><li><span class="en-step-n" aria-hidden="true">1</span><span>Push hard and fast in the <b>centre of the chest</b>, one push for each beat.</span></li>' +
+      '<li><span class="en-step-n" aria-hidden="true">2</span><span>Push down <b>one third of the chest depth</b> (more than 5 cm in adults). Let the chest rise fully each time.</span></li>' +
+      '<li><span class="en-step-n" aria-hidden="true">3</span><span>If trained, give <b>2 breaths after every 30 pushes</b>. If not, just keep pushing.</span></li></ol>' +
+      '<div class="en-cpr-mode-row" role="group" aria-label="How the beat counts"><button type="button" class="en-mode-btn" data-cpr-mode="30:2" aria-pressed="' + (cprState.mode === '30:2') + '">30 pushes, 2 breaths</button><button type="button" class="en-mode-btn" data-cpr-mode="hands" aria-pressed="' + (cprState.mode === 'hands') + '">Pushes only</button></div>' +
+      '<div class="en-card-actions"><a class="en-btn" href="' + link('cards/cprchild') + '">Child or baby</a><a class="en-btn" href="' + link('cards/cpr') + '">Full CPR card</a><button type="button" class="en-btn" id="enCprMute" aria-pressed="' + cprState.muted + '">' + (cprState.muted ? 'Sound is off' : 'Sound is on') + '</button><button type="button" class="en-btn" id="enCprReset">Reset count</button></div>' +
+      '<details class="en-drs"><summary>Check first: 7 steps (DRSABCD)</summary><div class="en-drs-list" id="enDrsList"></div></details>';
+  }
+
+  function vTsunami() {
+    var nz = isNZ();
+    return '<h2 class="en-h" tabindex="-1">Tsunami</h2><p class="en-badge">Long or strong, get gone</p>' +
+      '<p class="en-lead">Near any coast: if an earthquake lasts <b>longer than a minute</b> or is <b>hard to stand up in</b>, or the sea suddenly rises, falls or roars, <b>leave now on foot or bike</b>. Do not wait for sirens or phone alerts.</p>' +
+      '<ol class="en-steps"><li><span class="en-step-n" aria-hidden="true">1</span><span><b>Drop, cover and hold</b> until the shaking stops.</span></li>' +
+      '<li><span class="en-step-n" aria-hidden="true">2</span><span>' + (nz ? 'Leave <b>all tsunami evacuation zones</b> straight away. Go as high or as far inland as you can.' : 'Go at least <b>10 m above sea level or 1 km inland</b>.') + ' Roads will jam. If you are trapped with no high ground, climb to the upper floors of a solid concrete building.</span></li>' +
+      '<li><span class="en-step-n" aria-hidden="true">3</span><span><b>Stay there until the official all-clear</b> from ' + (nz ? 'Civil Defence' : 'the Bureau of Meteorology or SES') + '. Keep away from beaches, harbours, estuaries and rivers for at least <b>24 hours</b>. The first wave is often not the largest.</span></li></ol>' +
+      '<div class="en-card-actions"><a class="en-btn" href="' + link(nz ? 'nz/tsunami' : 'cards/tsunami') + '">Full tsunami card</a></div>';
+  }
+
+  function vGps() {
+    var nz = isNZ();
+    return '<h2 class="en-h" tabindex="-1">My location</h2><p class="en-lead">Works with no signal, best in the open. Read it out to <b>' + emNum() + '</b>, or text it to someone who can call for you.</p>' +
+      '<button type="button" class="en-btn wide strong" id="enGpsGet">' + ico('pin') + 'Find my location</button><p class="en-gps-status" id="enGpsStatus" role="status"></p><div class="en-gps-out" id="enGpsOut" aria-live="polite" hidden></div>' +
+      '<label class="en-lbl" for="enGpsNote">What is wrong, and the nearest road or landmark</label><input type="text" id="enGpsNote" class="en-gps-note" autocomplete="off" placeholder="2 people, snakebite, near creek bridge">' +
+      '<p class="en-lbl">Your message</p><p class="en-msg" id="enGpsText"></p>' +
+      '<div class="en-card-actions"><a class="en-btn strong" id="enGpsSmsLink" href="sms:">Text a friend</a><button type="button" class="en-btn" id="enGpsCopySms">Copy message</button></div>' +
+      '<p class="en-dont">' + (nz ? '<b>Text a friend or family member, not 111.</b> 111 only takes texts from phones registered for 111 TXT.' : '<b>Text a friend or family member, not 000.</b> You cannot text 000 or 112.') + '</p>';
   }
 
   function renderDrs() {
-    var list = document.getElementById('enDrsList');
-    if (!list) return;
+    var list = document.getElementById('enDrsList'); if (!list) return;
     list.innerHTML = DRSABCD.map(function (row, i) {
       var done = !!drsTicks[i];
-      return '<button type="button" class="en-drs-item' + (done ? ' done' : '') + '" data-en-drs="' + i + '" aria-pressed="' + (done ? 'true' : 'false') + '">' +
-        '<span class="en-drs-key">' + (done ? '✓' : row[0]) + '</span>' +
-        '<span><b>' + row[1] + '</b><small>' + row[2] + '</small></span>' +
-        '</button>';
+      return '<button type="button" class="en-drs-item' + (done ? ' done' : '') + '" data-en-drs="' + i + '" aria-pressed="' + done + '"><span class="en-drs-key" aria-hidden="true">' + (done ? '✓' : row[0]) + '</span><span><b>' + row[1] + '</b><small>' + row[2] + '</small></span></button>';
     }).join('');
-  }
-
-  function switchTab(tab) {
-    activeTab = tab;
-    if (!overlay) return;
-    overlay.querySelectorAll('[data-en-tab].en-tab').forEach(function (b) {
-      b.setAttribute('aria-selected', b.getAttribute('data-en-tab') === tab ? 'true' : 'false');
-    });
-    overlay.querySelectorAll('.en-view').forEach(function (v) {
-      v.hidden = v.getAttribute('data-en-view') !== tab;
-    });
-    if (tab === 'gps') renderGpsBox();
   }
 
   function buildOverlay() {
     if (overlay) return overlay;
     if (!document.body) return null;
-    var nz = isNZ();
-    var cards = getCards();
-    var tileOrder = ['bleed', 'choke', 'snake', 'burn', 'bushfire', 'lost'];
-    var tilesHtml = tileOrder.map(function (k) {
-      var c = cards[k];
-      return '<button type="button" class="en-tile ' + c.accent + '" data-en-card="' + c.id + '" aria-expanded="' + (k === activeCardId ? 'true' : 'false') + '">' +
-        '<span class="en-tile-k">' + c.kicker + '</span>' +
-        '<b>' + c.title + '</b>' +
-        '<small>' + c.sub + '</small>' +
-        '</button>';
-    }).join('');
-
-    var auStrip =
-      '<div class="en-num-group">' +
-      '<span class="en-num-tag">AU</span>' +
-      '<a class="en-call-btn' + (nz ? '' : ' primary') + '" href="tel:000">000 / 112</a>' +
-      '<a class="en-call-btn" href="tel:131126">Poisons 13 11 26</a>' +
-      '<a class="en-call-btn" href="tel:132500">SES 132 500</a>' +
-      '</div>';
-    var nzStrip =
-      '<div class="en-num-group">' +
-      '<span class="en-num-tag">NZ</span>' +
-      '<a class="en-call-btn' + (nz ? ' primary' : '') + '" href="tel:111">111 / 112</a>' +
-      '<a class="en-call-btn" href="tel:0800764766">Poisons 0800 764 766</a>' +
-      '</div>';
-
     overlay = document.createElement('div');
-    overlay.id = 'enOverlay';
-    overlay.className = 'en-overlay';
-    overlay.setAttribute('role', 'dialog');
-    overlay.setAttribute('aria-modal', 'true');
-    overlay.setAttribute('aria-labelledby', 'enOverlayTitle');
-    overlay.hidden = true;
-
-    overlay.innerHTML =
-      '<div class="en-panel">' +
-      '  <div class="en-head">' +
-      '    <div class="en-head-title">' +
-      '      <span class="en-fab-dot" aria-hidden="true"></span>' +
-      '      <div><h2 id="enOverlayTitle">Emergency Now · Panic Triage</h2><small>100% Offline · AU + NZ Verified ANZCOR &amp; Civil Defence Steps</small></div>' +
-      '    </div>' +
-      '    <button type="button" class="en-close" id="enCloseBtn" aria-label="Close Emergency Now">Close ✕</button>' +
-      '  </div>' +
-      '  <div class="en-numstrip" aria-label="Australia and New Zealand emergency phone numbers">' +
-      (nz ? nzStrip + auStrip : auStrip + nzStrip) +
-      '  </div>' +
-      '  <div class="en-tabs" role="tablist" aria-label="Emergency tools">' +
-      '    <button type="button" class="en-tab" role="tab" data-en-tab="triage" aria-selected="true">6-Tile Triage</button>' +
-      '    <button type="button" class="en-tab en-tab-cpr" role="tab" data-en-tab="cpr" aria-selected="false">110 BPM CPR</button>' +
-      '    <button type="button" class="en-tab" role="tab" data-en-tab="tsunami" aria-selected="false">Tsunami</button>' +
-      '    <button type="button" class="en-tab" role="tab" data-en-tab="gps" aria-selected="false">Offline GPS / SMS</button>' +
-      '  </div>' +
-      '  <div class="en-body">' +
-      '    <section class="en-view" data-en-view="triage">' +
-      '      <div class="en-tiles" aria-label="Six instant emergency cards">' + tilesHtml + '</div>' +
-      '      <div class="en-card" id="enActionCard" aria-live="polite"></div>' +
-      '    </section>' +
-      '    <section class="en-view" data-en-view="cpr" hidden>' +
-      '      <div class="en-cpr-grid">' +
-      '        <div class="en-cpr-box">' +
-      '          <p class="en-cpr-rule"><b>ANZCOR Target:</b> 30 compressions : 2 breaths (or Hands-Only) at <b>100–120/min (110 BPM)</b>, pushing <b>1/3 chest depth</b> (&gt;5 cm adults). Allow full recoil. Call <b>000 (AU)</b> / <b>111 (NZ)</b> on speaker &amp; get an AED.</p>' +
-      '          <div class="en-cpr-stage">' +
-      '            <div class="en-pulse-ring" id="enCprRing">' +
-      '              <span class="en-pulse-num" id="enCprNum">0</span>' +
-      '              <span class="en-pulse-lbl" id="enCprLbl">READY · 110 BPM</span>' +
-      '            </div>' +
-      '            <div class="en-cpr-metrics">' +
-      '              <div class="en-metric"><small>Elapsed</small><b id="enCprTime">00:00</b></div>' +
-      '              <div class="en-metric"><small>Target Rate</small><b>110 BPM</b></div>' +
-      '              <div class="en-metric"><small>Cycles</small><b id="enCprCycles">0</b></div>' +
-      '              <div class="en-metric"><small>Pushes</small><b id="enCprTotal">0</b></div>' +
-      '            </div>' +
-      '          </div>' +
-      '          <div class="en-cpr-controls">' +
-      '            <button type="button" class="en-cpr-mainbtn" id="enCprToggle" aria-pressed="false">START 110 BPM CPR METRONOME</button>' +
-      '            <div class="en-wake-note" id="enWakeNote" aria-live="polite" hidden></div>' +
-      '            <div class="en-cpr-mode-row" role="group" aria-label="CPR pacing mode">' +
-      '              <button type="button" class="en-mode-btn" data-cpr-mode="30:2" aria-pressed="true">30:2 (30 pushes : 2 breaths)</button>' +
-      '              <button type="button" class="en-mode-btn" data-cpr-mode="hands" aria-pressed="false">Hands-Only (Continuous)</button>' +
-      '            </div>' +
-      '            <div class="en-cpr-subrow">' +
-      '              <button type="button" class="en-btn" id="enCprMute" aria-pressed="false">Sound: ON</button>' +
-      '              <button type="button" class="en-btn" id="enCprReset">Reset Timer</button>' +
-      '              <a class="en-btn" href="' + appLink('app1/books.html#cards/cpr') + '">Full CPR Card →</a>' +
-      '            </div>' +
-      '          </div>' +
-      '        </div>' +
-      '        <div class="en-drs">' +
-      '          <h3>ANZCOR DRSABCD Checklist (Tap to tick)</h3>' +
-      '          <div class="en-drs-list" id="enDrsList"></div>' +
-      '        </div>' +
-      '      </div>' +
-      '    </section>' +
-      '    <section class="en-view" data-en-view="tsunami" hidden>' +
-      '      <div class="en-tsunami-hero">' +
-      '        <h3>Long or Strong, Get Gone!</h3>' +
-      '        <p style="margin:0;font-size:1rem;line-height:1.45">Near any coast: if an earthquake lasts <b>longer than 1 minute</b> OR is <b>hard to stand up in</b>, or the sea suddenly rises, falls, or roars — <b>evacuate immediately on foot or bike</b>. Do NOT wait for sirens or phone alerts.</p>' +
-      '        <div class="en-tsunami-split">' +
-      (nz
-        ? '<div class="en-tstat en-tstat-active"><span class="en-tstat-k">NEW ZEALAND · CIVIL DEFENCE</span><b>Leave ALL tsunami evacuation zones</b><span>Leave ALL tsunami evacuation zones immediately — move as high or as far inland as you can (Long or Strong, Get Gone).</span></div>' +
-          '<div class="en-tstat"><span class="en-tstat-k">AUSTRALIA · BOM / SES</span><b>10 m+ high or 1 km+ inland</b><span>At least 10 m above sea level or 1 km inland (BOM/SES).</span></div>'
-        : '<div class="en-tstat en-tstat-active"><span class="en-tstat-k">AUSTRALIA · BOM / SES</span><b>10 m+ high or 1 km+ inland</b><span>At least 10 m above sea level or 1 km inland (BOM/SES).</span></div>' +
-          '<div class="en-tstat"><span class="en-tstat-k">NEW ZEALAND · CIVIL DEFENCE</span><b>Leave ALL tsunami evacuation zones</b><span>Leave ALL tsunami evacuation zones immediately — move as high or as far inland as you can (Long or Strong, Get Gone).</span></div>') +
-      '        </div>' +
-      '      </div>' +
-      '      <ol class="en-steps">' +
-      '        <li><span class="en-step-n">1</span><span><b>Drop, Cover, and Hold</b> until the shaking stops.</span></li>' +
-      '        <li><span class="en-step-n">2</span><span><b>Move immediately on foot or bike:</b> in <b>Australia (BOM/SES)</b> reach at least <b>10 m above sea level or 1 km inland</b>; in <b>New Zealand</b> leave <b>ALL tsunami evacuation zones</b> immediately — move as high or as far inland as you can (Long or Strong, Get Gone). Roads will jam. If trapped with no high ground, climb to upper floors of a solid concrete building.</span></li>' +
-      '        <li><span class="en-step-n">3</span><span><b>Stay high until official all-clear</b> from local Civil Defence (NZ) or BOM / SES (AU). Stay away from beaches, harbours, estuaries, and rivers for at least <b>24 hours</b> — waves arrive for hours and the first wave is often not the largest.</span></li>' +
-      '      </ol>' +
-      '      <div class="en-card-actions">' +
-      '        <a class="en-btn primary" href="tel:' + emNum() + '">Call ' + emNum() + '</a>' +
-      '        <a class="en-btn" href="' + appLink('app1/index.html#/r/nz/tsunami') + '">Open Full NZ/AU Tsunami Guide →</a>' +
-      '      </div>' +
-      '    </section>' +
-      '    <section class="en-view" data-en-view="gps" hidden>' +
-      '      <div class="en-gps-card">' +
-      '        <h3 style="margin:0 0 6px;font:800 1.2rem/1.2 var(--en-disp)">Offline GPS Lat/Lon &amp; SMS-Ready Location</h3>' +
-      '        <p style="margin:0 0 12px;color:var(--en-ink2);font-size:0.94rem">Device GPS satellites work with <b>zero mobile data or Wi-Fi</b> outdoors. A plain SMS can often punch through weak signal when voice calls fail.</p>' +
-      '        <button type="button" class="en-btn primary" id="enGpsGet" style="width:100%">Get My GPS Coordinates (Offline)</button>' +
-      '        <div class="en-gps-out" id="enGpsOut" aria-live="polite"></div>' +
-      '        <label for="enGpsNote" style="display:block;font-weight:800;font-size:0.88rem">Optional note / nearest road or landmark (for SMS):</label>' +
-      '        <input type="text" id="enGpsNote" class="en-gps-note" placeholder="e.g. 2 people, snakebite on left calf, near creek bridge">' +
-      '        <div class="en-card-actions">' +
-      '          <button type="button" class="en-btn amber" id="enGpsCopyCoord">Copy Lat/Lon</button>' +
-      '          <button type="button" class="en-btn ok" id="enGpsCopySms">Copy SMS Text</button>' +
-      '          <a class="en-btn" id="enGpsSmsLink" href="sms:">Open SMS App →</a>' +
-      '        </div>' +
-      '        <p class="en-gps-status" id="enGpsStatus" aria-live="polite"></p>' +
-      '      </div>' +
-      '    </section>' +
-      '  </div>' +
-      '</div>';
-
+    overlay.id = 'enOverlay'; overlay.className = 'en-overlay'; overlay.hidden = true;
+    overlay.setAttribute('role', 'dialog'); overlay.setAttribute('aria-modal', 'true'); overlay.setAttribute('aria-label', 'Emergency help');
+    overlay.innerHTML = '<div class="en-panel"><div class="en-body" id="enBody"></div>' +
+      '<button type="button" class="en-strip" id="enCprStrip" data-en-go="cpr" hidden>CPR beat is still on. Tap to go back to it</button>' +
+      '<div class="en-foot"><button type="button" class="en-btn" id="enBackBtn">Close</button><a class="en-btn call" id="enCall" href="tel:' + emNum() + '">' + ico('phone') + 'Call ' + emNum() + '</a></div></div>';
     document.body.appendChild(overlay);
-    renderCard(activeCardId);
-    renderDrs();
-    renderGpsBox();
-
-    /* Event delegation inside overlay */
-    overlay.addEventListener('click', function (e) {
-      if (e.target === overlay || e.target.closest('#enCloseBtn')) {
-        closeOverlay();
-        return;
-      }
-      var tabBtn = e.target.closest('[data-en-tab]');
-      if (tabBtn) {
-        switchTab(tabBtn.getAttribute('data-en-tab'));
-        return;
-      }
-      var tileBtn = e.target.closest('[data-en-card]');
-      if (tileBtn) {
-        renderCard(tileBtn.getAttribute('data-en-card'));
-        var ac = document.getElementById('enActionCard');
-        if (ac && ac.scrollIntoView) ac.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        return;
-      }
-      var drsBtn = e.target.closest('[data-en-drs]');
-      if (drsBtn) {
-        var idx = drsBtn.getAttribute('data-en-drs');
-        drsTicks[idx] = !drsTicks[idx];
-        renderDrs();
-        return;
-      }
-      if (e.target.closest('#enCprToggle')) {
-        if (cprState.running) stopCpr(false); else startCpr();
-        return;
-      }
-      if (e.target.closest('#enCprReset')) {
-        resetCpr();
-        return;
-      }
-      var deepLink = e.target.closest('a[href]');
-      if (deepLink) {
-        var href = deepLink.getAttribute('href') || '';
-        if (href && !/^(tel:|sms:)/i.test(href)) {
-          closeOverlay();
-        }
-        return;
-      }
-      var modeBtn = e.target.closest('[data-cpr-mode]');
-      if (modeBtn) {
-        cprState.mode = modeBtn.getAttribute('data-cpr-mode');
-        overlay.querySelectorAll('[data-cpr-mode]').forEach(function (b) {
-          b.setAttribute('aria-pressed', b.getAttribute('data-cpr-mode') === cprState.mode ? 'true' : 'false');
-        });
-        cprState.phase = 'push';
-        cprState.beatInCycle = 0;
-        updateCprUI(null);
-        return;
-      }
-      if (e.target.closest('#enCprMute')) {
-        cprState.muted = !cprState.muted;
-        var mb = document.getElementById('enCprMute');
-        if (mb) {
-          mb.textContent = cprState.muted ? 'Sound: MUTED' : 'Sound: ON';
-          mb.setAttribute('aria-pressed', cprState.muted ? 'true' : 'false');
-        }
-        return;
-      }
-      if (e.target.closest('#enGpsGet')) {
-        requestGps();
-        return;
-      }
-      if (e.target.closest('#enGpsCopyCoord')) {
-        var txt = (gpsData.lat != null && gpsData.lon != null)
-          ? (gpsData.lat.toFixed(5) + ', ' + gpsData.lon.toFixed(5))
-          : 'GPS unavailable — ' + (document.getElementById('enGpsNote').value.trim() || 'no landmark entered');
-        copyText(txt, 'Coordinates copied to clipboard.');
-        return;
-      }
-      if (e.target.closest('#enGpsCopySms')) {
-        copyText(buildSmsText(), 'SMS-ready emergency message copied.');
-        return;
-      }
-    });
-
-    var noteInput = overlay.querySelector('#enGpsNote');
-    if (noteInput) noteInput.addEventListener('input', renderGpsBox);
-
+    overlay.addEventListener('click', onClick);
+    overlay.addEventListener('input', function (e) { if (e.target.id === 'enGpsNote') renderGpsBox(); });
     return overlay;
   }
 
-  var lastFocusedEl = null;
-
-  function getFocusableInOverlay() {
-    if (!overlay) return [];
-    var sel = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
-    return Array.prototype.slice.call(overlay.querySelectorAll(sel)).filter(function (el) {
-      return !el.hidden && el.offsetParent !== null;
-    });
-  }
-
-  function openOverlay(tab, cardId) {
+  function render(v) {
     if (!buildOverlay()) return;
-    lastFocusedEl = document.activeElement;
-    if (cardId) renderCard(cardId);
-    switchTab(tab || 'triage');
-    overlay.hidden = false;
-    document.documentElement.style.overflow = 'hidden';
-    var closeBtn = document.getElementById('enCloseBtn');
-    if (closeBtn) try { closeBtn.focus(); } catch (e) { }
+    view = (v === 'cpr' || v === 'gps' || v === 'tsunami' || getCards()[v]) ? v : 'home';
+    var body = document.getElementById('enBody');
+    body.innerHTML = view === 'home' ? vHome() : view === 'cpr' ? vCpr() : view === 'gps' ? vGps() : view === 'tsunami' ? vTsunami() : vCard(view);
+    document.getElementById('enBackBtn').textContent = view === 'home' ? 'Close' : 'Back';
+    if (view === 'cpr') { renderDrs(); setWakeNote(cprState.wakeNote); }
+    if (view === 'gps') renderGpsBox();
+    updateCprUI(null);
+    overlay.hidden = false; document.documentElement.classList.add('en-open');
+    body.scrollTop = 0;
+    if (window.SKI && SKI.fill) SKI.fill(overlay);
+    var h = body.querySelector('.en-h'); if (h) try { h.focus({ preventScroll: true }); } catch (e) { }
   }
 
-  function closeOverlay() {
+  function depth() { return (history.state && history.state.en) || 0; }
+  function push(v) { try { history.pushState({ en: depth() + 1, v: v }, '', location.href); } catch (e) { } }
+  function go(v) { if (v === view && !overlay.hidden) return; push(v); render(v); }
+
+  function openOverlay(v) {
+    if (!buildOverlay()) return;
+    v = { triage: 'home', '': 'home' }[v || ''] || v;
+    if (overlay.hidden) lastFocusedEl = document.activeElement;
+    push(v); render(v);
+  }
+  function hide() {
     if (!overlay) return;
-    stopCpr(false);
-    overlay.hidden = true;
-    document.documentElement.style.overflow = '';
-    if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
-      try { lastFocusedEl.focus(); } catch (e) { }
-      lastFocusedEl = null;
+    stopCpr(false); overlay.hidden = true; view = 'home'; document.documentElement.classList.remove('en-open');
+    if (lastFocusedEl && lastFocusedEl.focus) { try { lastFocusedEl.focus(); } catch (e) { } } lastFocusedEl = null;
+  }
+  /* true = the beat is on, so stay and say so */
+  function guard() {
+    if (!cprState.running) return false;
+    if (view !== 'cpr') render('cpr');
+    var g = document.getElementById('enGuard'); if (g) { g.hidden = false; g.textContent = 'The beat is still on. Tap Stop the beat first, then leave.'; }
+    return true;
+  }
+  function closeOverlay() {
+    if (!overlay || overlay.hidden || guard()) return;
+    var d = depth(); hide();
+    if (d) { closing = true; history.go(-d); }
+  }
+  window.addEventListener('popstate', function () {
+    if (closing) { closing = false; if (!depth()) return; }
+    var d = depth();
+    if (d) { render(history.state.v); return; }
+    if (overlay && !overlay.hidden) { if (cprState.running) { push(view); guard(); return; } hide(); }
+  });
+
+  function onClick(e) {
+    var t = e.target, b;
+    if (t === overlay || t.closest('#enBackBtn')) { if (view === 'home' || t === overlay) closeOverlay(); else if (depth() > 1) history.back(); else { try { history.replaceState({ en: 1, v: 'home' }, '', location.href); } catch (x) { } render('home'); } return; }
+    if ((b = t.closest('[data-en-go]'))) { go(b.getAttribute('data-en-go')); return; }
+    if ((b = t.closest('a[href]'))) {
+      var href = b.getAttribute('href') || ''; if (/^(tel|sms):/i.test(href)) return;
+      if (guard()) { e.preventDefault(); return; }
+      if (b.href.split('#')[0] === location.href.split('#')[0]) hide();   /* same page, new card: get out of the way. Back reopens the panel. */
+      return;
     }
+    if ((b = t.closest('[data-en-drs]'))) { var i = b.getAttribute('data-en-drs'); drsTicks[i] = !drsTicks[i]; renderDrs(); var n = overlay.querySelector('[data-en-drs="' + i + '"]'); if (n) n.focus(); return; }
+    if (t.closest('#enCprToggle')) { var g = document.getElementById('enGuard'); if (g) g.hidden = true; if (cprState.running) stopCpr(false); else startCpr(); return; }
+    if (t.closest('#enCprReset')) { resetCpr(); return; }
+    if ((b = t.closest('[data-cpr-mode]'))) {
+      cprState.mode = b.getAttribute('data-cpr-mode'); cprState.phase = 'push'; cprState.beatInCycle = 0;
+      overlay.querySelectorAll('[data-cpr-mode]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      updateCprUI(null); return;
+    }
+    if ((b = t.closest('#enCprMute'))) { cprState.muted = !cprState.muted; b.textContent = cprState.muted ? 'Sound is off' : 'Sound is on'; b.setAttribute('aria-pressed', String(cprState.muted)); return; }
+    if (t.closest('#enGpsGet')) { requestGps(); return; }
+    if (t.closest('#enGpsCopySms')) copyText(buildSmsText(), 'Message copied.');
   }
 
   document.addEventListener('keydown', function (e) {
     if (!overlay || overlay.hidden) return;
-    if (e.key === 'Escape') {
-      closeOverlay();
-      return;
-    }
-    if (e.key === 'Tab') {
-      var list = getFocusableInOverlay();
-      if (!list.length) return;
-      var first = list[0], last = list[list.length - 1];
-      if (e.shiftKey) {
-        if (document.activeElement === first || !overlay.contains(document.activeElement)) {
-          e.preventDefault();
-          last.focus();
-        }
-      } else {
-        if (document.activeElement === last || !overlay.contains(document.activeElement)) {
-          e.preventDefault();
-          first.focus();
-        }
-      }
-    }
+    if (e.key === 'Escape') { e.preventDefault(); closeOverlay(); return; }
+    if (e.key !== 'Tab') return;
+    var list = [].filter.call(overlay.querySelectorAll('a[href],button,input,summary'), function (el) { return el.offsetParent !== null; }); if (!list.length) return;
+    var first = list[0], last = list[list.length - 1], a = document.activeElement;
+    if (e.shiftKey && (a === first || !overlay.contains(a) || a.classList.contains('en-h'))) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && (a === last || !overlay.contains(a))) { e.preventDefault(); first.focus(); }
   });
 
-  /* Expose global API for hub buttons and any page */
   window.SKEmergencyNow = {
-    open: openOverlay,
+    open: function (tab, card) { openOverlay(card || tab); },
     close: closeOverlay,
     startCpr: function () { openOverlay('cpr'); startCpr(); },
     stopCpr: function () { stopCpr(false); },
-    resetCpr: function () { resetCpr(); }
+    resetCpr: resetCpr,
+    tiles: tiles, icon: ico
   };
 
-  /* Bind any [data-emergency-now] trigger buttons on the page, and inject persistent FAB on sub-app screens */
+  /* the book pages have a bar of buttons at the bottom: Emergency takes a place in it, so nothing floats over the words */
+  function inBar() {
+    if (document.querySelector('[data-en-bar]')) return true;
+    var nav = document.querySelector('body > nav.nav, body > nav.botnav'), tabs = document.getElementById('tabs');
+    if (nav) {
+      var mine = nav.querySelector('[data-n="saved"],a[href$="#/saved"]'), a = document.createElement('a');
+      a.href = '#'; a.setAttribute('role', 'button'); a.setAttribute('data-emergency-now', '1'); a.setAttribute('data-en-bar', '1'); a.className = 'en-bar-a';
+      a.innerHTML = '<span class="pill i">' + (window.SKI ? SKI('alert') : '!') + '</span>Emergency';
+      if (mine) nav.replaceChild(a, mine); else nav.appendChild(a);
+      return true;
+    }
+    if (tabs && tabs.children.length) {
+      var hunt = tabs.querySelector('a'), el = document.createElement(hunt ? 'a' : 'button');
+      if (hunt) { el.href = '#'; el.setAttribute('role', 'button'); } else el.type = 'button';
+      el.setAttribute('data-emergency-now', '1'); el.setAttribute('data-en-bar', '1'); el.className = 'en-bar-t';
+      el.innerHTML = hunt ? '<span class="en-ex" aria-hidden="true">!</span>Emergency' : '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 21h20zM12 10v5M12 18v.1"/></svg>Emergency';
+      tabs.appendChild(el);
+      return true;
+    }
+    return false;
+  }
   function mount() {
     if (!document.body) return;
-    document.addEventListener('click', function (e) {
-      var trig = e.target.closest && e.target.closest('[data-emergency-now]');
+    window.addEventListener('click', function (e) {   /* first in line, so the older SOS sheet does not open as well */
+      var trig = e.target.closest && e.target.closest('[data-emergency-now],button[data-sos],a.lib-sos,a.fab');
       if (!trig) return;
-      e.preventDefault();
-      var tab = trig.getAttribute('data-en-open-tab') || 'triage';
-      var card = trig.getAttribute('data-en-open-card') || '';
-      openOverlay(tab, card);
-    });
-
-    /* Sub-app pages (app1..app5) get the persistent 1-Tap EMERGENCY NOW floating button */
-    if (!isHub && !document.getElementById('enFabBtn')) {
-      var fab = document.createElement('button');
-      fab.id = 'enFabBtn';
-      fab.type = 'button';
-      var isHunt = /\/hunt\.html$/i.test(path);
-      fab.className = 'en-fab' + (isHunt ? ' en-fab-hunt' : '');
-      fab.setAttribute('data-emergency-now', '1');
-      fab.setAttribute('aria-label', 'Open Emergency Now panic triage and 110 BPM CPR metronome');
-      fab.innerHTML = '<span class="en-fab-dot" aria-hidden="true"></span><span>Emergency Now</span>';
-      document.body.appendChild(fab);
-      if (document.body.classList) document.body.classList.add('has-en-fab');
+      e.preventDefault(); e.stopImmediatePropagation();
+      openOverlay(trig.getAttribute('data-en-open-card') || trig.getAttribute('data-en-open-tab'));
+    }, true);
+    if (!isHub) {
+      if (inBar()) { var tb = document.getElementById('tabs'); if (tb && window.MutationObserver) new MutationObserver(inBar).observe(tb, { childList: true }); }   /* the hunting page redraws its bar */
+      else if (!document.getElementById('enFabBtn')) {
+        var fab = document.createElement('button');
+        fab.id = 'enFabBtn'; fab.type = 'button'; fab.className = 'en-fab'; fab.setAttribute('data-emergency-now', '1');
+        fab.textContent = 'Emergency';
+        document.body.appendChild(fab); document.body.classList.add('has-en-fab');
+      }
     }
+    /* opened from another page or from the home screen: index.html#emergency, or coming Back from a card */
+    var hs = /^#emergency(?:\/([a-z]+))?$/.exec(location.hash);
+    if (hs) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { } openOverlay(hs[1] || 'home'); }
+    else if (depth()) render(history.state.v);
   }
+  window.addEventListener('hashchange', function () { var h = /^#emergency(?:\/([a-z]+))?$/.exec(location.hash); if (h && isHub) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { } openOverlay(h[1] || 'home'); } });
+  window.addEventListener('pageshow', function (e) { if (e.persisted && depth() && (!overlay || overlay.hidden)) render(history.state.v); });
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
   else mount();

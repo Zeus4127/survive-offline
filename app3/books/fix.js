@@ -130,7 +130,7 @@ body: `<ol><li>Pull over, <b>engine off</b>, everyone out and at least 30 m away
 <li>EV or hybrid: tell 000 it's an EV; don't fight a battery fire.</li>
 <li>In dry grass, the car fire can start a grass fire: move people well clear and tell 000.</li></ol>` },
 { id: 'floodcar', icon: '🌊', t: 'Car in flood water', k: 'car in water flood swept away sinking escape window seatbelt',
-body: `<div class="danger">Never drive into flood water. 15 cm can float a small car; 30 cm can float a 4WD.</div>
+body: `<div class="danger">Never drive into flood water. 15 cm of flowing water can float a small car, 30 cm a mid-sized car, and 45 cm a large 4WD.</div>
 <ol><li><b>If the car is in water: get out early.</b> Seatbelts off (children first, oldest helps youngest).</li>
 <li><b>Windows down</b> straight away, while the electrics still work. Climb out the window. Don't wait for the car to fill to open a door.</li>
 <li>Window won't open: a window-breaker tool (keep one in reach) on a side window corner. Windscreens are very hard to break.</li>
@@ -165,7 +165,7 @@ body: `<ol><li><b>Too much load:</b> add up what's running. Turn things off and 
 { id: 'gas', icon: '🔥', t: 'Smell gas', k: 'gas leak smell lpg',
 body: `<ol><li>No flames, no switches, no phones in the room.</li><li>Turn off at the cylinder or meter if safe.</li><li>Open up, get everyone out.</li><li>From outside: gas emergency line or 000.</li></ol><p>More: <a href="books.html#pro/gas">Gas</a>.</p>` },
 { id: 'shock', icon: '⚡', t: 'Someone got an electric shock', k: 'electric shock electrocution power line',
-body: `<ol><li><b>Don't touch them</b> while they may still be in contact with power.</li><li>Turn off the power at the main switch or pull the plug. Fallen power line: stay 8 m away, call 000.</li><li>Call <b>000</b>. Start CPR if they are not breathing normally.</li><li>Every shock needs checking by a doctor, even if they feel OK.</li></ol>
+body: `<ol><li><b>Don't touch them</b> while they may still be in contact with power.</li><li>Turn off the power at the main switch or pull the plug. Fallen power line: stay at least 10 m away, call 000.</li><li>Call <b>000</b>. Start CPR if they are not breathing normally.</li><li>Every shock needs checking by a doctor, even if they feel OK.</li></ol>
 <p>First aid: <a href="xapp:1/survive.html#/g/firstaid">Survive &amp; Hunt</a>. The cause: <a href="books.html#pro/electrical">call an electrician</a>.</p>` }
   ]
 });

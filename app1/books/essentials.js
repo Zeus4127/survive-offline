@@ -1,4 +1,4 @@
-/* Essentials (Book 5 of Survive & Hunt (app 1); apps: 2 Food, Water & Health, 3 Machines, Power & Build, 4 Knowledge & People): the most useful basics from each of the other Survival Library apps, about a tenth of
+/* Essentials (Book 5 of Survive & Hunt (app 1); apps: 2 Food, Water & Health, 3 Machines, Power & Build, 4 People & Groups): the most useful basics from each of the other Survival Library apps, about a tenth of
    each subject. Our own words. Each chapter names the full app it comes from. Content rules apply: no medicine doses
    without a named source, healing plants show the evidence, no vehicle break-in steps, licensed trades for wiring and gas,
    nothing on making weapons, ammunition or explosives. */
@@ -69,7 +69,7 @@ Book.add({
         '<li><b>Repairs:</b> duct tape, cable ties, wire, epoxy and a sewing kit fix most gear for long enough to get home.</li>' +
         '<li><b>Licensed work:</b> fixed wiring, gas, plumbing, asbestos and structural building work must be done by licensed tradespeople (see Jobs for a licensed pro).</li></ul>' },
     { id: 'knowledge', icon: '🧠', t: 'Knowledge: handy numbers and skills', k: 'maths conversions units navigation stars knowledge teaching',
-      body: '<p class="muted">The short version. The full version is in the Survival Knowledge app <a class="xapp" href="xapp:4/books.html">Knowledge &amp; People</a>.</p><ul>' +
+      body: '<p class="muted">The short version. The full version is in the Survival Knowledge app <a class="xapp" href="xapp:4/books.html">People &amp; Groups</a>.</p><ul>' +
         '<li><b>Conversions:</b> 1 inch = 2.54 cm; 1 mile = 1.61 km; 1 nautical mile = 1.852 km; 1 gallon (US) = 3.79 L; 1 lb = 0.454 kg; 100 km/h = about 28 m per second.</li>' +
         '<li><b>Temperature:</b> °F = °C × 1.8 + 32. Water boils at 100°C at sea level, a little lower in the mountains.</li>' +
         '<li><b>Distance by hand:</b> at arm\'s length, one finger width covers about 2 degrees, a fist about 10 degrees. Rough time to sunset: hold your hand sideways at arm\'s length; each finger between the sun and the horizon is roughly 10 to 15 minutes.</li>' +
@@ -77,14 +77,14 @@ Book.add({
         '<li><b>Calories:</b> an active adult needs about 2000 to 3000 a day; more in cold or heavy work.</li>' +
         '<li>Use the calculators in Tools for water, walking time, fuel and bearings.</li></ul>' },
     { id: 'people', icon: '🤝', t: 'People: groups, safety, laws and staying sane', k: 'people group leader security laws licences mental health stress',
-      body: '<p class="muted">The short version. The full version is in the Survival Knowledge app <a class="xapp" href="xapp:4/books.html">Knowledge &amp; People</a>.</p><ul>' +
+      body: '<p class="muted">The short version. The full version is in the Survival Knowledge app <a class="xapp" href="xapp:4/books.html">People &amp; Groups</a>.</p><ul>' +
         '<li><b>Leading a group:</b> one clear leader for each task, agreed plans, short daily check-ins, fair shares of work and food, and a plan for when people disagree.</li>' +
         '<li><b>Security at home:</b> good locks, lights and neighbours who know each other. Do not confront intruders; get out or lock yourself in and call 000.</li>' +
         '<li><b>Laws that matter:</b> firearms licences and safe storage, fishing and boating licences, hunting permits and landholder permission, fire bans, and protected native plants and animals. Rules differ by state; check the official site.</li>' +
         '<li><b>Staying sane:</b> keep routines, sleep, move your body, talk to people, and limit doom-scrolling. Stress after a disaster is normal.</li>' +
         '<li><b>Help lines:</b> Lifeline 13 11 14, Beyond Blue 1300 22 4636, Kids Helpline 1800 55 1800. In danger, call 000.</li></ul>' },
     { id: 'kids', icon: '🧒', t: 'Kids: safety skills to teach', k: 'kids children lost hug a tree teach safety water',
-      body: '<p class="muted">The short version. The full version is in the Survival Knowledge app <a class="xapp" href="xapp:4/books.html">Knowledge &amp; People</a>.</p><ul>' +
+      body: '<p class="muted">The short version. The full version is in the Survival Knowledge app <a class="xapp" href="xapp:4/books.html">People &amp; Groups</a>.</p><ul>' +
         '<li><b>If you are lost, stay put:</b> "hug a tree". Stay in one place, keep warm, and answer when people call. Searchers find kids faster when they stop moving.</li>' +
         '<li>Give each child a whistle and teach "three blasts means help".</li>' +
         '<li>Teach them their full name, an adult\'s phone number, and how to call 000 (and to tell the operator where they are).</li>' +

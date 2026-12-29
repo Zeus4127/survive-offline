@@ -29,6 +29,12 @@
       '<tr><td><b>Suicide Crisis Helpline</b> (7 am to midnight)</td><td>0508 828 865</td></tr><tr><td><b>Samaritans</b> (24 hours)</td><td>0800 726 666</td></tr>' +
       '<tr><td><b>Depression Helpline</b> (24 hours)</td><td>0800 111 757, or text 4202</td></tr><tr><td><b>Youthline</b> (24 hours)</td><td>0800 376 633, or text 234</td></tr>' +
       '<tr><td><b>Family violence: Are You OK</b> (24 hours)</td><td>0800 456 450</td></tr><tr><td><b>Alcohol Drug Helpline</b> (24 hours)</td><td>0800 787 797</td></tr></table>'],
+    [rx('img/fig_(bleed|choking|hypowrap|marks|solartilt)\\.svg'), 'img/fig_$1_nz.svg'],
+    [rx('111 does not take normal texts\\.'), '111 only takes texts from phones registered for 111 TXT.'],
+    [rx('111; 112 works on most mobiles\\.'), '111.'],
+    [rx('111 or 112\\.'), '111.'],
+    [rx('111\\. Put the phone on speaker\\. 112 works on most mobiles worldwide\\.'), '111. Put the phone on speaker.'],
+    [rx('In Australia you cannot text 000\\.'), 'You can only text 111 if you registered for 111 TXT first.'],
     [rx('In Australia, 131 444 is the non-urgent police line'), '105 is the non-urgent police line'],
     [rx('1800RESPECT \\(1800 737 732\\)'), 'Are You OK (0800 456 450)'],
     [rx('MensLine \\(1300 78 99 78\\) helps men who want to stop using violence'), 'it also helps people who want to change their own behaviour'],
@@ -49,7 +55,7 @@
     [rx('Police non-emergency \\(most states\\): <b>131 444'), 'Police non-emergency: <b>105'],
     [rx('[Cc]all the SES on ' + B + '132 500' + E + ' for storm and flood (?:damage )?help'), 'Call your local council for storm and flood help, or 111 if life or property is in danger'],
     [rx('SES for storm and flood help: ' + B + '132 500' + E), 'Storm and flood help: your local council, or <b>111</b> if life or property is in danger'],
-    [rx('stay 8 m away and call 13 19 09 or your network'), 'stay well away and call your power lines company'],
+    [rx('stay at least 10 m away and call 000 and your electricity network'), 'stay at least 10 m away and call 111 and your power lines company'],
     [rx('Lifeline:? ?( on)? ?(?:<b>|\\()?13 11 14(?:<\\/b>|\\))?(?! \\(AU\\))'), '1737 (free call or text)'],
     [rx('Beyond Blue( on)? ?' + B + '1300 22 4636'), 'Depression Helpline$1 0800 111 757'],
     [rx('MensLine 1300 78 99 78'), 'Samaritans 0800 726 666'],
@@ -58,9 +64,24 @@
     [rx('Kids Helpline( <b>)?(?: )?1800 55 1800'), function (m, b) { return 'Youthline' + (b || ' ') + '0800 376 633'; }],
     [rx('National Alcohol and Other Drug Hotline( on)? (<b>)?1800 250 015'), function (m, o, b) { return 'Alcohol Drug Helpline' + (o || '') + ' ' + (b || '') + '0800 787 797'; }],
     [rx('healthdirect( on)? 1800 022 222', 'gi'), 'Healthline$1 0800 611 116'],
-    [rx('(Healthline 0800 611 116 \\(24 hours, free), a nurse answers'), '$1, trained health staff answer'],
+    [rx('police, fire or SES'), 'police, fire or Civil Defence'],
+    [rx('police and SES volunteers'), 'Police and LandSAR / Civil Defence volunteers'],
+    [rx('the SES does dangerous roofs'), 'emergency services handle dangerous roofs'],
+    [rx('call the SES or an arborist'), 'call Civil Defence, your local council or an arborist'],
+    [rx('call the Royal Flying Doctor Service or healthdirect'), 'call Healthline (0800 611 116)'],
+    [rx('The Royal Flying Doctor Service gives remote medical advice'), 'Healthline (0800 611 116) gives free 24-hour health advice and 111 coordinates rescue'],
+    [rx('the RFDS and nearest-hospital numbers'), 'Healthline (0800 611 116) and nearest-hospital numbers'],
+    [rx('for your waters \\(BOM\\)'), 'for your waters (MetService)'],
+    [rx('Bureau of Meteorology coastal waters forecast \\(bom\\.gov\\.au, or the BOM app\\)'), 'MetService marine forecast (metservice.com)'],
+    [rx('Bureau of Meteorology aviation forecasts through NAIPS or the BOM aviation site'), 'MetService / Airways PreFlight aviation forecasts (gopreflight.co.nz)'],
+    [rx('Check BOM (warnings|aviation forecasts)'), 'Check MetService $1'],
+    [rx('Bureau of Meteorology'), 'MetService'],
+    [rx('PLB registered with AMSA'), 'PLB registered with Rescue Coordination Centre NZ (beacons.org.nz)'],
+    [rx('(<b>)?[Rr]egister(?: (?:your PLB|it))?(?:<\\/b>)?(?: free)? with AMSA'), function (m, b) { return (b ? '<b>Register your PLB</b>' : (/^r/.test(m) ? 'register' : 'Register')) + ' with Rescue Coordination Centre NZ (beacons.org.nz)'; }],
+    [rx('registered with AMSA'), 'registered with Rescue Coordination Centre NZ (beacons.org.nz)'],
+    [rx('call AMSA on the number on the beacon'), 'call Rescue Coordination Centre NZ on the number on the beacon'],
     [rx('1800 675 888(?! \\(Aus)'), '1800 675 888 (Australian number)'],
-    [rx('1800 088 200(?! \\(Aus)'), '1800 088 200 (Australian number)'],
+    [rx('1800 088 200(?! \\(Aus)'), '0800 433 7111 (NZ Diver Emergency Service)'],
     [rx('Australian Poisons Information Centres(<\\/b>)?: 13 11 26'), 'National Poisons Centre$1: 0800 764 766'],
     [rx('Poisons Information Centre'), 'National Poisons Centre'],
     [rx('24 hours, Australia-wide'), '24 hours, all of New Zealand'],
@@ -68,7 +89,7 @@
     [rx('tel:000'), 'tel:111']
   ];
   function swap(s) {
-    if (code === 'au' || typeof s !== 'string' || !/000|112|1[38]|Poisons/.test(s)) return s;
+    if (code === 'au' || typeof s !== 'string' || !/000|111|112|1[38]|Poisons|SES|BOM|Bureau|AMSA|RFDS|Royal Flying|healthdirect|fig_(?:bleed|choking|hypowrap|marks|solartilt)/.test(s)) return s;
     if (code !== 'nz') return s;
     NZ.forEach(function (r) { s = s.replace(r[0], r[1]); });
     /* bare 000: never part of a bigger number (10 000, 1,000), and never where the text says "Australia ... 000" */
@@ -89,7 +110,7 @@
     return o;
   }
   var AUBOOK = /^(fauna|edible_plants|edible_animals|animals|hunt|hguides|pest|fishing|rules|grow)$/;
-  function isAu(b, c) { return code === 'nz' && b.id !== 'nz' && (AUBOOK.test(b.id) || /Australia|your state|\bSES\b|Fire Danger|Bureau of Meteorology|\bACMA\b|snake/i.test((c.t || '') + (c.q || '') + (c.body || ''))); }
+  function isAu(b, c) { return code === 'nz' && b.id !== 'nz' && (AUBOOK.test(b.id) || /Australia|your state|\bSES\b|Fire Danger|Bureau of Meteorology|\bACMA\b|\bAMSA\b|\bRFDS\b|Royal Flying Doctor|snake/i.test((c.t || '') + (c.q || '') + (c.body || ''))); }
 
   var SKC = window.SKC = {
     code: code, name: PACK[code].name, em: PACK[code].em, poi: PACK[code].poi, packs: PACK, swap: swap, isAu: isAu,
@@ -126,6 +147,7 @@
       if (n.nodeType === 3) { var v = swap(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v.replace(/<\/?b>/g, ''); return; }
       if (n.nodeType !== 1 || /^(SCRIPT|STYLE|TEXTAREA|INPUT|SVG)$/i.test(n.nodeName)) return;
       if (n.nodeName === 'A' && /^tel:/.test(n.getAttribute('href') || '')) { var h = swap(n.getAttribute('href')); if (h !== n.getAttribute('href')) n.setAttribute('href', h); }
+      if (n.nodeName === 'IMG' && n.getAttribute('src')) { var sr = swap(n.getAttribute('src')); if (sr !== n.getAttribute('src')) n.setAttribute('src', sr); }
       for (var c = n.firstChild; c; c = c.nextSibling) text(c);
     }
     [].forEach.call(document.querySelectorAll('.nums'), function (n) {

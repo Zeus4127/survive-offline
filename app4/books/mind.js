@@ -45,10 +45,10 @@ Book.add({ id: 'mind', title: 'Staying sane', icon: '🧠', sub: 'People', tile:
     body: '<ul><li>Children take their cues from the adults. Stay as calm as you can around them, and save your worrying for when they are asleep.</li>' +
     '<li>Answer questions honestly and simply. Tell them what is being done to keep them safe.</li><li>Expect going backwards for a while: bedwetting, clinginess, tantrums. Be patient.</li>' +
     '<li>Play is how children process things; let them play out what happened.</li><li>Keep bedtime routines; extra cuddles and night lights are fine.</li></ul>' +
-    '<p>More on keeping children learning and busy: <a href="books.html#kids">Teaching children</a>.</p>' },
+    '<p>More on keeping children learning and busy: <a href="books.html#teaching">Teaching children</a>.</p>' },
   { id: 'living', icon: '🏠', t: 'Living close together', k: 'cabin fever crowded space privacy tension',
     body: '<ul><li>Everyone needs a little <b>private space</b>, even a corner with a curtain, and some <b>time alone</b>. Build it into the roster.</li>' +
-    '<li>Agree <b>quiet hours</b>.</li><li>Small irritations grow: raise them early and kindly (see <a href="books.html#group/conflict">Sorting out conflict</a>).</li>' +
+    '<li>Agree <b>quiet hours</b>.</li><li>Small irritations grow: raise them early and kindly (see <a href="books.html#rules/conflict">Sorting out conflict</a>).</li>' +
     '<li>Get outside every day.</li><li>Couples need time to talk away from the children and the group.</li></ul>' +
     '<h3>Simple agreements that prevent most friction</h3><ul><li>Noise: no music or loud talk after a set hour.</li><li>Kitchen: whoever cooks does not wash up.</li>' +
     '<li>Shared items: return them where they came from, clean.</li><li>Knock before entering anyone\'s sleeping space.</li>' +
@@ -74,7 +74,7 @@ Book.add({ id: 'mind', title: 'Staying sane', icon: '🧠', sub: 'People', tile:
     body: '<p>Short tempers are common under stress, hunger and tiredness. Anger itself is not the problem; what you do with it is.</p><ul>' +
     '<li><b>Know your early signs</b>: jaw tight, voice rising, hot face. That is the moment to act.</li><li><b>Walk away</b> for 20 minutes. Say "I need a break, I\'ll come back" so it isn\'t storming off.</li>' +
     '<li><b>Burn it off</b>: chop wood, walk fast, dig.</li><li><b>Check the basics</b>: hungry, tired, in pain, drinking?</li>' +
-    '<li>Come back and talk about the problem when calm (see <a href="books.html#group/conflict">Sorting out conflict</a>).</li></ul>' +
+    '<li>Come back and talk about the problem when calm (see <a href="books.html#rules/conflict">Sorting out conflict</a>).</li></ul>' +
     '<div class="danger">If anger is turning into threats or violence at home, that is family violence. Call 000 in danger. 1800RESPECT (1800 737 732) helps people experiencing it; MensLine (1300 78 99 78) helps men who want to stop using violence.</div>' },
   { id: 'alcohol', icon: '🍺', t: 'Alcohol and drugs under stress', k: 'alcohol drinking drugs addiction withdrawal coping',
     body: '<ul><li>Drinking more is one of the most common ways people cope with disasters, and one of the worst. It deepens low moods, wrecks sleep and causes fights and accidents.</li>' +

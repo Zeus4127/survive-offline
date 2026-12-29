@@ -13,8 +13,8 @@ Book.add({
         '<li><b>Protect breeding animals.</b> Eat surplus males and old stock; never eat the breeding females or the best sire in a hungry winter.</li>' +
         '<li><b>Shelter and fuel</b> for the first winter (see Machines, Power &amp; Build).</li>' +
         '<li><b>Skills over stuff.</b> Write down what each person knows. Teach every skill to at least two others.</li>' +
-        '<li><b>Organise.</b> Shared labour, shared tools, a food store under group control, and fair rules (see Knowledge &amp; People).</li></ol>' +
-        '<p class="xnote">Running a group, trading and keeping order: <a class="xapp" href="xapp:4/index.html">Knowledge &amp; People</a>. Shelter, tools, power: <a class="xapp" href="xapp:3/index.html">Machines, Power &amp; Build</a>.</p>' },
+        '<li><b>Organise.</b> Shared labour, shared tools, a food store under group control, and fair rules (see People &amp; Groups).</li></ol>' +
+        '<p class="xnote">Running a group, trading and keeping order: <a class="xapp" href="xapp:4/index.html">People &amp; Groups</a>. Shelter, tools, power: <a class="xapp" href="xapp:3/index.html">Machines, Power &amp; Build</a>.</p>' },
     { id: 'soil', icon: '🪱', t: 'Soil fertility without fertiliser', k: 'soil fertility manure green manure legumes crop rotation humanure compost nitrogen',
       body: '<p>Every harvest removes nutrients. Without bought fertiliser, they must come back from manure, compost, legumes and ash, or yields fall year after year.</p>' +
         '<ul><li><b>Legumes</b> (beans, peas, clover, lucerne, broad beans, cowpeas) carry bacteria on their roots that fix nitrogen from the air. Grow them in every rotation and dig in or compost the leftover plants.</li>' +

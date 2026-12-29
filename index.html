@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0B1215">
-<title>Survival Knowledge: five books that work with no internet</title>
-<meta name="description" content="Survival guides for Australia and New Zealand: first aid, water, food, power, building and running a group. Saves itself to your phone and keeps working offline.">
+<title>Survive Offline: first aid and survival guides that work with no signal</title>
+<meta name="description" content="Free emergency steps, first aid and five survival books for Australia and New Zealand. Saves itself to your phone and keeps working with no internet.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
+<script>try{document.documentElement.setAttribute('data-sk-theme',localStorage.getItem('sk.hub.theme')||'dark')}catch(e){}</script>
 <link rel="stylesheet" href="hub.css">
 <link rel="stylesheet" href="emergency-now.css">
 <script src="site.js"></script><script src="country.js"></script>
-
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -21,7 +21,7 @@
       "@type": "SoftwareApplication",
       "@id": "https://zeus4127.github.io/survive-offline#entity",
       "name": "Survive Offline",
-      "description": "Survive Offline is a 100% offline-first Australian and New Zealand (AU+NZ) preparedness, first aid, bushcraft, and wildlife reference system available today as a live Web PWA (with AU/NZ country picker, 12-chapter NZ guide, wildlife media, Field Dark/Daylight/Night Red modes, and NHMRC bleach water-dosing guidance) and Standard Android app (v4.23, ~414 MB). Five dedicated 1 GB+ Big offline Android apps (v3.0.6) are coming soon and not released yet.",
+      "description": "Survive Offline is a 100% offline-first Australian and New Zealand (AU+NZ) preparedness, first aid, bushcraft, and wildlife reference system available today as a live Web PWA (with AU/NZ country picker, 12-chapter NZ guide, wildlife media, Field Dark/Daylight/Night Red modes, and bleach water-dosing guidance) and Standard Android app (v4.23, ~414 MB). Five dedicated 1 GB+ Big offline Android apps (v3.0.6) are coming soon and not released yet.",
       "url": "https://zeus4127.github.io/survive-offline/",
       "applicationCategory": "ReferenceApplication",
       "operatingSystem": "Web PWA, Android",
@@ -45,7 +45,7 @@
           "name": "Does Survive Offline work completely without mobile signal or Wi-Fi?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Both the live Web PWA (once cached) and the Standard Android app (v4.23) are built offline-first so guides, checklists, and references open in Airplane Mode without network access."
+            "text": "Yes. Both the live Web PWA (once it has finished saving to the phone) and the Standard Android app (v4.23) are built offline-first so guides, checklists, and references open in Airplane Mode without network access."
           }
         },
         {
@@ -53,7 +53,7 @@
           "name": "Is Survive Offline tailored for Australia and New Zealand?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. The live Web PWA includes an AU/NZ country picker, a 12-chapter New Zealand guide, metric units, NHMRC bleach water-dosing guidance, and official AU (000 / 112, Poisons 13 11 26, SES 132 500) and NZ (111 / 112, Poisons 0800 764 766) emergency numbers."
+            "text": "Yes. The live Web PWA includes an AU/NZ country picker, a 12-chapter New Zealand guide, metric units, bleach water-dosing guidance, and official AU (000 / 112, Poisons 13 11 26, SES 132 500) and NZ (111 / 112, Poisons 0800 764 766) emergency numbers."
           }
         },
         {
@@ -87,156 +87,116 @@
 </script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to emergency help</a>
 <header class="bar">
-  <div class="brand"><span class="logo"><img src="icon-192.png" alt=""></span><span>Survival Knowledge</span></div>
-  <div class="bar-right">
-    <button type="button" class="en-hdr-btn" id="hdrEmergencyBtn" data-emergency-now="1" aria-label="Open Emergency Now panic triage and 110 BPM CPR metronome"><span class="en-fab-dot" aria-hidden="true"></span><span>Emergency Now</span></button>
-    <div id="net" class="net" aria-live="polite"><span class="dot"></span><span id="netTxt">Checking…</span></div>
-  </div>
+  <span class="brand"><img src="icon-192.png" alt="" width="32" height="32"><span>Survive Offline</span></span>
+  <span id="net" class="net" role="status"><span class="dot"></span><span id="netTxt">Online</span></span>
 </header>
 
-<main>
-<div class="status" id="status" aria-live="polite"><span class="sdot"></span><span id="statusTxt">Saving to this phone, stay online…</span><span class="spct" id="spct"></span></div>
-<div class="upd hide" id="upd"><span>A newer version is saved and ready.</span><button id="updBtn" type="button">Use it now</button></div>
-<section class="hero">
-  <p class="eyebrow">Australia and New Zealand · free · works with no internet</p>
-  <h1>If the power, phones and shops stop, <span>this still works.</span></h1>
-  <p class="lead">Five survival books in one place: first aid, water, food, machines, power, building and running a group. Open this site once and it saves itself to your phone. After that it keeps working with no internet.</p>
-  <div class="country-row">
-    <div class="country"><span>I am in</span><span id="country"></span></div>
-    <div class="theme-pick" role="group" aria-label="Display mode" data-design-panel="1">
-      <button type="button" data-theme="dark" aria-pressed="true">Field Dark</button>
-      <button type="button" data-theme="day" aria-pressed="false">Daylight</button>
-      <button type="button" data-theme="red" aria-pressed="false">Night Red</button>
-    </div>
+<main id="main">
+<h1>Emergency help that works with no signal</h1>
+
+<section id="now" aria-label="Emergencies">
+  <p class="lead">Tap what is happening.</p>
+  <div class="en-tiles" id="nowTiles">
+    <button type="button" class="en-tile top" data-emergency-now="1" data-en-open-card="cpr"><b>Not breathing</b></button>
+    <a class="en-tile" href="app1/index.html#/r/cards/bleed"><b>Severe bleeding</b></a>
+    <a class="en-tile" href="app1/index.html#/r/cards/choke"><b>Choking</b></a>
+    <a class="en-tile" href="app1/index.html#/r/cards/snake"><b>Snakebite</b></a>
   </div>
-  <div class="hero-cta">
-    <button type="button" class="start em-cta" id="heroEmergencyBtn" data-emergency-now="1"><i class="ski" data-i="pulse"></i><span><b>EMERGENCY NOW</b><small>6-Tile Panic · 110 BPM CPR · Tsunami · GPS</small></span><i class="ski go" data-i="arrow"></i></button>
-    <a class="start" id="startA" href="app1/index.html#/b/sk72"><i class="ski" data-i="compass"></i><span><b>Start here</b><small>The first 72 hours, in order</small></span><i class="ski go" data-i="arrow"></i></a>
+  <div class="callrow">
+    <a class="en-btn call" id="callEm" href="tel:000"><i class="ski" data-i="phone"></i><span>Call 000</span></a>
+    <button type="button" class="en-btn" data-emergency-now="1"><span>Poisons, SES, location, more</span></button>
   </div>
 </section>
 
-<section class="sec" id="modes" aria-label="Two real-world survival modes">
-  <div class="mode-head">
-    <div>
-      <p class="mode-k">Two Real-World Grid-Down Modes · Zero Fluff</p>
-      <h2>Staying Home or On Foot?</h2>
-    </div>
-    <span class="mode-em" id="modeEmNote">AU Emergency: <b>000</b> (112 mobile) · Poisons: <b>13 11 26</b></span>
-  </div>
-  <div class="mode-tabs" role="tablist" aria-label="Choose your survival scenario">
-    <button type="button" class="mode-tab" role="tab" id="tab-home" data-mode="home" aria-selected="true" aria-controls="panel-home">
-      <b>1. Staying Home (Bug-In)</b>
-      <small>Home quantities ("what you need 10 of"), water, power, food, sanitation, medical &amp; local supply runs</small>
-    </button>
-    <button type="button" class="mode-tab" role="tab" id="tab-foot" data-mode="foot" aria-selected="false" aria-controls="panel-foot">
-      <b>2. On Foot (Bug-Out)</b>
-      <small>Smart movement near reliable water, roads, rail/river corridors &amp; supply stops — never blind bush treks</small>
-    </button>
-  </div>
-  <div id="modeBody" class="mode-body"></div>
+<section id="find" aria-label="Search">
+  <form class="search" id="sf" role="search" action="search.html">
+    <i class="ski" data-i="search"></i>
+    <input id="q" name="q" type="search" placeholder="Snake bite, boil water, solar" autocomplete="off" autocapitalize="none" enterkeyhint="search" aria-label="Search emergencies and all five books">
+    <button type="submit">Search</button>
+  </form>
+  <div id="qhits"></div>
 </section>
 
-<section class="sec" id="calcs" aria-label="Offline survival calculators">
-  <details class="calcs-acc" id="calcsAcc">
-    <summary class="calcs-sum">
-      <div class="calcs-sum-txt">
-        <p class="mode-k">100% Offline · Metric AU/NZ Units · Zero Network</p>
-        <h2>Offline Survival Calculators (4 tools)</h2>
-        <small>Bleach water dosing &amp; timer · Windchill · Rations &amp; water carry · Solar &amp; battery runtime</small>
-      </div>
-      <span class="calcs-sum-pill">Open tools</span>
-    </summary>
-    <div class="calcs-acc-body">
-      <div class="calcs-acc-bar">
-        <button type="button" class="en-hdr-btn" data-emergency-now="1" data-en-open-tab="cpr">110 BPM CPR Metronome →</button>
-      </div>
-      <div id="calcsGrid" class="calcs-grid"></div>
-    </div>
+<section class="save" id="save" aria-label="Saved on this phone">
+  <p class="save-t" id="saveT">Saving the emergency cards…</p>
+  <div class="bar2" id="barBox" hidden><span id="bar" style="width:0"></span></div>
+  <p id="saveP" hidden></p>
+  <div class="save-b"><button id="saveBtn" class="en-btn strong" type="button" hidden>Save it all (65 MB)</button><button id="inst" class="en-btn" type="button" hidden>Add to home screen</button></div>
+</section>
+
+<section class="set" aria-label="Settings">
+  <div class="country"><span>Country</span><span id="country"></span></div>
+  <div class="country"><span>Screen</span><div class="seg" role="group" aria-label="Screen colours" data-design-panel="1">
+    <button type="button" data-theme="dark" aria-pressed="true">Dark</button>
+    <button type="button" data-theme="day" aria-pressed="false">Sunlight</button>
+    <button type="button" data-theme="red" aria-pressed="false">Night red</button>
+  </div></div>
+</section>
+
+<section class="sec" id="modes">
+  <h2>Get ready before it happens</h2>
+  <a class="row strong" id="startA" href="app1/index.html#/b/sk72"><i class="ski" data-i="clock"></i><span><b>The first 72 hours</b><small>What to do, in order. Start here</small></span><i class="ski go" data-i="arrow"></i></a>
+  <div id="modeBody"></div>
+</section>
+
+<section class="sec" id="calcs">
+  <details class="fold" id="calcsAcc">
+    <summary><i class="ski" data-i="calc"></i><span><b>Calculators</b><small>Water, cold, food, battery</small></span></summary>
+    <div class="fold-b"><div id="calcsGrid" class="calcs-grid"></div></div>
   </details>
 </section>
 
-<section class="sec" id="now">
-  <h2>What do you need right now?</h2>
-  <div class="now" id="nowTiles">
-    <a href="app1/books.html#cards/cpr" class="c-red"><i class="ski" data-i="pulse"></i>Not breathing</a>
-    <a href="app1/books.html#cards/bleed" class="c-blue"><i class="ski" data-i="drop"></i>Severe bleeding</a>
-    <a href="app1/books.html#cards/snake" class="c-green"><i class="ski" data-i="snake"></i>Snakebite</a>
-    <a href="app1/books.html#cards/burn" class="c-slate"><i class="ski" data-i="bolt"></i>Burns</a>
-    <a href="app1/books.html#cards/bushfire" class="c-red"><i class="ski" data-i="flame"></i>Bushfire</a>
-    <a href="app1/books.html#cards/flood" class="c-blue"><i class="ski" data-i="wave"></i>Flood</a>
-    <a href="app1/books.html#cards/lost" class="c-ochre"><i class="ski" data-i="compass"></i>Lost</a>
-    <a href="app2/index.html" class="c-green"><i class="ski" data-i="drop"></i>Safe water</a>
-  </div>
-</section>
-
-<section class="sec" id="find">
-  <h2>Search all five books</h2>
-  <form class="search" id="sf" role="search">
-    <i class="ski" data-i="search"></i>
-    <input id="q" type="search" placeholder="Try: snake bite, boil water, solar, diesel" autocomplete="off" enterkeyhint="search" aria-label="Search all five books">
-    <button type="submit">Search</button>
-  </form>
-</section>
-
 <section class="sec" id="books">
-  <h2>The five books</h2>
+  <h2>Five books</h2>
   <div class="apps">
-    <a href="app1/index.html" class="app a1"><span class="num">1</span><i class="ski" data-i="tent"></i><span class="t"><b>Survive &amp; Hunt</b><small>Emergency cards, first aid, fire, shelter, being found, hunting, fishing, maps</small></span></a>
-    <a href="app2/index.html" class="app a2"><span class="num">2</span><i class="ski" data-i="leaf"></i><span class="t"><b>Food, Water &amp; Health</b><small>Clean water, growing and keeping food, medicine, Australian plants and animals</small></span></a>
-    <a href="app3/index.html" class="app a3"><span class="num">3</span><i class="ski" data-i="gear"></i><span class="t"><b>Machines, Power &amp; Build</b><small>Vehicles, engines, solar, radio, building and old-time skills</small></span></a>
-    <a href="app4/index.html" class="app a4"><span class="num">4</span><i class="ski" data-i="people"></i><span class="t"><b>People &amp; Groups</b><small>Run a group of 1 to 70: rules, stores, security, trade, teaching, staying sane</small></span></a>
-    <a href="app5/library.html" class="app a5"><span class="num">5</span><i class="ski" data-i="book"></i><span class="t"><b>Rebuild Library</b><small>Catalogue of 456 full manuals and old books, sorted by need</small></span></a>
+    <a href="app1/index.html" class="row"><i class="ski" data-i="tent"></i><span><b>Survive &amp; Hunt</b><small>First aid, shelter, hunting, maps</small></span></a>
+    <a href="app2/index.html" class="row"><i class="ski" data-i="leaf"></i><span><b>Food, Water &amp; Health</b><small>Clean water, growing food, medicine</small></span></a>
+    <a href="app3/index.html" class="row"><i class="ski" data-i="gear"></i><span><b>Machines, Power &amp; Build</b><small>Vehicles, solar, radio, building</small></span></a>
+    <a href="app4/index.html" class="row"><i class="ski" data-i="people"></i><span><b>People &amp; Groups</b><small>Running a group, stores, security</small></span></a>
+    <a href="app5/library.html" class="row"><i class="ski" data-i="book"></i><span><b>Rebuild Library</b><small>List of 456 full manuals and old books</small></span></a>
   </div>
+</section>
+
+<section class="sec" id="app">
+  <h2>Android app</h2>
+  <p>The same guides as one app, with a torch and SOS flash. It stays on the phone even if you clear your browser.</p>
+  <a class="en-btn strong wide" id="dl" href="https://github.com/Zeus4127/survive-offline/releases/download/v4.23/SurviveOffline.apk"><span>Download for Android<small>Version 4.23, 415 MB, free. Use Wi-Fi</small></span></a>
+  <p class="help"><b>Have version 4.22 or older? Update now:</b> some of its safety advice was wrong. It installs over the old one and keeps your saved cards. If the app and this website differ, follow the website: it is updated more often.</p>
 </section>
 
 <section class="sec">
-  <div class="save" id="save">
-    <div class="save-h"><i class="ski" id="saveIc" data-i="clock"></i><h2 id="saveTitle">Saving to this phone…</h2></div>
-    <div class="bar2"><span id="bar" style="width:0"></span></div>
-    <p id="saveTxt">The first visit saves about 65 MB. Keep this page open for a few minutes on Wi-Fi.</p>
-    <button id="inst" class="inst hide" type="button"><i class="ski" data-i="pin"></i>Add to home screen</button>
-    <p class="help" id="instHelp">To open it like an app: in Chrome tap the ⋮ menu, then <b>Add to Home screen</b>. On iPhone, Safari Share button, then <b>Add to Home Screen</b>.</p>
-  </div>
-</section>
-
-<section class="sec how">
-  <h2>How it keeps working</h2>
-  <ol>
-    <li><b>While the internet works,</b> the site checks for a newer version each time you open it and quietly downloads it in full.</li>
-    <li><b>The old copy stays</b> until every file of the new one has arrived. A half download never replaces a good copy.</li>
-    <li><b>If the internet goes down for good,</b> you keep the last version you opened. Nothing needs a server.</li>
-    <li><b>Add it to your home screen.</b> That tells the phone to keep it. On iPhone this matters most: Safari can delete a website's saved data if it sits unused in a tab for a few weeks.</li>
-  </ol>
-  <p class="help">Open it once a month so your saved copy stays current. Clearing your browser's site data deletes the saved copy.</p>
-</section>
-
-<section class="sec only">
-  <h2>Only in the phone apps</h2>
-  <p>These are too big for a website (the five apps are about 3.7 GB each), so they stay in the Android apps:</p>
-  <ul>
-    <li>The <b>456 full scanned manuals and old books</b>. The site has the full catalogue, and while the internet works each book links to its free source.</li>
-    <li>Offline <b>Wikipedia</b>, teaching <b>films</b> and add-on packs.</li>
-    <li>Phone extras: <b>torch, SOS flash, GPS</b> location card and opening one app from another.</li>
-  </ul>
-  <p><b>Have the Survive Offline Android app, version 4.22 or older?</b> Some of its safety advice was wrong. The corrected app, 4.23, is ready: <a href="https://github.com/Zeus4127/survive-offline/releases/download/v4.23/SurviveOffline.apk">download version 4.23 for Android</a> (about 415 MB, use Wi-Fi). It installs over your old one and keeps your saved cards.</p>
+  <details class="fold" id="how">
+    <summary><i class="ski" data-i="info"></i><span><b>How it keeps working</b><small>Saving, updates, home screen</small></span></summary>
+    <div class="fold-b">
+      <ol>
+        <li><b>First visit.</b> The emergency cards save in the first few seconds. The five books follow, about 65 MB.</li>
+        <li><b>If the signal drops,</b> saving carries on from where it stopped next time you are online.</li>
+        <li><b>Updates.</b> The old copy stays until every file of the new one has arrived and been checked.</li>
+        <li><b>Add it to your home screen</b> so the phone keeps it. In Chrome: the ⋮ menu, then Add to Home screen. On iPhone: the Share button, then Add to Home Screen. Safari can delete a website that sits unused for a few weeks.</li>
+      </ol>
+      <p>Clearing your browser's site data deletes the saved copy. Animal calls and links to outside sites need internet.</p>
+      <p class="muted" id="ver"></p>
+    </div>
+  </details>
 </section>
 </main>
 
 <footer class="foot">
-  <p id="footNum">Written for Australia. In an emergency call 000 (112 from any mobile). Poisons Information Centre: 13 11 26. New Zealand emergency: 111, Poisons: 0800 764 766. This guide helps; it does not replace training.</p>
-  <p>No instructions for making weapons, ammunition or explosives, and nothing on starting vehicles without a key. Sources are credited inside each book (Credits).</p>
-  <p class="muted" id="ver"></p>
+  <p id="footNum">In an emergency call 000, or 112 from a mobile. Poisons Information Centre: 13 11 26.</p>
+  <p>General information. It does not replace first aid training or a doctor. No weapon, ammunition or explosive making. Sources are listed inside each book.</p>
 </footer>
 <nav class="dock" aria-label="Quick">
   <button type="button" class="hot-em" data-emergency-now="1"><i class="ski" data-i="alert"></i>Emergency</button>
-  <a href="#modes" class="hot"><i class="ski" data-i="compass"></i>2 Modes</a>
-  <a href="#calcs"><i class="ski" data-i="calc"></i>Calcs</a>
-  <a href="#find"><i class="ski" data-i="search"></i>Search</a>
+  <a href="search.html"><i class="ski" data-i="search"></i>Search</a>
+  <a href="#books"><i class="ski" data-i="book"></i>Books</a>
+  <a href="#calcs"><i class="ski" data-i="calc"></i>Calculators</a>
 </nav>
 
 <script src="app1/sk-icons.js"></script>
 <script src="emergency-now.js"></script>
+<script src="find.js"></script>
 <script src="hub.js"></script>
 <script src="offline-calcs.js"></script>
 </body>

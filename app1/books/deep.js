@@ -121,7 +121,7 @@ Book.add({
 <ol><li><b>Clear it first.</b> Let it settle, then pour through a cloth, or through a bottle with the bottom cut off packed with cloth, sand and crushed charcoal. This removes dirt, not germs.</li>
 <li><b>Boil:</b> bring to a rolling boil. That is enough at any height in Australia. Let it cool covered.</li>
 <li><b>Or filter with a real filter</b> (Sawyer Squeeze or Mini, LifeStraw, Katadyn BeFree, MSR): removes bacteria and parasites but not viruses, so add chlorine if people or stock foul the source.</li>
-<li><b>Or chlorine:</b> tablets (Aquatabs, Micropur) as the packet says; or plain unscented household bleach of about 4 to 6% at 2 drops per litre of clear water, 4 if cloudy. Wait 30 minutes (1 hour at 15 °C, 2 hours at 5 °C). It should smell faintly of chlorine. Chlorine does not reliably kill Cryptosporidium: boiling or a filter does.</li>
+<li><b>Or chlorine:</b> tablets (Aquatabs, Micropur) as the packet says; or plain unscented household bleach (4 to 5%: 2 drops per litre of clear water; 6%: 2 drops per 1.5 L; double if cloudy). Wait 30 minutes at 25 °C (1 hour at 15 °C, 2 hours at 5 °C). It should smell faintly of chlorine. Chlorine does not reliably kill Cryptosporidium: boiling or a filter does.</li>
 <li><b>Or sunlight (SODIS):</b> clear water in a clear PET bottle of 2 litres or less, laid in full sun for 6 hours (2 days if cloudy).</li></ol>
 <p class="danger">Boiling and filtering do not remove chemicals, fuel, heavy metals, blue-green algae toxins or salt. Avoid water with a scum of green paint-like algae, dead animals in it, an oily sheen, or below mines and farms where sprays are used. Sea water and urine dehydrate you faster.</p>
 <h3>Carrying and rationing</h3>
@@ -185,8 +185,8 @@ Book.add({
 <h3>2. Bleeding you can see</h3>
 <ol><li>Press hard directly on the wound with a pad or your gloved hand. Do not lift it to look for 10 minutes. If blood soaks through, add more on top and press harder. If it soaks through again, take them off, find the exact spot that is bleeding and press there.</li>
 <li>Lay them down. Keep the pressure on with a firm bandage.</li>
-<li><b>Limb bleeding that pressure does not stop, or a limb torn off:</b> a tourniquet (CAT or SOFTT-W; or a wide band of cloth at least 5 cm, twisted tight with a stick). Place it 5 to 7 cm above the wound, never over a joint, and tighten until the bleeding stops. It hurts: that is right. Write the time on it or on their forehead. Do not loosen it once on; a medical team removes it.</li>
-<li><b>Wounds where a tourniquet cannot go</b> (groin, armpit): pack the wound firmly with gauze or clean cloth, right into its depth, and press on top with both hands for at least 10 minutes. For a neck wound, do not pack it: press on the bleeding side only, never both sides, and keep the airway clear.</li></ol>
+<li><b>Limb bleeding that pressure does not stop, or a limb torn off:</b> a tourniquet (CAT or SOFTT-W; or a wide band of cloth at least 5 cm, twisted tight with a stick). Place it 5 cm above the wound, never over a joint, leave it uncovered so staff can see it, and tighten until the bleeding stops. It hurts: that is right. Write the time on it or on their forehead. Do not loosen it once on; a medical team removes it.</li>
+<li><b>Wounds where a tourniquet cannot go</b> (groin, armpit): apply firm direct pressure with both hands. If trained and a haemostatic dressing is available, apply it with firm direct pressure. For a neck wound, press on the bleeding side only, never both sides, and keep the airway clear.</li></ol>
 <h3>3. Shock</h3>
 <p>Pale, cold, clammy skin, fast weak pulse, fast breathing, thirst, anxiety, then confusion. It means not enough blood is reaching the organs, from bleeding (seen or inside), burns, severe dehydration or infection.</p>
 <ul><li>Lay them flat. Stop any bleeding. Insulate under and over them: cold makes shock and bleeding worse.</li>

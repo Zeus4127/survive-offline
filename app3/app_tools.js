@@ -95,7 +95,7 @@
       { id: 'cross', icon: '🌊', t: 'Should I drive through this water?', start: 'c1',
         nodes: {
           c1: { q: 'Is it flood water, or flowing fast over a road or causeway?', opts: [['Yes', 'no'], ['No, a normal creek crossing', 'c2']] },
-          no: { end: 'red', a: '<b>Don\'t cross.</b> Flood water kills more Australians than any other part of a flood. 30 cm of flowing water can float a 4WD. Wait, or find another way. <i>If it\'s flooded, forget it.</i>' },
+          no: { end: 'red', a: '<b>Don\'t cross.</b> Flood water kills more Australians than any other part of a flood. 15 cm of flowing water can float a small car, 30 cm a mid-sized car, and 45 cm a large 4WD. Wait, or find another way. <i>If it\'s flooded, forget it.</i>' },
           c2: { q: 'Are you in crocodile country (northern Australia)?', opts: [['Yes', 'c3c'], ['No', 'c3']] },
           c3c: { q: 'Can you see the depth and bottom clearly (watch another vehicle, use a long stick from the bank)? Never wade it.', opts: [['Yes, it\'s shallow', 'c4'], ['No', 'wait']] },
           c3: { q: 'Is it still or slow, and do you know the depth and bottom without getting in (a depth marker, a long stick from the bank, or you watched a car like yours cross)? Don\'t walk in to check.', opts: [['Yes', 'c4'], ['No', 'wait']] },

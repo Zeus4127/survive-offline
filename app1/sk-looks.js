@@ -78,7 +78,7 @@
     var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', head);
     return L[0];
   }
-  function current() { try { var v = localStorage.getItem('skp.look'); return v ? JSON.parse(v) : 'happy'; } catch (e) { return 'happy'; } }
+  function current() { try { var v = localStorage.getItem('skp.look'); if (v) return JSON.parse(v); var h = localStorage.getItem('sk.hub.theme'); if (h === 'day') return 'happy'; if (h === 'red') return 'nred'; if (h === 'dark' || (/^https?:/.test(location.protocol) && location.hostname !== 'appassets.androidplatform.net')) return 'nteal'; return 'happy'; } catch (e) { return 'happy'; } }
   window.SKLook = { LOOKS: LOOKS, NOTE: LOOKNOTE, cols: lookCols, apply: applyLook, current: current };
   applyLook(current());
   try { var fs = JSON.parse(localStorage.getItem('skp.fs') || 'null'); if (fs) document.documentElement.style.setProperty('--fs', fs + 'px'); } catch (e) { }

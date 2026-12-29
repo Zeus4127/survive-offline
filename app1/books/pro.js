@@ -7,7 +7,7 @@ Book.add({
     { id: 'electrical', icon: '⚡', t: 'Fixed wiring and electrical work', k: 'electrician wiring power point switchboard licensed electrical',
       body: '<div class="danger"><b>Call a licensed electrician.</b> In every Australian state it is illegal for anyone else to do fixed wiring: power points, light fittings, switchboards, hard-wired appliances, solar and battery connections.</div><ul>' +
         '<li><b>What you can do:</b> plug in appliances, change a light globe, reset a safety switch, use a properly rated extension lead.</li>' +
-        '<li><b>Power lines down:</b> stay at least 8 metres away (that is about two car lengths), keep others away, and call 000 and the electricity distributor. Treat every line as live.</li>' +
+        '<li><b>Power lines down:</b> stay at least 10 metres away (about two car lengths or more), keep others away, and call 000 and the electricity distributor. Treat every line as live.</li>' +
         '<li><b>Electric shock:</b> do not touch the person until the power is off. Then follow the Survive book\'s electric shock card.</li>' +
         '<li>After a flood or fire, have an electrician check the house before turning power back on.</li>' +
         '<li>Ask for the electrician\'s licence number and a certificate of compliance for the work.</li></ul>' },

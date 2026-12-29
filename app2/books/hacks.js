@@ -49,7 +49,7 @@ Book.add({
         '<li><b>Fill water troughs from the roof.</b> A downpipe from a shed into a tank and float valve to the trough saves daily carting.</li></ol>' },
     { id: 'health', icon: '🩹', t: 'First aid and health shortcuts', k: 'first aid hacks cling wrap burns pad dressing frozen peas duct tape blister credit card sting marker snake bandage',
       body: '<ol>' +
-        '<li><b>Cling wrap for burns.</b> After 20 minutes of cool running water, lay cling wrap lengthways over the burn. <i>Why:</i> clean, non-stick, and you can see the wound (ANZCOR approved).</li>' +
+        '<li><b>Cling film for burns.</b> After 20 minutes of cool running water, lay cling film loosely over the burn (never wrapped around a limb, never on the face or on chemical burns). <i>Why:</i> clean, non-stick, and you can see the wound (ANZCOR Guideline 9.1.3).</li>' +
         '<li><b>Sanitary pads make great dressings.</b> Clean, sealed, very absorbent: use as a pad over a bleeding wound, held with a bandage.</li>' +
         '<li><b>Frozen peas = ice pack.</b> They mould around joints. Always wrap in a cloth, 15 to 20 minutes.</li>' +
         '<li><b>Duct tape over a hot spot stops blisters.</b> Tape smooth onto clean, dry skin before the blister forms.</li>' +
