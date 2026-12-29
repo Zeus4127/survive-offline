@@ -6,6 +6,25 @@
   var here = location.pathname, m = /\/app(\d)\//.exec(here), cur = m ? +m[1] : 0;
   var root = m ? here.slice(0, m.index + 1) : here.replace(/[^/]*$/, '');
   window.SK_SITE = { app: cur, root: root };
+  var headHost = document.head || document.documentElement;
+  /* Prevent browser /favicon.ico 404 on sub-app pages */
+  if (cur && headHost && !document.querySelector('link[rel="icon"]')) {
+    var fav = document.createElement('link');
+    fav.rel = 'icon';
+    fav.href = root + 'icon-192.png';
+    headHost.appendChild(fav);
+  }
+  /* Inject persistent 1-Tap EMERGENCY NOW overlay on every sub-app screen (hub loads it directly) */
+  if (cur && headHost && !/\/(print_book|emergency_pack|books|tools)\.html$/i.test(here)) {
+    var enCss = document.createElement('link');
+    enCss.rel = 'stylesheet';
+    enCss.href = root + 'emergency-now.css';
+    headHost.appendChild(enCss);
+    var enJs = document.createElement('script');
+    enJs.src = root + 'emergency-now.js';
+    enJs.defer = true;
+    headHost.appendChild(enJs);
+  }
   if (cur && !window.SH) {
     window.SH = {
       otherApps: function () { return [1, 2, 3, 4, 5].filter(function (n) { return n !== cur; }).join(','); },

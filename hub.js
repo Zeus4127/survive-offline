@@ -117,6 +117,7 @@
       activeMode = mb.getAttribute('data-mode');
       try { localStorage.setItem('sk.hub.mode', activeMode); } catch (ex) { }
       renderMode();
+      try { window.dispatchEvent(new CustomEvent('sk:modechange', { detail: activeMode })); } catch (ex) { }
       return;
     }
     var rb = e.target.closest && e.target.closest('[data-mreset]');
@@ -125,8 +126,21 @@
       (MODES[k] ? MODES[k].items : []).forEach(function (it) { delete ticks[it.id]; });
       saveTicks(ticks);
       renderMode();
+      return;
+    }
+    var cl = e.target.closest && e.target.closest('a[href="#calcs"]');
+    if (cl) {
+      var acc = $('calcsAcc');
+      if (acc) acc.open = true;
     }
   });
+  var calcsAccEl = $('calcsAcc');
+  if (calcsAccEl) {
+    calcsAccEl.addEventListener('toggle', function () {
+      var pill = calcsAccEl.querySelector('.calcs-sum-pill');
+      if (pill) pill.textContent = calcsAccEl.open ? 'Hide tools' : 'Open tools';
+    });
+  }
   document.addEventListener('change', function (e) {
     var cb = e.target && e.target.getAttribute && e.target.getAttribute('data-mchk');
     if (!cb) return;

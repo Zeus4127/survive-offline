@@ -10,6 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="hub.css">
+<link rel="stylesheet" href="emergency-now.css">
 <script src="site.js"></script><script src="country.js"></script>
 
 <script type="application/ld+json">
@@ -88,7 +89,10 @@
 <body>
 <header class="bar">
   <div class="brand"><span class="logo"><img src="icon-192.png" alt=""></span><span>Survival Knowledge</span></div>
-  <div id="net" class="net" aria-live="polite"><span class="dot"></span><span id="netTxt">Checking…</span></div>
+  <div class="bar-right">
+    <button type="button" class="en-hdr-btn" id="hdrEmergencyBtn" data-emergency-now="1" aria-label="Open Emergency Now panic triage and 110 BPM CPR metronome"><span class="en-fab-dot" aria-hidden="true"></span><span>Emergency Now</span></button>
+    <div id="net" class="net" aria-live="polite"><span class="dot"></span><span id="netTxt">Checking…</span></div>
+  </div>
 </header>
 
 <main>
@@ -106,7 +110,10 @@
       <button type="button" data-theme="red" aria-pressed="false">Night Red</button>
     </div>
   </div>
-  <a class="start" id="startA" href="app1/index.html#/b/sk72"><i class="ski" data-i="compass"></i><span><b>Start here</b><small>The first 72 hours, in order</small></span><i class="ski go" data-i="arrow"></i></a>
+  <div class="hero-cta">
+    <button type="button" class="start em-cta" id="heroEmergencyBtn" data-emergency-now="1"><i class="ski" data-i="pulse"></i><span><b>EMERGENCY NOW</b><small>6-Tile Panic · 110 BPM CPR · Tsunami · GPS</small></span><i class="ski go" data-i="arrow"></i></button>
+    <a class="start" id="startA" href="app1/index.html#/b/sk72"><i class="ski" data-i="compass"></i><span><b>Start here</b><small>The first 72 hours, in order</small></span><i class="ski go" data-i="arrow"></i></a>
+  </div>
 </section>
 
 <section class="sec" id="modes" aria-label="Two real-world survival modes">
@@ -128,6 +135,25 @@
     </button>
   </div>
   <div id="modeBody" class="mode-body"></div>
+</section>
+
+<section class="sec" id="calcs" aria-label="Offline survival calculators">
+  <details class="calcs-acc" id="calcsAcc">
+    <summary class="calcs-sum">
+      <div class="calcs-sum-txt">
+        <p class="mode-k">100% Offline · Metric AU/NZ Units · Zero Network</p>
+        <h2>Offline Survival Calculators (4 tools)</h2>
+        <small>Bleach water dosing &amp; timer · Windchill · Rations &amp; water carry · Solar &amp; battery runtime</small>
+      </div>
+      <span class="calcs-sum-pill">Open tools</span>
+    </summary>
+    <div class="calcs-acc-body">
+      <div class="calcs-acc-bar">
+        <button type="button" class="en-hdr-btn" data-emergency-now="1" data-en-open-tab="cpr">110 BPM CPR Metronome →</button>
+      </div>
+      <div id="calcsGrid" class="calcs-grid"></div>
+    </div>
+  </details>
 </section>
 
 <section class="sec" id="now">
@@ -203,13 +229,15 @@
   <p class="muted" id="ver"></p>
 </footer>
 <nav class="dock" aria-label="Quick">
+  <button type="button" class="hot-em" data-emergency-now="1"><i class="ski" data-i="alert"></i>Emergency</button>
   <a href="#modes" class="hot"><i class="ski" data-i="compass"></i>2 Modes</a>
-  <a href="#now"><i class="ski" data-i="alert"></i>Emergency</a>
+  <a href="#calcs"><i class="ski" data-i="calc"></i>Calcs</a>
   <a href="#find"><i class="ski" data-i="search"></i>Search</a>
-  <a href="#books"><i class="ski" data-i="book"></i>Books</a>
 </nav>
 
 <script src="app1/sk-icons.js"></script>
+<script src="emergency-now.js"></script>
 <script src="hub.js"></script>
+<script src="offline-calcs.js"></script>
 </body>
 </html>
