@@ -206,7 +206,7 @@
   window.bookBack = function () { if (location.hash && location.hash !== '#/' && location.hash !== '#') { history.back(); return 1; } return 0; };
   function start() {
     CAT = window.CATALOGUE;
-    if (!CAT || !CAT.items) { M.innerHTML = '<div class="empty">The book list could not be read.</div>'; return; }
+    if (!CAT || !CAT.items || CAT.items.length < 450) { M.innerHTML = '<div class="empty" role="alert"><b>This book did not load. Open it again, or reinstall.</b></div>'; if (window.SK_SITE && SK_SITE.markBroken) SK_SITE.markBroken(); return; }
     CAT.items.forEach(function (b) { BY[b.id] = b; }); CAT.shelves.forEach(function (s) { SH[s.id] = s; });
     window.LIB = { cat: CAT, find: find };
     window.addEventListener('hashchange', render); render();

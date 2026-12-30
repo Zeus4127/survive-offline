@@ -784,3 +784,22 @@ label.cf .muted{grid-column:2;font-size:.86rem}
 .meta,.meta span{font-size:.86rem!important}
 .num small{font-size:.7rem}
 .brow .bt small{font-size:.86rem}
+
+/* Honest broken-status pill (never green) + largest-text (26px) 390px/320px fit fixes */
+.bar .st.bad,.bar .st[data-saved-state="broken"]{border-color:rgba(255,107,90,.65);color:#ffd5d0}
+.bar .st.bad .dot,.bar .st[data-saved-state="broken"] .dot{background:#ff5252}
+.bar .st.pending .dot{background:#f59e0b}
+.nav a{font-size:clamp(11px,min(.76rem,3.1vw),13.5px)!important;padding-left:2px;padding-right:2px;white-space:nowrap}
+.nav a.en-bar-a{flex:1.35;font-size:clamp(11px,min(.76rem,3.1vw),13px)!important;margin:4px 3px!important;padding:4px 3px!important}
+.seg{max-width:100%}
+.seg button{min-width:0;font-size:min(.86rem,15px);padding:8px 6px}
+.seg button small{font-size:min(.64rem,11.5px)}
+.prow .seg{flex:1 1 auto;max-width:100%;min-width:0}
+.prow .seg:has(button:nth-child(3)){flex:1 0 100%;width:100%}
+.prow .seg button{padding:7px 8px}
+.pop .look{font-size:min(.84rem,14.5px)}
+@media (max-width:350px){
+  .nav a,.nav a.en-bar-a{font-size:11px!important;letter-spacing:-.02em}
+  .seg button{font-size:13.5px;padding:7px 4px}
+  .seg button small{font-size:10.5px}
+}

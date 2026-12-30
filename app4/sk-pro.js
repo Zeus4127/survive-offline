@@ -25,7 +25,9 @@
   function chev() { return '<span class="chev">' + (ic('arrow', 18) || '›') + '</span>'; }
   function bookIconName(b) { var I = H.bookIcons || {}; return has(I[b.id]) ? I[b.id] : has(b.ski) ? b.ski : has(b.icon) ? b.icon : 'book'; }
   function bookIcon(b, s) { var n = bookIconName(b); if (n !== 'book') return ic(n, s); return (window.SKIc ? SKIc(b.icon, 'book', s) : '') || ic('book', s); }
-  function visible() { return Book.all().filter(function (b) { return !b.hidden && !b.linkOnly && b.chapters && b.chapters.length; }); }
+  var EXPECTED_CH = { 1: 805, 2: 723, 3: 364, 4: 122, 5: 93 };
+  function totalChapters() { if (!window.Book || !Book.all) return 0; var c = 0; Book.all().forEach(function (b) { if (b && b.chapters) c += b.chapters.length; }); return c; }
+  function visible() { return (window.Book && Book.all) ? Book.all().filter(function (b) { return !b.hidden && !b.linkOnly && b.chapters && b.chapters.length; }) : []; }
   function words(html) { var t = Book.text(html || ''); return t ? t.split(' ').length : 0; }
   function mins(n) { return Math.max(1, Math.round(n / 200)); }
   function group() { return get('group', 1); }
@@ -48,7 +50,7 @@
     var b = visible(), ch = 0; b.forEach(function (x) { ch += x.chapters.length; });
     return { books: b.length, ch: ch, calcs: (T.calcs || []).length, lists: (T.lists || []).length, flows: (T.flows || []).length, recs: (T.trackers || []).length };
   }
-  function ver() { try { return window.SH && SH.version ? SH.version() : A.version; } catch (e) { return A.version; } }
+  function ver() { try { return (window.SH && SH.version ? SH.version() : '') || (window.SK_SITE && SK_SITE.save && SK_SITE.save.meta && SK_SITE.save.meta.version) || A.version; } catch (e) { return A.version; } }
   function daySeed() { var d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 864e5); }
 
   /* looks live in sk-looks.js (shared with the older pages) */
@@ -87,7 +89,7 @@
       bs.map(function (b) { return a('#/b/' + b.id, bookIcon(b, 17), b.title, b.chapters.length); }).join('') +
       (tl.length ? h('Tools') + tl.map(function (x) { return a('#/tools/' + x[0], ic(x[1], 17), x[2], x[3]); }).join('') + a('print_book.html', ic('print', 17), 'Print or PDF') : '') +
       h('Series') + [1, 2, 3, 4, 5].map(function (k) { return a(k === A.num ? '#/about' : 'xapp:' + k + '/index.html', '<i class="n" style="--c:' + APPC[k] + '">' + k + '</i>', NAMES[k], k === A.num ? 'here' : null); }).join('') +
-      h('This app') + a('#/about', ic('info', 17), 'About and how to check it') + (Book.get('credits') ? a('#/b/credits', ic('star', 17), 'Sources and credits') : '') +
+      h('This app') + a('#/about', ic('info', 17), 'About and how to check it') + (window.Book && Book.get('credits') ? a('#/b/credits', ic('star', 17), 'Sources and credits') : '') +
       '</nav><div class="side-f"><b>Free. Works offline.</b>No ads, no accounts, no tracking. Version ' + esc(ver()) + '</div>';
   }
   function clock() { var el = document.getElementById('clock'); if (!el) return; var d = new Date(); el.textContent = d.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' }) + ' · ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
@@ -100,7 +102,7 @@
     bar.innerHTML = '<button class="tb icon menu" type="button" data-menu="1" aria-label="Menu">' + ic('list', 22) + '</button>' +
       '<a class="bname" href="#/"><small>Survival Knowledge</small><b>' + esc(A.name || '') + '</b></a>' +
       '<label class="sbox">' + ic('search', 17) + '<input id="tq" type="search" placeholder="Search ' + counts().ch.toLocaleString() + ' chapters by word or topic" autocomplete="off" aria-label="Search"></label>' +
-      '<span class="sp"></span><span class="st"><i class="dot"></i><span data-saved="1">' + esc((window.SK_SITE && SK_SITE.savedText) || 'Offline ready') + '</span></span><span class="st plain" id="clock"></span>' +
+      '<span class="sp"></span><span class="st' + (DATA_OK ? '' : ' bad') + '" data-saved-state="' + (DATA_OK ? ((window.SK_SITE && SK_SITE.save && SK_SITE.save.state) || 'start') : 'broken') + '"><i class="dot"></i><span data-saved="1">' + esc(DATA_OK ? ((window.SK_SITE && SK_SITE.savedText) || 'Checking…') : 'Book did not load') + '</span></span><span class="st plain" id="clock"></span>' +
       '<button class="tb wide" type="button" data-grp="1" aria-label="Group size">Group of <b>1</b></button>' +
       '<a class="tb icon nowide" href="#/search" aria-label="Search">' + ic('search', 18) + '</a>' +
       '<button class="tb icon nowide" type="button" data-looks="1" aria-label="Colours and display">' + ic('sun', 18) + '</button>' +
@@ -304,7 +306,7 @@
   }
   function foot() {
     return '<div class="foot">Survival Knowledge · ' + esc(A.name) + ' · version ' + esc(ver()) + '<br>Free. Works offline. No ads, no accounts, no tracking.<br>' +
-      '<a href="#/about">About this app and how to check it</a>' + (Book.get('credits') ? ' · <a href="#/b/credits">Sources and credits</a>' : '') + '</div>';
+      '<a href="#/about">About this app and how to check it</a>' + (window.Book && Book.get('credits') ? ' · <a href="#/b/credits">Sources and credits</a>' : '') + '</div>';
   }
 
   function guidesTabs(on) { return '<div class="tabs"><button class="chip' + (on === 'covers' ? ' on' : '') + '" type="button" data-view="covers">' + ic('book', 16) + 'Covers</button><button class="chip' + (on === 'board' ? ' on' : '') + '" type="button" data-view="board">' + ic('list', 16) + 'Board</button><a class="chip' + (on === 'az' ? ' on' : '') + '" href="#/az">A to Z index</a></div>'; }
@@ -415,7 +417,7 @@
       '<div class="reader"><div class="rmain">' + (C && C.isAu(b, c) ? '<div class="warn"><b>Australian page.</b> Phone numbers are set for New Zealand. Laws, wildlife and weather services here are Australia\'s. <a href="' + (A.num === 1 ? '#/r/nz/using' : 'xapp:1/index.html#/r/nz/using') + '">What is different</a></div>' : '') + quick(c, body) + (body.indexOf('<!--/actcard-->') > 0 ? '<div class="art body actwrap">' + body.slice(0, body.indexOf('<!--/actcard-->')) + '</div>' : '') + '<article class="art body">' + (body.indexOf('<!--/actcard-->') > 0 ? body.slice(body.indexOf('<!--/actcard-->') + 15) : body) + '</article>' + (c.scale ? scaleBox(c.scale) : '') +
       '<div class="done-box noprint"><button class="btn block" type="button" data-done="1"></button>' +
       '<div class="notes" id="notes"><label for="note">' + ic('list', 18) + 'My notes on this chapter</label><textarea id="note" placeholder="What worked, what you changed, where you keep the gear…">' + esc(note) + '</textarea><p class="muted small" style="margin:6px 0 0">Saved on this phone as you type.</p></div></div>' +
-      '<p class="src">' + (c.src ? '<b>Sources:</b> ' + String(c.src).replace(/[.\s]+$/, '') + '. ' : '') + (Book.get('credits') ? 'Every source used in this app is listed in <a href="#/b/credits">Sources and credits</a>.' : '') + '</p>' +
+      '<p class="src">' + (c.src ? '<b>Sources:</b> ' + String(c.src).replace(/[.\s]+$/, '') + '. ' : '') + (window.Book && Book.get('credits') ? 'Every source used in this app is listed in <a href="#/b/credits">Sources and credits</a>.' : '') + '</p>' +
       '<p class="src sk-gen" style="color:inherit"><b>In an emergency call ' + (NZ ? '111' : '000') + '.</b> General information only, not medical, legal or trade advice.</p>' +
       '<div class="pn noprint">' + (p ? '<a href="' + chapterHref(b, p) + '"><small>Previous</small><b>' + esc(p.t) + '</b></a>' : '') +
       (n ? '<a class="nx" href="' + chapterHref(b, n) + '"><small>Next</small><b>' + esc(n.t) + '</b></a>' : '<a class="nx" href="#/b/' + b.id + '"><small>End of guide</small><b>Back to contents</b></a>') + '</div></div>' +
@@ -493,8 +495,9 @@
         var c = e.target.closest('[data-q]'); if (c) { inp.value = c.getAttribute('data-q'); run(); return; }
         if (e.target.closest('.res .row')) remember();
         var x = e.target.closest('#xs'); if (!x) return;
-        var o = SKX.search(inp.value), d = document.createElement('div');
-        d.innerHTML = '<div class="sec-h"><h2>Other Survival Knowledge apps</h2></div>' + (o.length ? rowsHtml(o.map(function (y) { return row(y.href, y.t, y.name + ' · ' + y.book); })) : '<div class="empty">Nothing found in the other apps.</div>');
+        var o = SKX.search(inp.value), miss = (SKX.failed ? SKX.failed() : []), d = document.createElement('div');
+        var missHtml = miss.length ? '<div class="warn" role="alert"><b>Some books did not load:</b> ' + esc(miss.map(function (n) { return NAMES[n] || ('Book ' + n); }).join(', ')) + '. Open it again, or reinstall.</div>' : '';
+        d.innerHTML = '<div class="sec-h"><h2>Other Survival Knowledge apps</h2></div>' + missHtml + (o.length ? rowsHtml(o.map(function (y) { return row(y.href, y.t, y.name + ' · ' + y.book); })) : '<div class="empty">Nothing found in the other apps.</div>');
         x.replaceWith(d);
       });
       run();
@@ -533,21 +536,36 @@
     var h = '<div class="head"><p class="eyebrow">About</p><h1>' + esc(A.name) + '</h1><p>' + esc(A.tagline || '') + '</p></div>' +
       '<div class="rows">' +
       '<div class="row"><span class="tx"><b>Version</b><small>' + esc(ver()) + '</small></span></div>' +
-      '<div class="row"><span class="tx"><b>App ID</b><small>' + esc(A.package || '') + '</small></span></div>' +
       '<div class="row"><span class="tx"><b>Contents</b><small>' + n.books + ' guides, ' + n.ch.toLocaleString() + ' chapters, ' + n.calcs + ' calculators, ' + n.lists + ' checklists, ' + n.flows + ' helpers</small></span></div>' +
       '<div class="row"><span class="tx"><b>Internet</b><small>Not needed. Nothing you type or read leaves this phone. No ads, no accounts, no tracking.</small></span></div></div>' +
       '<div class="sec-h"><h2>Built to last</h2></div><div class="panel"><p>This app is one self-contained file. It needs no server, no account and no update to keep working. Copy the APK to any Android phone or tablet and it runs. Print the whole app as a book from Tools.</p><p>Keep copies: on a second phone, on a USB stick, and on paper for the chapters that matter most to you.</p></div>' +
       '<div class="sec-h"><h2>How to check this app is genuine</h2></div><div class="panel"><p>Every Survival Knowledge app is signed with its own key. Android only installs an update signed with the same key, so nobody can replace this app with a changed copy.</p>' +
       (A.cert ? '<p>Signing certificate (SHA-256):<br><code style="word-break:break-all">' + esc(A.cert) + '</code></p>' : '') + '</div>' +
       '<div class="sec-h"><h2>How to trust what you read</h2></div><div class="panel"><p>Guides are written in plain words from named, free sources: government health and safety bodies, standards, makers\' manuals and public-domain books. First aid follows ANZCOR. Doses come from named official sources. Fixed wiring, gas, asbestos and structural work are flagged for a licensed person.</p><p>Where the app is unsure it says so. Always check a number against the manual of the machine in front of you.</p>' +
-      (Book.get('credits') ? '<a class="btn white" href="#/b/credits">Sources and credits</a>' : '') + '</div>' + (H.warn ? '<div class="warn" style="margin-top:16px">' + H.warn + '</div>' : '');
+      (window.Book && Book.get('credits') ? '<a class="btn white" href="#/b/credits">Sources and credits</a>' : '') + '</div>' + (H.warn ? '<div class="warn" style="margin-top:16px">' + H.warn + '</div>' : '');
     return { t: 'About', nav: '', html: h };
   }
 
   /* ---------- router ---------- */
   var depth = 0, last = '';
+  function brokenScreen() {
+    var got = totalChapters(), exp = EXPECTED_CH[A.num] || 0;
+    var h = '<div class="head"><p class="eyebrow">Problem loading book</p><h1>' + esc(A.name || 'Survival Knowledge') + '</h1></div>' +
+      '<div class="danger" role="alert" style="margin-top:16px"><b>This book did not load. Open it again, or reinstall.</b>' +
+      '<p style="margin:8px 0 0">Loaded ' + got + ' of ' + exp + ' expected chapters. Emergency numbers still work using the Emergency button.</p>' +
+      '<p style="margin:12px 0 0"><a class="btn white" href="../index.html">Back to home</a> <button class="btn" type="button" onclick="location.reload()">Try again</button></p></div>';
+    return { t: A.name || 'Problem loading book', nav: 'home', html: h };
+  }
   function route() {
     if (cleanup) { try { cleanup(); } catch (e) { } cleanup = null; }
+    if (!DATA_OK) {
+      var bv = brokenScreen();
+      closeSide(); closePop();
+      M.innerHTML = bv.html;
+      document.title = bv.t + ' · Survival Knowledge';
+      navOn(bv.nav);
+      return;
+    }
     var raw = location.hash.replace(/^#\/?/, ''), parts = raw.split('/').map(function (x) { try { return decodeURIComponent(x); } catch (e) { return x; } });
     var v, k = parts[0] || '';
     if (k && !/^(guides|az|b|r|search|tools|saved|about)$/.test(k)) {
@@ -613,10 +631,17 @@
   function fsz(d) { var v = get('fs', 16.5); v = Math.max(13.5, Math.min(26, v + (d || 0))); document.documentElement.style.setProperty('--fs', v + 'px'); set('fs', v); }
 
   /* ---------- start ---------- */
-  (P.linkOnly || []).forEach(function (id) { var b = Book.get(id); if (b) b.linkOnly = true; });
+  if (window.Book && Book.get) (P.linkOnly || []).forEach(function (id) { var b = Book.get(id); if (b) b.linkOnly = true; });
+  var DATA_OK = !!(window.Book && typeof Book.all === 'function' && totalChapters() >= (EXPECTED_CH[A.num] || 1) && visible().length > 0);
+  if (window.SK_SITE) {
+    if (DATA_OK && SK_SITE.markReady) SK_SITE.markReady();
+    else if (!DATA_OK && SK_SITE.markBroken) SK_SITE.markBroken('This book did not load. Open it again, or reinstall.');
+  }
   dens(); chrome(); fsz(0); route();
-  var idle = window.requestIdleCallback || function (f) { return setTimeout(f, 400); };
-  idle(function () { try { Book.search('warmup'); tricks(); } catch (e) { } });
+  if (DATA_OK) {
+    var idle = window.requestIdleCallback || function (f) { return setTimeout(f, 400); };
+    idle(function () { try { Book.search('warmup'); tricks(); } catch (e) { } });
+  }
 })();
 /* 20 Dec: tap a drawing to see it big (scroll sideways to read it), tap Close or the back button to return */
 (function () {

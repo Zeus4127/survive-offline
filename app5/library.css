@@ -38,7 +38,7 @@ body.lib{background:var(--lib-bg);color:var(--lib-ink)}
   background:var(--head,#12406d);background:linear-gradient(135deg,color-mix(in srgb,var(--c,#1C86E0) 58%,#0b1a28 42%),color-mix(in srgb,var(--c,#1C86E0) 42%,#0b1a28 58%));box-shadow:0 6px 18px rgba(10,25,40,.22)}
 .fc .cv{width:96px;height:136px;flex:none}
 .fc .cv .badge{display:none}
-.top.lib-bar{display:flex;align-items:center;gap:6px;height:60px;min-height:60px;padding:0 10px 0 6px!important}
+.top.lib-bar{display:flex;align-items:center;gap:6px;height:auto;min-height:calc(60px + var(--safe-area-inset-top,env(safe-area-inset-top,0px)));padding:calc(8px + var(--safe-area-inset-top,env(safe-area-inset-top,0px))) max(10px,var(--safe-area-inset-right,env(safe-area-inset-right,0px))) 8px max(6px,var(--safe-area-inset-left,env(safe-area-inset-left,0px)))!important}
 .top.lib-bar .tt{flex:1;min-width:0}
 .top.lib-bar h1{margin:0!important;font-size:1.04rem!important;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top.lib-bar .lib-ic{width:44px;height:44px;border-radius:999px;background:rgba(255,255,255,.14);border:0;color:#fff!important;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;flex:none;padding:0}

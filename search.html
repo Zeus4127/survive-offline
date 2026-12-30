@@ -27,7 +27,7 @@
 <script>
 (function(){
   var NAMES={1:'Survive & Hunt',2:'Food, Water & Health',3:'Machines, Power & Build',4:'People & Groups',5:'Rebuild Library'};
-  var q=document.getElementById('q'),em=document.getElementById('em'),out=document.getElementById('out'),say=document.getElementById('say'),W=null,ready=false,id=0,want='',parts={},t=0,all=false;
+  var q=document.getElementById('q'),em=document.getElementById('em'),out=document.getElementById('out'),say=document.getElementById('say'),W=null,ready=false,id=0,want='',parts={},meta={loaded:0,failed:[]},t=0,all=false;
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function sw(s){return window.SKC?SKC.swap(s):s}
   function row(x){var h='<b>'+esc(sw(x.t))+'</b><small>'+esc(x.book)+(x.app>1?' · '+esc(NAMES[x.app]):'')+'</small>';
@@ -38,15 +38,19 @@
     var a=(parts[1]||[]).filter(function(x){return !pin[x.card]}),b=parts[2]||[],mix=a.concat(b).sort(function(x,y){return y.score-x.score}),n=all?60:12;
     out.innerHTML=mix.slice(0,n).map(row).join('')+(mix.length>n?'<button type="button" class="more" id="more">Show '+(mix.length-n)+' more</button>':'');
     if(!parts[2])say.textContent=mix.length?'Looking in the other four books…':'Looking…';
+    else if(meta.failed&&meta.failed.length){
+      var miss=meta.failed.map(function(n){return NAMES[n]||('Book '+n)}).join(', ');
+      say.textContent=meta.loaded===0?'This book did not load. Open it again, or reinstall. The emergency cards above still work.':(mix.length?mix.length+' answers in '+meta.loaded+' of 5 books. ':'')+miss+' did not load. Open it again, or reinstall.';
+    }
     else say.textContent=mix.length?mix.length+' answers in all five books':(em.innerHTML?'':'Nothing found. Try one simple word, like water, burn or battery.');
   }
-  function ask(){if(!W||!ready||!want)return;id++;parts={};W.postMessage({q:want,id:id})}
+  function ask(){if(!W||!ready||!want)return;id++;parts={};meta={loaded:0,failed:[]};W.postMessage({q:want,id:id})}
   function boot(){if(W)return;
     try{W=new Worker('search-worker.js')}catch(e){location.replace('app1/index.html#/search/'+encodeURIComponent(want));return}
-    W.onerror=function(){say.textContent='The books are not saved on this phone yet. The emergency cards above still work.'};
+    W.onerror=function(){say.textContent='This book did not load. Open it again, or reinstall. The emergency cards above still work.'};
     W.onmessage=function(e){var d=e.data;if(d.ready){ready=true;ask();return}
-      if(d.error){if(d.id===id||!ready){if(!parts[1])parts[1]=[];parts[2]=[];draw();say.textContent=ready?'Some books are not saved on this phone yet, so this list is not complete.':'The books are not saved on this phone yet. The emergency cards still work.'}return}
-      if(d.id!==id)return;parts[d.part]=d.list;draw()};
+      if(d.error){if(d.id===id||!ready){if(!parts[1])parts[1]=[];parts[2]=[];meta={loaded:0,failed:[1,2,3,4,5]};draw();say.textContent='This book did not load. Open it again, or reinstall. The emergency cards above still work.'}return}
+      if(d.id!==id)return;parts[d.part]=d.list;if(d.part===2)meta={loaded:typeof d.loaded==='number'?d.loaded:5,failed:d.failed||[]};draw()};
     W.postMessage({start:1,country:window.SKC?SKC.code:'au'})}
   if(window.SKC&&SKC.code==='nz'){var sf=document.getElementById('sfoot');if(sf)sf.textContent='Set for New Zealand. In an emergency call 111. Poisons: 0800 764 766.';}
   /* nothing typed yet: a few things people look for */
