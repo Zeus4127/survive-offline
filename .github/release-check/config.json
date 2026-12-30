@@ -1,0 +1,70 @@
+{
+  "basePath": "/survive-offline/",
+  "widths": [
+    390,
+    800,
+    1366
+  ],
+  "requiredPages": [
+    "index.html",
+    "search.html",
+    "app1/index.html",
+    "app2/index.html",
+    "app3/index.html",
+    "app4/index.html",
+    "app5/index.html"
+  ],
+  "minimum": {
+    "files": 1500,
+    "textFiles": 800,
+    "links": 1000,
+    "pages": 35
+  },
+  "publicPhoneNumbers": {
+    "0893683080": "WA government pest reporting line",
+    "0477131114": "Lifeline text line",
+    "08082000247": "UK domestic abuse helpline",
+    "0861555777": "South Africa poisons line",
+    "0266101029": "Italy poisons line",
+    "04582088621": "Not a phone: chainsaw manual number",
+    "020211122": "Not a phone: photo catalogue number"
+  },
+  "scriptFolders": {
+    "app1/hunt.html": [
+      "app1/calls/"
+    ],
+    "site.js": [
+      "app1/"
+    ]
+  },
+  "unusedScripts": {
+    "app1/books/r_gallery.js": "Lists pictures or videos kept only in the Android apps. No web page loads it.",
+    "app2/books/gallery.js": "Lists pictures or videos kept only in the Android apps. No web page loads it.",
+    "app3/books/media.js": "Lists pictures or videos kept only in the Android apps. No web page loads it.",
+    "app3/books/library.js": "Lists pictures or videos kept only in the Android apps. No web page loads it.",
+    "app4/books/r_gallery.js": "Lists pictures or videos kept only in the Android apps. No web page loads it.",
+    "app4/books/r_met.js": "Lists pictures or videos kept only in the Android apps. No web page loads it."
+  },
+  "knownMissing": {
+    "app4/wiki/topics.js": "Already missing on 30 Dec 2026. The page shows a plain message instead.",
+    "app5/wiki/topics.js": "Already missing on 30 Dec 2026. The page shows a plain message instead.",
+    "app1/hunt_vic/nsw.js": "App-only hunting map layer. The page shows a plain message instead.",
+    "app1/hunt_vic/vic.js": "App-only hunting map layer. The page shows a plain message instead.",
+    "app3/videos/film_1.mp4": "App-only video. The page hides it when it is not there.",
+    "app3/videos/film_2.mp4": "App-only video. The page hides it when it is not there.",
+    "app3/videos/film_3.mp4": "App-only video. The page hides it when it is not there.",
+    "app3/videos/film_4.mp4": "App-only video. The page hides it when it is not there.",
+    "app3/videos/film_5.mp4": "App-only video. The page hides it when it is not there.",
+    "app3/videos/film_6.mp4": "App-only video. The page hides it when it is not there.",
+    "app3/videos/film_7.mp4": "App-only video. The page hides it when it is not there.",
+    "app3/videos/film_8.mp4": "App-only video. The page hides it when it is not there.",
+    "app3/videos/film_9.mp4": "App-only video. The page hides it when it is not there.",
+    "app3/videos/film_10.mp4": "App-only video. The page hides it when it is not there.",
+    "app3/videos/film_11.mp4": "App-only video. The page hides it when it is not there.",
+    "app3/videos/film_12.mp4": "App-only video. The page hides it when it is not there.",
+    "app3/videos/film_13.mp4": "App-only video. The page hides it when it is not there.",
+    "app3/videos/film_14.mp4": "App-only video. The page hides it when it is not there.",
+    "app3/videos/film_15.mp4": "App-only video. The page hides it when it is not there.",
+    "app3/videos/film_16.mp4": "App-only video. The page hides it when it is not there."
+  }
+}
