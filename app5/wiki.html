@@ -85,7 +85,8 @@
     p ? article(k, p) : topic(k);
   }
   window.bookBack = function () { var h = location.hash.slice(1); if (!h) return 0; var s = h.indexOf('/'); location.hash = s < 0 ? '' : h.slice(0, s); return 1; };
-  load('wiki/topics.js', function (err) {
+  /* the website does not hold the encyclopedia, so it does not ask for the file */
+  (window.SK_SITE && !SK_SITE.isApp ? function (src, cb) { cb(true); } : load)('wiki/topics.js', function (err) {
     if (err || !T.length) { head('Encyclopedia'); M.innerHTML = '<div class="card"><p>The offline encyclopedia (Wikipedia: Chemistry, Mathematics, Physics) comes with the <b>full edition</b> of the Rebuild Library, or add the <b>Offline Wikipedia</b> pack.</p><a class="btn" href="packs.html">Packs</a> <a class="btn white" href="index.html">Home</a></div>'; return; }
     var left = T.length;
     T.forEach(function (t) { load('wiki/' + t[0] + '/index.js', function () { if (--left === 0) { window.addEventListener('hashchange', render); render(); } }); });

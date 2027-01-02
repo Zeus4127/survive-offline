@@ -24,3 +24,5 @@
       radio: 'radio', farming: 'farmers', garden: 'farmers', kids: 'children', school: 'readers', reading: 'readers', story: 'classics', stories: 'classics', audiobook: 'librivox', hunting: 'hunting', hunt: 'hunting', deer: 'hunting' }
   };
 })();
+/* the website does not hold the scanned books: its button opens a page that says where to read them, so the label says so. The phone app keeps "Read now". */
+if (window.SK_SITE && !SK_SITE.isApp && window.Book) Book.all().forEach(function (b) { b.chapters.forEach(function (c) { if (c.body) c.body = c.body.split('>Read now</a>').join('>Where to read it</a>'); }); });

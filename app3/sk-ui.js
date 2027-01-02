@@ -211,7 +211,7 @@
    (2) No fade-in animation on every card. (3) Search boxes wait until you pause typing (100 ms) before searching. */
 (function () {
   var st = document.createElement('style');
-  st.textContent = '.top,.botnav{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.top{background:#fff!important}.botnav{background:#fff!important}' +
+  st.textContent = '.top,.botnav{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}' +
     '.card,.tile,.hero,.loc{animation:none!important}.fab{transition:none!important}' +
     'html{-webkit-text-size-adjust:100%}';
   (document.head || document.documentElement).appendChild(st);

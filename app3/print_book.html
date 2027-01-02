@@ -21,10 +21,11 @@
   document.getElementById('cv2').innerHTML = Kit.esc(A.tagline) + '<br>App ' + A.num + ' · version ' + Kit.esc(A.version) + ' · ' + new Date().toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' });
   document.getElementById('pr').onclick = function () { if (window.SH) SH.print(A.series + ' ' + A.name); else window.print(); };
   var T = window.APP_TOOLS || {};
+  function ic(i) { return i && !/^[a-z0-9_]+$/.test(i) ? i + ' ' : ''; }   /* some icons are names, such as water_drop: never show those as words */
   function listHtml(id) { var l = (T.lists || []).filter(function (x) { return x.id === id; })[0]; return l ? '<div class="card"><h3>' + Kit.esc(l.t) + '</h3><ul class="cl">' + l.items.map(function (i) { return '<li>☐ ' + Kit.esc(i) + '</li>'; }).join('') + '</ul></div>' : ''; }
-  function calcHtml(id) { var c = (T.calcs || []).filter(function (x) { return x.id === id; })[0]; return c ? '<div class="tip"><b>' + Kit.esc(c.icon + ' ' + c.t) + '</b>: this calculator is in the app (Tools).</div>' : ''; }
+  function calcHtml(id) { var c = (T.calcs || []).filter(function (x) { return x.id === id; })[0]; return c ? '<div class="tip"><b>' + Kit.esc(ic(c.icon) + c.t) + '</b>: this calculator is in the app (Tools).</div>' : ''; }
   document.getElementById('all').innerHTML = Book.all().map(function (b, i) {
-    return '<section class="bk"><h1>' + b.icon + ' ' + Kit.esc(b.title) + '</h1><p>' + b.intro + '</p>' + b.chapters.map(function (c) {
+    return '<section class="bk"><h1>' + ic(b.icon) + Kit.esc(b.title) + '</h1><p>' + b.intro + '</p>' + b.chapters.map(function (c) {
       var body = c.body.replace(/<div data-list="([a-z0-9_]+)"><\/div>/g, function (m, id) { return listHtml(id); })
         .replace(/<div data-calc="([a-z0-9_]+)"><\/div>/g, function (m, id) { return calcHtml(id); })
         .replace(/<div data-flow="([a-z0-9_]+)"><\/div>/g, function () { return '<div class="tip">A step-by-step helper for this is in the app (Tools &gt; Helpers).</div>'; });

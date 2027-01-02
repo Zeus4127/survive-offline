@@ -622,6 +622,8 @@
         fab.id = 'enFabBtn'; fab.type = 'button'; fab.className = 'en-fab'; fab.setAttribute('data-emergency-now', '1');
         fab.textContent = 'Emergency';
         document.body.appendChild(fab); document.body.classList.add('has-en-fab');
+        /* on some pages the bottom bar is built a moment later: move into it then, so the button never covers it */
+        if (window.MutationObserver) { var mo = new MutationObserver(function () { if (!inBar()) return; mo.disconnect(); fab.remove(); document.body.classList.remove('has-en-fab'); }); mo.observe(document.body, { childList: true }); }
       }
     }
     /* opened from another page or from the home screen: index.html#emergency, or coming Back from a card */

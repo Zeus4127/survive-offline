@@ -14,7 +14,7 @@
   --accent-ink: #ffffff;
   --accent-soft: color-mix(in srgb, var(--accent) 10%, white);
   --accent-mid: color-mix(in srgb, var(--accent) 22%, white);
-  --accent-deep: color-mix(in srgb, var(--accent) 78%, #10202b);
+  --accent-deep: color-mix(in srgb, var(--accent) 70%, #10202b);
   --ink: #13212c;           /* main text */
   --ink-2: #5b6b78;         /* secondary text */
   --ink-3: #8a98a3;         /* hints */
