@@ -29,4 +29,8 @@ html:root.light [data-act="theme"]{display:none!important}
 /* readable words (2 Jan 2027) */
 html:root[data-theme=light] .hero h2 em{background:none!important;-webkit-text-fill-color:currentColor}
 html:root .call{background:linear-gradient(135deg,#C81E1E,#B3261E)!important}
+html:root[data-theme=light] .badge.b1,html:root[data-theme=light] .dont h3{color:#b3261e}
+html:root[data-theme=light] .badge.b2{color:#8a5000}
+html:root[data-theme=light] .badge.b3{color:#1a7336}
+html:root[data-theme=light] .chip.on,html:root[data-theme=light] .chip.on small,html:root[data-theme=light] button.anim{color:#fff}
 @media print{html,body{background:#fff!important}body *,body :before,body :after{color:#13212c!important;-webkit-text-fill-color:currentColor!important;background-color:transparent!important;background-image:none!important;text-shadow:none!important}}

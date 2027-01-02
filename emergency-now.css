@@ -25,6 +25,9 @@ body.has-en-fab { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
 
 /* Emergency inside the books' own bottom bar */
 .nav a.en-bar-a, .nav a.en-bar-a:hover, .botnav a.en-bar-a, .tabs .en-bar-t { background: #C81E1E !important; color: #FFFFFF !important; border-radius: 10px; margin: 4px; }
+/* the word Emergency keeps clear of the red edges, also with six buttons in the bar */
+.botnav a.en-bar-a { flex: 1.45; }
+@media (max-width: 430px) { .botnav a.en-bar-a, .tabs .en-bar-t { font-size: 11.5px !important; } }
 a.en-bar-a .pill { background: none !important; color: inherit !important; }
 .tabs .en-bar-t { flex: 1.25; }
 .tabs .en-bar-t .en-ex { display: block; font: 800 20px/1.1 var(--en-font); margin-bottom: 2px; }

@@ -25,4 +25,4 @@
   };
 })();
 /* the website does not hold the scanned books: its button opens a page that says where to read them, so the label says so. The phone app keeps "Read now". */
-if (window.SK_SITE && !SK_SITE.isApp && window.Book) Book.all().forEach(function (b) { b.chapters.forEach(function (c) { if (c.body) c.body = c.body.split('>Read now</a>').join('>Where to read it</a>'); }); });
+if (window.SK_SITE && !SK_SITE.isApp && window.Book) Book.all().forEach(function (b) { b.chapters.forEach(function (c) { if (c.body) c.body = c.body.split('>Read now</a>').join('>Where to read it</a>').split('>Read now</span> opens the full book.').join('>Where to read it</span> opens a page that says where to find the full book.'); }); });
