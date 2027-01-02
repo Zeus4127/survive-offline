@@ -47,6 +47,7 @@ body.rd{background:var(--bg)}body.rd.sepia{color:#1d2a36}body.rd.sepia main .mut
 @media print{
   :root{color-scheme:light!important;--ink:#13212c!important;--ink-2:#46535f!important;--ink-3:#5b6b78!important;--bg:#fff!important;--surface:#fff!important;--surface-2:#fff!important;--line:#c9d3da!important;--line-2:#dfe6eb!important;
     --main:#dfe6eb!important;--on-main:#13212c!important;--main-soft:#f4f6f8!important;--main-mid:#c9d3da!important;--main-deep:#1d4f7a!important;--main-ink:#13212c!important;--red:#b3261e!important;--red-soft:#fff!important;--amber:#7a4600!important;--amber-soft:#fff!important;--ok:#1b5e2b!important;--ok-soft:#fff!important;--blue:#1a4f8f!important;--blue-soft:#fff!important}
+  html body li::marker{color:#13212c!important}
   h1{border-color:var(--ink-2)!important}.btn.green,.btn.red,#msg a[style]{background:none!important;color:#13212c!important}
   .cv .gen,.fc,.shead{background:none!important}.cv .gen,.fc,.fc *,.shead,.shead *{color:#13212c!important}
 }
