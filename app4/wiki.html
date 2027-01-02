@@ -85,7 +85,8 @@
     p ? article(k, p) : topic(k);
   }
   window.bookBack = function () { var h = location.hash.slice(1); if (!h) return 0; var s = h.indexOf('/'); location.hash = s < 0 ? '' : h.slice(0, s); return 1; };
-  load('wiki/topics.js', function (err) {
+  /* the website does not hold the encyclopedia, so it does not ask for the file */
+  (window.SK_SITE && !SK_SITE.isApp ? function (src, cb) { cb(true); } : load)('wiki/topics.js', function (err) {
     if (err || !T.length) { head('Encyclopedia'); M.innerHTML = '<div class="card"><p>The offline encyclopedia (Wikipedia: Chemistry, Mathematics, Physics and more) now lives in the <b>Rebuild Library</b> app, so it is kept in one place.</p><a class="btn" href="xapp:5/wiki.html#chem">Chemistry</a> <a class="btn" href="xapp:5/wiki.html#math">Mathematics</a> <a class="btn" href="xapp:5/wiki.html#phys">Physics</a> <a class="btn outline" href="index.html">Home</a></div>'; return; }
     var left = T.length;
     T.forEach(function (t) { load('wiki/' + t[0] + '/index.js', function () { if (--left === 0) { window.addEventListener('hashchange', render); render(); } }); });

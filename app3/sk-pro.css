@@ -434,7 +434,7 @@ h1{font-weight:800}
 .bar .sos{border-radius:999px;height:36px;padding:0 14px;font-family:var(--f);font-size:.84rem;letter-spacing:.02em;background:var(--hi);color:var(--hi-ink)}
 .bar .sbox{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22);color:rgba(255,255,255,.8);border-radius:999px;height:38px}
 .bar .sbox input{color:#fff}
-.bar .sbox input::placeholder{color:rgba(255,255,255,.66)}
+.bar .sbox input::placeholder{color:rgba(255,255,255,.85)}
 .bar .st{border-color:rgba(255,255,255,.24);color:#fff;border-radius:999px;font-family:var(--f);text-transform:none;letter-spacing:0;font-size:.8rem;font-weight:650;height:30px}
 .bar .st.plain{color:rgba(255,255,255,.72)}
 .rprog{background:var(--hi)}
@@ -803,3 +803,11 @@ label.cf .muted{grid-column:2;font-size:.86rem}
   .seg button{font-size:13.5px;padding:7px 4px}
   .seg button small{font-size:10.5px}
 }
+/* readable words (2 Jan 2027): words on the deep app colour are white or dark, whichever can be read in the chosen look */
+.btn,.feat .no{color:var(--on-deep,#fff)}.row .n.app,.tag{color:var(--on-deep,#fff)!important}
+.brow .tag svg{color:inherit}
+.cover:after{background:linear-gradient(180deg,rgba(8,18,28,.12) 30%,rgba(8,18,28,.82) 100%)}
+.side nav a i.n,.badge{background:var(--head);background:color-mix(in srgb,var(--c,var(--main)) 58%,#0b1a28)}
+input::placeholder,textarea::placeholder{color:var(--ink-3);opacity:1}
+/* on paper: dark words on white, whichever look is on the screen */
+@media print{:root{color-scheme:light!important;--ink:#13212c!important;--ink-2:#46535f!important;--surface:#fff!important;--main-deep:#dfe6eb!important;--on-deep:#13212c!important;--red:#b3261e!important;--red-soft:#fff!important}html,body{background:#fff!important}html body .page,html body .page *,html body .page :before,html body .page :after{color:#13212c!important;background-color:transparent!important;background-image:none!important;text-shadow:none!important}input::placeholder,textarea::placeholder{color:#46535f!important}}

@@ -102,7 +102,7 @@
     head(b.title, (SH[b.shelf] || {}).name);
     var st = onPhone(b), pn = packName(b.pack), stars = b.rating ? '<span class="stars">' + '★★★★★'.slice(0, Math.round(b.rating)) + '</span> ' + b.rating : '';
     var facts = [b.year, b.pages ? b.pages + ' pages' : '', b.mb ? b.mb + ' MB' : '', b.builtin ? 'Built in' : pn + ' pack'].filter(Boolean).map(function (f) { return '<span>' + esc(f) + '</span>'; }).join('');
-    var btn = st === false ? '<a class="readbtn pack" href="packs.html">' + ico('pack', 20) + ' Get the ' + esc(pn) + ' pack</a>' : '<a class="readbtn" id="rd" href="' + readUrl(b) + '">' + ico('book', 20) + ' Read</a>';
+    var btn = st === false ? '<a class="readbtn pack" href="packs.html">' + ico('pack', 20) + ' Get the ' + esc(pn) + ' pack</a>' : '<a class="readbtn" id="rd" href="' + readUrl(b) + '">' + ico('book', 20) + (window.SK_SITE && !SK_SITE.isApp ? ' Where to read it' : ' Read') + '</a>';
     var last = (store('skrl.read') || {})[b.id];
     var rel = top(CAT.items.filter(function (x) { return x.id !== b.id && (x.topic && x.topic === b.topic || x.shelf === b.shelf); }), 12);
     M.innerHTML = '<div class="bhero">' + cover(b) + '<div><h2>' + esc(b.title) + '</h2><p class="by">' + esc(b.by || 'Unknown author') + '</p><div class="facts">' + facts + '</div>' + (stars ? '<p>' + stars + '</p>' : '') + '</div></div>' + (/Old book:/.test(b.what || '') ? '<div class="note" role="note" style="border-left:5px solid #C62828"><b>Old book. Do not use it for first aid or medicine.</b> Some of its advice is now known to be dangerous. In an emergency call 000 and use the first aid cards in Survive &amp; Hunt.</div>' : '') + btn +
@@ -168,6 +168,7 @@
         t.forEach(function (x) { load('wiki/' + x[0] + '/index.js', function () { if (--left === 0) done(); }); }); },
       index: function (k, label, src, idx) { idx.forEach(function (a) { WK.list.push([a[1].toLowerCase(), a[1], k, a[0], label]); }); } };
     function done() { WK.ready = true; WK.wait.forEach(function (f) { f(); }); WK.wait = []; }
+    if (window.SK_SITE && !SK_SITE.isApp) return done();   /* the encyclopedia is only in the phone apps */
     load('wiki/topics.js', function (err) { if (err) done(); });
   }
   function load(src, cb) { var s = document.createElement('script'); s.src = src; s.onload = function () { cb(); }; s.onerror = function () { cb(true); }; document.head.appendChild(s); }

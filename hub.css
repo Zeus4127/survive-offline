@@ -117,3 +117,5 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
 .calc-note{color:var(--ink-2)}
 .calc-timer{display:flex;align-items:center;gap:10px;margin:0 0 8px}
 .calc-timer>b{flex:1;font:800 28px/1.1 var(--d);font-variant-numeric:tabular-nums}
+/* on paper: dark words on white, whichever look is on the screen */
+@media print{:root{color-scheme:light!important}html,body{background:#fff!important}body *,body :before,body :after{color:#13212c!important;background-color:transparent!important;background-image:none!important;text-shadow:none!important}input::placeholder{color:#46535f!important}}

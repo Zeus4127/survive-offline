@@ -28,7 +28,7 @@
     var stCss = document.createElement('style');
     stCss.id = 'sk-saved-honest-css';
     stCss.textContent =
-      '[data-saved-state="broken"],.st.bad,.hero .eyebrow.bad{color:#ff8a80!important;border-color:rgba(255,107,90,.65)!important}' +
+      '[data-saved-state="broken"],.st.bad,.hero .eyebrow.bad{color:#ffb4ab!important;border-color:rgba(255,107,90,.65)!important}' +
       '[data-saved-state="broken"] .dot,[data-saved-state="broken"] i,.st.bad .dot,.hero .eyebrow.bad i{background:#ff5252!important;box-shadow:none!important;animation:none!important}' +
       '[data-saved-state="no"] .dot,[data-saved-state="no"] i{background:#ff5252!important;box-shadow:none!important;animation:none!important}' +
       '[data-saved-state="start"] .dot,[data-saved-state="start"] i,[data-saved-state="fill"] .dot,[data-saved-state="fill"] i,[data-saved-state="pause"] .dot,[data-saved-state="pause"] i,[data-saved-state="ask"] .dot,[data-saved-state="ask"] i{background:#f59e0b!important;box-shadow:none!important;animation:none!important}' +
